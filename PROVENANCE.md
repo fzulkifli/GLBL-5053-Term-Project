@@ -35,7 +35,7 @@ Curated, augmented, or synthetic versions of raw material live in `agent_generat
 | `config/assumptions.yaml` | AI-generated; values copied from the official sources in the raw register, each with source and status | `raw_materials/official_grants_2026-10-21/` | 2026-10-21 | Data only, no logic. Revised after user review 2026-10-21: every figure names an official HDB/CPF source id and URL; extended-family ceiling and the revision dates flagged; 3% rate floor removed |
 | `agent_generated/grant_verification.md` | AI-generated narrative of the verification | same | 2026-10-21 | Unreviewed |
 | `raw_materials/README.md`, `review/README.md` | AI-written folder notes (session 1) | n/a | 2026-10-20 | Describe the folder rules; no data |
-| `requirements.txt`, `.gitignore` | AI | n/a | 2026-10-20 | Setup files |
+| `requirements.txt`, `.gitignore` | AI | n/a | 2026-10-20 | Setup files. `.gitignore` gained `.DS_Store` on 2026-10-21 when the git repo was created |
 | `logs/provenance.jsonl` | Written by `src/ingest.py` and Claude | n/a | 2026-10-20 | Append-only machine log |
 | `CLAUDE.md` | Co-authored (user decisions, Claude wording) | project_brainstorming.md, interview | 2026-10-20 | Live file |
 | `PROVENANCE.md` | AI-maintained | n/a | 2026-10-20 | Live file |

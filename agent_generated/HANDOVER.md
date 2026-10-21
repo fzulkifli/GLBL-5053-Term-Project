@@ -25,7 +25,7 @@
 5. Flagged duplicates are included in comparables, as confirmed by the user (no transaction ID, so they may be real sales).
 6. Validation limits in `clean.py` (floor area 20 to 400 sqm, lease at most 99 years) are my choices; they excluded nothing.
 7. `api-open.data.gov.sg` bulk download in `src/ingest.py` never completed a valid run; the data came from a manual download. Do not refetch: the source updates daily and the dataset is frozen.
-8. **No version control:** the project folder is not a git repository, so there is no history or backup. Suggest `git init` (`.gitignore` already excludes `.env` and `.venv`) or a copy of the folder; ask the user first.
+8. **Version control:** the folder is now a local git repository (branch `main`, first commit 2026-10-21; repo-local identity `fazzy` / the user's email). It has **no remote yet**, so it is not backed up. The user is considering a private GitHub repo and must push it themselves; Claude does not push. Never commit `.env`. Commit at the end of each session once tests pass.
 
 ## Next steps
 1. **Stage 4, household economics.** Grant/loan figures are in `config/assumptions.yaml`. Still needed first: the November 2026 BTO project details and the four demo personas. **The user said (2026-10-21) they will add both tomorrow; do not retry the HDB page or invent personas.** Read what they add, draft `bto_projects.csv` in `agent_generated/` for them to verify, then start stage 4 (see open threads).
