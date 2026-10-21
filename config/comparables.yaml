@@ -1,0 +1,90 @@
+# AI-generated 2026-10-20 (Claude Code). Stage 2 parameters for src/comparables.py.
+# Derived from: agent_generated/research_notes.md (comparable method: same flat type,
+# same or nearby town, recent window, similar floor area; widen in explicit steps).
+# The numbers below are PROPOSED defaults, not sourced facts. Pending user review.
+
+min_comparables: 30        # below this at a step, widen to the next step
+
+# Second, "lease-matched" benchmark keeps only sales with MORE than this many years of lease left.
+# A new BTO has about 99 years, so this is closer like-for-like than the all-leases set. The threshold is a
+# PROPOSED default (user asked for >80 on 2026-10-21); stage 6 should test sensitivity to it.
+# Footnote: if the final model's results are too vague (e.g. wide price ranges in mixed old/new towns), this
+# threshold, the area tolerances below, or a split by remaining-lease band are the places to reconfigure.
+lease_matched_min_years: 80
+
+# Tried in order; the first step with at least min_comparables rows wins.
+# months: how far back from the latest month in the data (inclusive).
+# area_tolerance: allowed relative difference in floor area vs the project's flat; null = no area filter.
+# towns: "same" = project town only; "neighbours" = project town plus the neighbour list below.
+ladder:
+  - {name: "tight",    months: 12, area_tolerance: 0.10, towns: same,       confidence: high}
+  - {name: "recent+",  months: 24, area_tolerance: 0.15, towns: same,       confidence: medium}
+  - {name: "any-area", months: 36, area_tolerance: null, towns: same,       confidence: medium}
+  - {name: "nearby",   months: 36, area_tolerance: 0.15, towns: neighbours, confidence: low}
+
+# If no step reaches min_comparables, the widest step's rows are returned with confidence "insufficient".
+
+# Nearby towns used by the last ladder step. Chosen 2026-10-21 with the user: at most TWO per town.
+# Rule: from the geographic candidates below, take the two whose median price per sqm (all leases, 36-month
+# data) is closest to the town's own (the ratio is shown after each pick). Price-trend correlation was tested and
+# rejected as a selector: monthly correlations were mostly weak or negative (noise). TENGAH has no resale
+# history, so its two are a judgement call (adjacent, lowest $/sqm among its candidates).
+neighbours:
+  ANG MO KIO: [YISHUN, HOUGANG]   # YISHUN x0.98, HOUGANG x1.03
+  BEDOK: [TAMPINES, GEYLANG]   # TAMPINES x1.05, GEYLANG x1.07
+  BISHAN: [TOA PAYOH, SERANGOON]   # TOA PAYOH x0.93, SERANGOON x0.86
+  BUKIT BATOK: [BUKIT PANJANG, JURONG EAST]   # BUKIT PANJANG x0.93, JURONG EAST x0.89
+  BUKIT MERAH: [CENTRAL AREA, QUEENSTOWN]   # CENTRAL AREA x0.99, QUEENSTOWN x1.10
+  BUKIT PANJANG: [BUKIT BATOK, CHOA CHU KANG]   # BUKIT BATOK x1.07, CHOA CHU KANG x0.90
+  BUKIT TIMAH: [QUEENSTOWN, TOA PAYOH]   # QUEENSTOWN x1.09, TOA PAYOH x0.86
+  CENTRAL AREA: [BUKIT MERAH, KALLANG/WHAMPOA]   # BUKIT MERAH x1.01, KALLANG/WHAMPOA x0.89
+  CHOA CHU KANG: [BUKIT PANJANG, BUKIT BATOK]   # BUKIT PANJANG x1.11, BUKIT BATOK x1.19
+  CLEMENTI: [JURONG EAST, BUKIT TIMAH]   # JURONG EAST x0.87, BUKIT TIMAH x1.31
+  GEYLANG: [BEDOK, MARINE PARADE]   # BEDOK x0.94, MARINE PARADE x1.08
+  HOUGANG: [ANG MO KIO, SENGKANG]   # ANG MO KIO x0.97, SENGKANG x1.04
+  JURONG EAST: [JURONG WEST, BUKIT BATOK]   # JURONG WEST x0.95, BUKIT BATOK x1.13
+  JURONG WEST: [CHOA CHU KANG, JURONG EAST]   # CHOA CHU KANG x0.99, JURONG EAST x1.05
+  KALLANG/WHAMPOA: [TOA PAYOH, GEYLANG]   # TOA PAYOH x0.98, GEYLANG x0.88
+  MARINE PARADE: [KALLANG/WHAMPOA, GEYLANG]   # KALLANG/WHAMPOA x1.05, GEYLANG x0.92
+  PASIR RIS: [TAMPINES, SENGKANG]   # TAMPINES x1.10, SENGKANG x1.13
+  PUNGGOL: [SENGKANG, HOUGANG]   # SENGKANG x0.93, HOUGANG x0.89
+  QUEENSTOWN: [BUKIT TIMAH, BUKIT MERAH]   # BUKIT TIMAH x0.92, BUKIT MERAH x0.91
+  SEMBAWANG: [YISHUN, WOODLANDS]   # YISHUN x0.94, WOODLANDS x0.87
+  SENGKANG: [HOUGANG, PUNGGOL]   # HOUGANG x0.96, PUNGGOL x1.08
+  SERANGOON: [HOUGANG, ANG MO KIO]   # HOUGANG x0.93, ANG MO KIO x0.90
+  TAMPINES: [BEDOK, PASIR RIS]   # BEDOK x0.95, PASIR RIS x0.91
+  TENGAH: [CHOA CHU KANG, JURONG WEST]   # judgement call, no own sales to compare
+  TOA PAYOH: [KALLANG/WHAMPOA, BISHAN]   # KALLANG/WHAMPOA x1.02, BISHAN x1.08
+  WOODLANDS: [YISHUN, SEMBAWANG]   # YISHUN x1.08, SEMBAWANG x1.15
+  YISHUN: [ANG MO KIO, SEMBAWANG]   # ANG MO KIO x1.02, SEMBAWANG x1.07
+
+# Geographic candidate pool the picks above were chosen from. Written from general knowledge of Singapore
+# geography (no geocoding). UNVERIFIED: please review.
+neighbour_candidates:
+  ANG MO KIO: [BISHAN, SERANGOON, HOUGANG, YISHUN]
+  BEDOK: [TAMPINES, MARINE PARADE, GEYLANG]
+  BISHAN: [ANG MO KIO, TOA PAYOH, SERANGOON]
+  BUKIT BATOK: [BUKIT PANJANG, CHOA CHU KANG, JURONG EAST, JURONG WEST]
+  BUKIT MERAH: [QUEENSTOWN, CENTRAL AREA]
+  BUKIT PANJANG: [BUKIT BATOK, CHOA CHU KANG]
+  BUKIT TIMAH: [QUEENSTOWN, CLEMENTI, TOA PAYOH]
+  CENTRAL AREA: [BUKIT MERAH, KALLANG/WHAMPOA]
+  CHOA CHU KANG: [BUKIT PANJANG, BUKIT BATOK]
+  CLEMENTI: [QUEENSTOWN, JURONG EAST, BUKIT TIMAH]
+  GEYLANG: [KALLANG/WHAMPOA, MARINE PARADE, BEDOK]
+  HOUGANG: [SERANGOON, ANG MO KIO, SENGKANG]
+  JURONG EAST: [JURONG WEST, BUKIT BATOK, CLEMENTI]
+  JURONG WEST: [JURONG EAST, BUKIT BATOK, CHOA CHU KANG]
+  KALLANG/WHAMPOA: [GEYLANG, TOA PAYOH, CENTRAL AREA]
+  MARINE PARADE: [BEDOK, GEYLANG, KALLANG/WHAMPOA]
+  PASIR RIS: [TAMPINES, SENGKANG]
+  PUNGGOL: [SENGKANG, HOUGANG]
+  QUEENSTOWN: [BUKIT MERAH, CLEMENTI, BUKIT TIMAH]
+  SEMBAWANG: [WOODLANDS, YISHUN]
+  SENGKANG: [PUNGGOL, HOUGANG]
+  SERANGOON: [HOUGANG, ANG MO KIO, BISHAN]
+  TAMPINES: [BEDOK, PASIR RIS]
+  TENGAH: [CHOA CHU KANG, BUKIT BATOK, BUKIT PANJANG, JURONG WEST]
+  TOA PAYOH: [BISHAN, KALLANG/WHAMPOA, BUKIT TIMAH]
+  WOODLANDS: [SEMBAWANG, YISHUN]
+  YISHUN: [SEMBAWANG, WOODLANDS, ANG MO KIO]

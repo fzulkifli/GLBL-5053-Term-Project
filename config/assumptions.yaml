@@ -1,0 +1,155 @@
+# AI-generated 2026-10-21 (Claude Code), revised the same day after user review. Grant, income-ceiling and loan
+# figures for stage 4 (household economics). Narrative: agent_generated/grant_verification.md
+#
+# Rules: every figure names a source id from `sources` below (official HDB, CPF or MND pages only; no blogs and no
+# MAS or other pages). Logic must read these values and never hard-code them.
+# status: verified   = read on an official page, retrieved 2026-10-21
+#         partial    = official page, but a detail (layout, effective date) is unclear
+#         unverified = not yet confirmed to the user's satisfaction; do not rely on it
+#         user-provided = told to us by the user, not yet seen on an official page
+# Grant amount pages carry no effective dates; "retrieved" is when we read them.
+
+sources:        # local copies are unmodified files in raw_materials/official_grants_2026-10-21/ (hashes in PROVENANCE.md)
+  hdb_annex_a:
+    owner: HDB
+    url: https://www.hdb.gov.sg/-/media/hdb-pulse/news/2026/increase-in-income-ceilings-and-greater-support-for-families-with-children/Annex-A.pdf
+    local: hdb_income_ceilings_2026_annexA.pdf
+    note: "Annex A, 'Revised Income Ceilings for Citizen Families & Singles'."
+  hdb_ehg_amounts:
+    owner: HDB
+    url: https://www.hdb.gov.sg/-/media/buying-a-flat/flat-grant-and-loan-eligibility/couples-and-families/enhanced-cpf-housing-grant/EHG-amount-Families.pdf
+    local: hdb_ehg_amount_families.pdf
+    note: "Undated PDF."
+  mynicehome_grants:
+    owner: "HDB (MyNiceHome portal; logo reads 'MyNiceHome by HDB' and feedback links to hdb.gov.sg, but the domain is mynicehome.gov.sg, not hdb.gov.sg)"
+    url: https://www.mynicehome.gov.sg/get-started/hdb-grants-guide/
+    local: grants_guide.html
+    note: "Page header 'last updated 23 Aug 2026'."
+  mynicehome_loans:
+    owner: "HDB (MyNiceHome portal, as above)"
+    url: https://www.mynicehome.gov.sg/get-started/hdb-loans-guide/
+    local: mynicehome_hdb_loans_guide.html
+    note: "Page header 'last updated 23 Aug 2026'."
+  cpf_ehg_guide:
+    owner: CPF Board
+    url: https://www.cpf.gov.sg/member/infohub/educational-resources/a-guide-to-enhanced-cpf-housing-and-proximity-grant
+    local: cpf_ehg_guide.html
+    note: "Article dated 9 May 2025; page 'last updated 25 Mar 2026'."
+  cpf_hdb_vs_bank_loan:
+    owner: CPF Board
+    url: https://www.cpf.gov.sg/member/infohub/educational-resources/3-differences-between-hdb-loan-and-bank-loan
+    local: cpf_hdb_vs_bank_loan.html
+    note: "'Last updated 12 Jun 2026'."
+
+income_ceiling_revision:
+  announced: {value: "2026-08-23", status: user-provided,
+    note: "Per the user. The HDB announcement page showed 'Published Date 22 August 2026' when read on 2026-10-21 (page not saved: download blocked). Reconcile." }
+  effective: {value: "2026-08-24", status: user-provided,
+    note: "Per the user. Consistent with Annex A, which gives 24 Aug 2026 only for EC land-sale tenders. Not yet seen on an official page." }
+
+income_ceilings_monthly_household:        # SGD
+  family_new_flat:                 {value: 16000, previous: 14000, status: verified, source: hdb_annex_a,
+    note: "Typical families; 99-year-lease new flats. Short-lease / 2-room Flexi-type flats: 8,000 (was 7,000); Annex A's table layout did not extract cleanly, so check the project's flat class." }
+  family_hdb_housing_loan:         {value: 16000, previous: 14000, status: verified, source: [mynicehome_loans, hdb_annex_a] }
+  family_resale_with_cpf_housing_grant: {value: 16000, previous: 14000, status: verified, source: [mynicehome_grants, hdb_annex_a] }
+  extended_family:                 {value: 24000, status: unverified, source: hdb_annex_a,
+    quote: "The revised income ceiling for extended families is $24,000 (i.e. 1.5 times of that for typical families), and the income for each family nucleus cannot exceed $16,000.",
+    note: "That sentence is footnote '*' on Annex A, Table A1 (page 1), and applies to the columns marked '*'. Marked unverified at the user's request until confirmed; it appears on no other page we saved. Which flat types and schemes the footnote covers needs checking." }
+  single_hdb_housing_loan:         {value: 8000, status: partial, source: mynicehome_loans,
+    note: "MyNiceHome says $16,000 for families and $8,000 for singles. Annex A table A2 appears to show a different figure for singles; unresolved. Singles are probably out of scope." }
+  new_ec_from_developer:           {value: 18000, previous: 16000, status: verified, source: hdb_annex_a,
+    note: "Tender closing on or after 24 Aug 2026. Executive Condominiums are out of scope for this project." }
+
+ehg_enhanced_cpf_housing_grant:
+  # For first-timers; applies to new BTO flats and to resale flats (resale also needs the CPF Housing Grant first).
+  family_first_timer:
+    max: 120000
+    income_ceiling_monthly: 9000       # not mentioned in the Aug 2026 revision; stated as 9,000 on both pages below
+    status: verified
+    source: [hdb_ehg_amounts, mynicehome_grants, cpf_ehg_guide]
+    # Average monthly household income band (upper bound, inclusive) -> grant. Bands are 500 wide above 1,500.
+    bands_upper_bound_to_amount:
+      1500: 120000
+      2000: 110000
+      2500: 105000
+      3000: 95000
+      3500: 90000
+      4000: 80000
+      4500: 70000
+      5000: 65000
+      5500: 55000
+      6000: 50000
+      6500: 40000
+      7000: 30000
+      7500: 25000
+      8000: 20000
+      8500: 10000
+      9000: 5000
+  first_timer_with_second_timer:        # the band is HALF the average monthly household income
+    max: 60000
+    half_income_ceiling_monthly: 4500
+    status: verified
+    source: [hdb_ehg_amounts, cpf_ehg_guide]
+    bands_half_income_upper_bound_to_amount:
+      750: 60000
+      1000: 55000
+      1250: 52500
+      1500: 47500
+      1750: 45000
+      2000: 40000
+      2250: 35000
+      2500: 32500
+      2750: 27500
+      3000: 25000
+      3250: 20000
+      3500: 15000
+      3750: 12500
+      4000: 10000
+      4250: 5000
+      4500: 2500
+  single_first_timer:
+    max: 60000
+    income_ceiling_monthly: 4500
+    status: partial
+    source: [mynicehome_grants, cpf_ehg_guide]
+    note: "Max and ceiling only. The singles band table (an HDB PDF) was not read. Singles are probably out of scope."
+
+cpf_housing_grant_resale:
+  family: {up_to_2_to_4_room: 80000, up_to_5_room_or_bigger: 50000, status: verified, source: mynicehome_grants,
+    note: "Only this HDB-run page was read for these amounts. Income ceiling is in income_ceilings_monthly_household.family_resale_with_cpf_housing_grant." }
+  single: {up_to_2_to_4_room: 40000, up_to_5_room: 25000, income_ceiling_monthly: 8000, status: partial, source: mynicehome_grants }
+proximity_housing_grant_resale:
+  family_live_with: 30000
+  family_live_near: 20000               # within 4 km of parents or child
+  single_live_with: 15000
+  single_live_near: 10000
+  status: verified
+  source: [mynicehome_grants, cpf_ehg_guide]
+combined_max_family_resale: {value: 230000, status: verified, source: mynicehome_grants, note: "As stated: 80,000 + 120,000 + 30,000." }
+
+first_timer_family_ehg_eligibility:     # not exhaustive
+  citizen_age_min: 21
+  continuous_work_months: 12
+  no_private_property_months: 30
+  status: verified
+  source: mynicehome_grants
+
+hdb_housing_loan:
+  interest_rate_pa: {value: 0.026, status: verified, source: [mynicehome_loans, cpf_hdb_vs_bank_loan],
+    note: "Pegged at 0.1 percentage point above the prevailing CPF Ordinary Account rate; reviewed quarterly." }
+  ltv_max: {value: 0.75, status: verified, source: [mynicehome_loans, cpf_hdb_vs_bank_loan],
+    note: "75% of purchase price (new flats), or of the lower of price and valuation (resale). Older sources say 80% or 85%; outdated." }
+  tenure:
+    max_years: 25
+    max_tenure_plus_average_applicant_age: 65     # i.e. tenure <= 65 - average age of applicants
+    max_tenure_plus_remaining_lease: -20           # tenure <= remaining lease of the flat - 20 years
+    rule: "Repayment period: the shortest of 25 years; 65 years minus the average age of applicants; remaining lease of the flat minus 20 years."
+    status: verified
+    source: mynicehome_loans
+  msr_max_share_of_gross_income: {value: 0.30, status: verified, source: [cpf_hdb_vs_bank_loan, mynicehome_loans],
+    note: "Monthly housing loan repayments cannot exceed 30% of gross monthly income." }
+  min_down_payment_share: {value: 0.25, status: verified, source: cpf_hdb_vs_bank_loan, note: "Payable by CPF OA, cash, or both." }
+bank_loan:
+  ltv_max: {value: 0.75, status: verified, source: cpf_hdb_vs_bank_loan, note: "75% of bank valuation or purchase price, whichever is lower." }
+  tdsr_max: {value: 0.55, status: verified, source: cpf_hdb_vs_bank_loan, note: "Total monthly debt obligations; stated for bank loans." }
+  tenure_max_years: {value: 30, status: verified, source: mynicehome_loans, note: "'Up to 30 years' for financial-institution loans, versus 25 for the HDB loan." }
