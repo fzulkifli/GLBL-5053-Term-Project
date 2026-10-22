@@ -58,12 +58,24 @@ def score_options(rows: list[dict], persona: dict, weights: dict | None = None, 
     return out
 
 
+def parse_weights(argv: list[str] | None = None, defaults: dict | None = None) -> dict:
+    """Weights from the command line (any subset); unset criteria keep their config default. Normalised later."""
+    import argparse
+    base = defaults or load_yaml("scoring.yaml")["weights"]
+    ap = argparse.ArgumentParser(description="Rank options for each persona with adjustable criterion weights.")
+    for k, v in base.items():
+        ap.add_argument(f"--{k}", type=float, default=v, help=f"weight for {k} (default {v}); weights are normalised")
+    return vars(ap.parse_args(argv))
+
+
 if __name__ == "__main__":
     import pandas as pd
     from src.household import evaluate_persona
     pd.set_option("display.width", 250)
+    weights = parse_weights()
+    print("weights (normalised):", {k: round(v, 3) for k, v in normalised(weights).items()})
     for per in load_yaml("personas.yaml")["personas"]:
-        df = pd.DataFrame(score_options(evaluate_persona(per), per))
+        df = pd.DataFrame(score_options(evaluate_persona(per), per, weights))
         print(f"\n{per['id']} {per['name']}")
         print(df[["rank", "option", "meets_musts", "score_affordability", "score_waiting", "score_region", "score"]]
               .round(3).to_string(index=False))

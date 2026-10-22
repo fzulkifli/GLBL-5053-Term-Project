@@ -46,6 +46,12 @@ def test_musts_rank_before_score():
     assert [r["meets_musts"] for r in ranked] == [True, False] and ranked[0]["rank"] == 1
 
 
+def test_parse_weights_overrides_subset():
+    d = {"affordability": 0.4, "waiting": 0.3, "region": 0.3}
+    assert s.parse_weights([], d) == d
+    assert s.parse_weights(["--region", "1", "--waiting", "0"], d) == {"affordability": 0.4, "waiting": 0.0, "region": 1.0}
+
+
 def test_score_changes_with_weights():
     rows = [row(300000, wait=12, town="BEDOK"), row(300000, wait=12, town="SEMBAWANG")]
     by_region = s.score_options(rows, P, {"affordability": 0, "waiting": 0, "region": 1})
