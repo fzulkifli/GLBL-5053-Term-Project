@@ -4,6 +4,7 @@ Run: .venv/bin/streamlit run app.py
 """
 from copy import deepcopy
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -63,6 +64,12 @@ with st.sidebar:
     chosen = st.selectbox("Persona", list(names), key="persona", format_func=names.get)
     base = next(p for p in PERSONAS if p["id"] == chosen)
     pid = base["id"]       # widget keys include the persona id so switching persona resets the defaults
+
+    def reset_inputs():
+        for k in list(st.session_state):
+            if k.startswith(("income_", "savings_", "town_", "lease_", "wait_", "w_")) or k in ("disc", "build"):
+                del st.session_state[k]
+    st.button("Reset to persona defaults", on_click=reset_inputs)
     st.caption(base["household"] + ". " + base["tests"])
     towns = sorted(resales["town"].unique())
     persona = dict(base)
@@ -95,29 +102,51 @@ w = normalised(weights)
 
 top = ranked[0]
 if top["meets_musts"]:
-    st.success(f"**Recommended: {top['option']}**  (score {top['score']:.2f})")
+    st.success(f"**Recommended: {top['display_name']}**  (score {top['score']:.2f})")
 else:
     st.warning("**No option meets all of this household's must-haves.** The ranking below is for information only.")
 
-table = pd.DataFrame([{
-    "Rank": r["rank"], "Option": r["option"], "Meets must-haves": "yes" if r["meets_musts"] else "no",
-    "Score": round(r["score"], 3),
-    "Affordability": round(r["score_affordability"], 2), "Waiting": round(r["score_waiting"], 2), "Region": round(r["score_region"], 2),
-    "Price used": money(r["price"]), "Grants": money(r["total_grants"]), "Cash needed": money(r.get("upfront_required")),
-    "Monthly payment": money(r.get("monthly_payment")), "Wait (months)": r["wait_months"],
-    "Remaining lease (yrs)": None if r.get("remaining_lease_years") is None else round(r["remaining_lease_years"]),
-} for r in ranked])
-st.dataframe(table, hide_index=True, use_container_width=True)
+def table_rows(rs):
+    return pd.DataFrame([{
+        "Rank": r["rank"], "Option": r["display_name"], "Score": round(r["score"], 3),
+        "Estimated price": "n/a" if r["price"] is None else f"{money(r['price'])} ({r['bench_confidence']} confidence)",
+        "Price basis": (f"resale benchmark less {disc:.0%} BTO discount" if r["kind"] == "bto" else f"resale benchmark ({r['bench_basis']})"),
+        "Grants": money(r["total_grants"]), "Cash needed": money(r.get("upfront_required")),
+        "Monthly payment": money(r.get("monthly_payment")), "Wait (months)": r["wait_months"],
+        "Remaining lease (yrs)": None if r.get("remaining_lease_years") is None else round(r["remaining_lease_years"]),
+        "Affordability": round(r["score_affordability"], 2), "Waiting": round(r["score_waiting"], 2), "Region": round(r["score_region"], 2),
+        **({"Why it fails": "; ".join(reasons(r, persona))} if not r["meets_musts"] else {}),
+    } for r in rs])
+
+
+passing = [r for r in ranked if r["meets_musts"]]
+failing = [r for r in ranked if not r["meets_musts"]]
+st.subheader("Meets your must-haves")
+if passing:
+    st.dataframe(table_rows(passing), hide_index=True, width="stretch")
+else:
+    st.write("None of the options meets all of this household's must-haves.")
+if failing:
+    st.subheader("Doesn't meet must-haves")
+    st.dataframe(table_rows(failing), hide_index=True, width="stretch")
 
 st.subheader("Why each option scored as it did")
-contrib = pd.DataFrame({r["option"]: {k: w[k] * r[f"score_{k}"] for k in w} for r in ranked}).T
-st.bar_chart(contrib)
+st.caption("Bars are weighted criterion scores and add up to each option's total score. Options that fail a must-have are greyed out.")
+long = pd.DataFrame([{"Option": r["display_name"], "Criterion": k.capitalize(), "Weighted score": w[k] * r[f"score_{k}"],
+                      "Meets must-haves": r["meets_musts"]} for r in ranked for k in w])
+chart = alt.Chart(long).mark_bar(stroke="white", strokeWidth=1).encode(
+    y=alt.Y("Option:N", sort=[r["display_name"] for r in ranked], axis=alt.Axis(labelLimit=500, title=None)),
+    x=alt.X("Weighted score:Q", title="Weighted score (sums to the option's total)"),
+    color=alt.condition(alt.datum["Meets must-haves"], alt.Color("Criterion:N", legend=alt.Legend(title="Criterion")), alt.value("#c9c9c9")),
+    tooltip=["Option", "Criterion", alt.Tooltip("Weighted score:Q", format=".3f"), "Meets must-haves"],
+).properties(height=60 * len(ranked) + 40)
+st.altair_chart(chart, width="stretch")
 for r in ranked:
-    with st.expander(f"{r['rank']}. {r['option']}"):
+    with st.expander(f"{r['rank']}. {r['display_name']}"):
         bad = reasons(r, persona)
         st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
         if r["kind"] == "bto":
-            st.write(f"Price = resale-equivalent benchmark {money(r['benchmark_price'])} less a {disc:.0%} assumed BTO discount "
+            st.write(f"Estimated price = resale-equivalent benchmark {money(r['benchmark_price'])} less a {disc:.0%} assumed BTO discount "
                      f"(HDB has not published prices). Estimated completion {r['est_completion']}.")
         st.write(f"Benchmark ({r['bench_basis']}): n = {r['bench_n']}, ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
         if r.get("loan") is not None:

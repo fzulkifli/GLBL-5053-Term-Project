@@ -18,7 +18,9 @@ def run(persona_id=None):
 def test_default_persona_recommends_bto():
     at = run()
     assert not at.exception
-    assert "BTO SBW01 Sembawang" in at.success[0].value
+    assert "Sembawang BTO (4-room)" in at.success[0].value
+    assert len(at.dataframe) == 2                       # meets / doesn't meet must-haves
+    assert "Why it fails" in at.dataframe[1].value.columns and "Why it fails" not in at.dataframe[0].value.columns
 
 
 def test_p2_recommends_older_resale():
@@ -33,6 +35,14 @@ def test_all_zero_weights_shows_error_not_crash():
         s.set_value(0.0)
     at.run()
     assert not at.exception and at.error
+
+
+def test_reset_button_restores_defaults():
+    at = run()
+    at.sidebar.number_input[0].set_value(9000).run()
+    assert at.sidebar.number_input[0].value == 9000
+    at.sidebar.button[0].click().run()
+    assert at.sidebar.number_input[0].value == 6000
 
 
 def test_impossible_musts_warns():

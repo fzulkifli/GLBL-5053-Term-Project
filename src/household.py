@@ -95,6 +95,10 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     return row
 
 
+def friendly_flat(flat_type: str) -> str:
+    return flat_type.replace(" ROOM", "-room").title().replace("-Room", "-room")
+
+
 def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict | None = None,
                      projects: list[dict] | None = None, cfg: dict | None = None,
                      bto_discount: float | None = None, bench_fn=benchmark) -> list[dict]:
@@ -104,6 +108,9 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
     projects = load_projects() if projects is None else projects
     default_wait = a["bto_waiting_time"]["months_launch_to_key_collection"]["value"]
     rows, area_by_type = [], {}
+    per_town = {}
+    for p in projects:
+        per_town.setdefault((p["town"], p["flat_type"]), set()).add(p["project_id"])
     for p in projects:
         area = float(p["floor_area_sqm_assumed"])
         area_by_type.setdefault(p["flat_type"], area)
@@ -117,7 +124,10 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
         price = None if b.median is None else b.median * (1 - disc)
         rows.append(evaluate_option(persona, f"BTO {p['project_id']} {p['town'].title()} {p['flat_type']}", "bto",
                                     price, a, wait, town=p["town"], est_completion=est, benchmark_price=b.median,
-                                    bto_discount=disc, remaining_lease_years=a["bto_lease_years"]["value"],
+                                    bto_discount=disc, display_name=(
+                                        f"{p['town'].title()} BTO ({friendly_flat(p['flat_type'])})"
+                                        + (f" [{p['project_id']}]" if len(per_town[(p['town'], p['flat_type'])]) > 1 else "")),
+                                    remaining_lease_years=a["bto_lease_years"]["value"],
                                     bench_n=b.n, bench_step=b.step, bench_confidence=b.confidence,
                                     bench_basis="lease-matched"))
     area = area_by_type.get(persona["flat_type"])
@@ -129,6 +139,7 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
                                     "resale", b.median, a, a["resale_wait_months"]["value"],
                                     town=persona["preferred_town"], bench_n=b.n, bench_step=b.step,
                                     bench_confidence=b.confidence, bench_basis=basis,
+                                    display_name=f"{persona['preferred_town'].title()} resale now, {tag} ({friendly_flat(persona['flat_type'])})",
                                     remaining_lease_years=b.median_remaining_lease_years))
     return rows
 
