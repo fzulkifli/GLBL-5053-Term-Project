@@ -23,7 +23,7 @@ def test_cpf_grant_resale_by_size_and_ceiling():
 
 
 def test_monthly_payment_known_value():
-    assert h.monthly_payment(300000, 0.026, 25) == pytest.approx(1363.4, abs=0.5)
+    assert h.monthly_payment(300000, 0.026, 25) == pytest.approx(1361.0, abs=0.5)
     assert h.monthly_payment(12000, 0, 1) == 1000
 
 
