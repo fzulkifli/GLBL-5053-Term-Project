@@ -14,5 +14,5 @@ region:                   # town-level only, no geocoding
 #   cash headroom   = 1 - cash needed / savings
 #   payment headroom = 1 - monthly payment / (MSR cap x income)
 # so options that need less borrowing and less cash score higher.
-# Must-haves (ranking rule): an option that is unaffordable, or exceeds the persona's wait limit, ranks below every
+# Must-haves (ranking rule): an option that is unaffordable, exceeds the persona's wait limit, or is below its minimum remaining lease, ranks below every
 # option that meets both, whatever its score. The score is still shown.

@@ -76,6 +76,8 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     row.update(ehg=ehg, cpf_housing_grant=cpf, total_grants=ehg + cpf)
     limit = persona["wait_limit_months"]
     row["wait_ok"] = limit is None or wait_months <= limit
+    min_lease, lease = persona.get("min_remaining_lease_years"), extra.get("remaining_lease_years")
+    row["lease_ok"] = min_lease is None or (lease is not None and lease >= min_lease)
     if price is None:
         return row
     ltv = a["hdb_housing_loan"]["ltv_max"]["value"]
@@ -115,15 +117,19 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
         price = None if b.median is None else b.median * (1 - disc)
         rows.append(evaluate_option(persona, f"BTO {p['project_id']} {p['town'].title()} {p['flat_type']}", "bto",
                                     price, a, wait, town=p["town"], est_completion=est, benchmark_price=b.median,
-                                    bto_discount=disc,
+                                    bto_discount=disc, remaining_lease_years=a["bto_lease_years"]["value"],
                                     bench_n=b.n, bench_step=b.step, bench_confidence=b.confidence,
                                     bench_basis="lease-matched"))
     area = area_by_type.get(persona["flat_type"])
-    b = benchmark(resales, persona["preferred_town"], persona["flat_type"], area, cfg).all_leases
-    rows.append(evaluate_option(persona, f"Buy resale now ({persona['preferred_town'].title()} {persona['flat_type']})",
-                                "resale", b.median, a, a["resale_wait_months"]["value"],
-                                town=persona["preferred_town"], bench_n=b.n, bench_step=b.step,
-                                bench_confidence=b.confidence, bench_basis="all-leases"))
+    pair = benchmark(resales, persona["preferred_town"], persona["flat_type"], area, cfg)
+    min_years = pair.lease_matched.min_remaining_lease_years
+    for b, basis, tag in ((pair.lease_matched, "lease-matched", f"lease > {min_years:g} yrs"),
+                          (pair.all_leases, "all-leases", "older / all leases")):
+        rows.append(evaluate_option(persona, f"Buy resale now, {tag} ({persona['preferred_town'].title()} {persona['flat_type']})",
+                                    "resale", b.median, a, a["resale_wait_months"]["value"],
+                                    town=persona["preferred_town"], bench_n=b.n, bench_step=b.step,
+                                    bench_confidence=b.confidence, bench_basis=basis,
+                                    remaining_lease_years=b.median_remaining_lease_years))
     return rows
 
 
@@ -141,7 +147,7 @@ if __name__ == "__main__":
         print(f"\n{per['id']} {per['name']}")
         df = pd.DataFrame(evaluate_persona(per))
         print(df[["option", "benchmark_price", "price", "total_grants", "effective_cost", "upfront_required", "monthly_payment",
-                  "msr_share", "wait_months", "wait_ok", "affordable", "bench_n", "bench_step"]].round(3).to_string(index=False))
+                  "msr_share", "wait_months", "wait_ok", "lease_ok", "affordable", "bench_n", "bench_step"]].round(3).to_string(index=False))
         a = load_yaml("assumptions.yaml")
         for r in df[df.kind == "bto"].itertuples():
             print(f"  break-even discount, {r.option}: {breakeven_discount(per, r.benchmark_price, a)}")

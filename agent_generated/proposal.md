@@ -68,7 +68,7 @@ Principle: every number the user sees comes from `tools.py`. The agent receives 
 1. **Plain-LLM baseline:** give the same persona and projects to an LLM with no tools. Compare it with the agent on the checks below.
 2. **Numeric fidelity:** extract every number in each explanation and check it against tool output. Report the mismatch rate for both systems.
 3. **Ranking stability:** report each persona's rank-flip points; show the explainer surfaces them.
-Personas: 2 fixed households for the prototype (trimmed from 4 on 2026-10-21; see `config/personas.yaml`): a first-timer couple who gets EHG, and a higher-income couple in a hurry above the EHG cap. The original four (low-income, mid-income, high income above the EHG cap, long-wait) are future work. Fixed personas make the whole evaluation reproducible and cacheable.
+Personas: 2 fixed, **illustrative** households for the prototype (see `config/personas.yaml`), chosen to show two typical situations rather than to represent real households: P1 a long-term BTO buyer (minimum acceptable remaining lease 80 years, prefers Sembawang) and P2 a budget-focused resale buyer (open to older flats, prefers Bedok). The original four (low-income, mid-income, high income above the EHG cap, long-wait) and the two earlier drafts are future work.
 
 ## 6. Budget and risk
 - **Cost:** about $0.30 estimated for a full evaluation run on Haiku 4.5 through OpenRouter, well inside the $1 to $3 cap. Cache every response; log tokens per call; stop at a hard $2 ceiling in code.

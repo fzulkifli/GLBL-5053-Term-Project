@@ -35,6 +35,7 @@ class Benchmark:
     towns_used: list[str]
     steps_tried: list[tuple[str, int]]
     min_remaining_lease_years: float | None
+    median_remaining_lease_years: float | None = None   # of the comparables used
 
 
 @dataclass
@@ -61,6 +62,7 @@ def summarise(result: ComparablesResult, label: str, min_years: float | None) ->
         n=result.n, step=result.step, confidence=result.confidence,
         towns_used=result.towns_used, steps_tried=result.steps_tried,
         min_remaining_lease_years=min_years,
+        median_remaining_lease_years=None if empty else float(result.comparables["remaining_lease_months"].median()) / 12,
     )
 
 

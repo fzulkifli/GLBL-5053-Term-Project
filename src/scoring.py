@@ -1,7 +1,7 @@
 """Stage 5: transparent fit score for each option, from stage 4 rows. Deterministic; parameters in config/scoring.yaml.
 
 Three criteria, each in [0, 1]: affordability, waiting time, region (town level). Score = weighted sum.
-Must-haves (affordable, within the wait limit) decide rank first; the score orders options within each group.
+Must-haves (affordable, within the wait limit, at or above the minimum remaining lease) decide rank first; the score orders options within each group.
 """
 from src.comparables import load_config as load_comparables_config
 from src.household import load_yaml
@@ -51,7 +51,7 @@ def score_options(rows: list[dict], persona: dict, weights: dict | None = None, 
                 "region": region_score(r, persona, sc, comp_cfg)}
         out.append({**r, **{f"score_{k}": v for k, v in crit.items()},
                     "score": sum(w[k] * crit[k] for k in w),
-                    "meets_musts": bool(r.get("affordable")) and bool(r["wait_ok"])})
+                    "meets_musts": bool(r.get("affordable")) and bool(r["wait_ok"]) and bool(r.get("lease_ok", True))})
     out.sort(key=lambda x: (not x["meets_musts"], -x["score"]))
     for i, r in enumerate(out, 1):
         r["rank"] = i
@@ -77,5 +77,5 @@ if __name__ == "__main__":
     for per in load_yaml("personas.yaml")["personas"]:
         df = pd.DataFrame(score_options(evaluate_persona(per), per, weights))
         print(f"\n{per['id']} {per['name']}")
-        print(df[["rank", "option", "meets_musts", "score_affordability", "score_waiting", "score_region", "score"]]
+        print(df[["rank", "option", "meets_musts", "lease_ok", "remaining_lease_years", "score_affordability", "score_waiting", "score_region", "score"]]
               .round(3).to_string(index=False))
