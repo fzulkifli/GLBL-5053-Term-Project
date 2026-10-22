@@ -1,0 +1,22 @@
+# Demo personas. Supplied by the user on 2026-10-21 (trimmed from four to two for the prototype). Written to file by
+# Claude Code. All figures are demo placeholders, not data. The other two personas (low-income; high income above the
+# EHG cap with a long wait) are future work.
+personas:
+  - id: P1
+    name: First-timer couple
+    household: Married, first-timers, no children
+    income_monthly: 6000
+    savings: 80000            # cash + CPF OA
+    flat_type: 4 ROOM
+    wait_limit_months: null   # no time pressure
+    preferred_town: BEDOK
+    tests: "Gets EHG (mid-band); no time pressure, so price, grants and region drive the ranking between Bedok and Sembawang"
+  - id: P2
+    name: Higher-income couple in a hurry
+    household: Married, first-timers, one child
+    income_monthly: 12000
+    savings: 250000
+    flat_type: 4 ROOM
+    wait_limit_months: 36     # must move within ~3 years
+    preferred_town: SEMBAWANG
+    tests: "Above the $9,000 EHG cap, so no EHG; the waiting-time limit should make 'Buy resale now' competitive or the winner"
