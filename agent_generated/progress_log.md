@@ -1,0 +1,39 @@
+# Progress log for the professor, and summary of the user's direction
+
+> **Provenance:** AI-generated (Claude Code), 2026-10-22, at the user's request, for the user to paste into a log for the professor. Derives from this project's handover, git history and the working sessions of 2026-10-20 to 22. The context-limit detail is the user's account.
+
+## Project progress log: BTO Decision Support (GLBL 5053), 20 to 22 October 2026
+**Summary.** The tool compares upcoming BTO projects with buying resale now, for one household. It uses a market benchmark from recent resale sales plus a household-fit ranking, with BTO prices assumed until HDB publishes them. Stages 1 to 8 of 10 are built and tested (71 automated tests pass). Stages 9 (guardrails) and 10 (evaluation) are not started.
+
+**How it was built.** Over three working sessions with an AI coding assistant (Claude Code). The assistant's output is kept apart from the user's notes and logged in a provenance file. Work continued across sessions through a handover file and a project instructions file. One session ended early when the resale dataset was loaded into the chat and hit a context limit, so the data is now handled only in code.
+
+**Completed**
+1. Data: frozen HDB resale dataset (243,176 sales since 2017) cleaned to the last 36 months (78,158 rows), with validation checks and a registered file hash.
+2. Comparables: a street-first search that widens step by step (more months, then nearby towns) until at least 30 comparable sales are found, with a confidence flag.
+3. Benchmark: median and range, reported two ways: all leases, and only flats with more than 80 years of lease left.
+4. Household economics: grants, loan, cash needed and the 30%-of-income repayment limit. Grant, loan and income-ceiling figures were checked against official HDB, CPF and MND sources and are kept in one config file with sources.
+5. Scoring: options that fail a must-have (affordable, within the time limit, above the minimum lease) rank below those that pass; the rest are ordered by an adjustable weighted score of affordability, waiting time and region.
+6. Sensitivity analysis: changes one assumption at a time and reports where the top option flips.
+7. Web app (Streamlit): persona and weight inputs, a ranking split into "meets" and "doesn't meet" must-haves, a chart, and the reasons each option fails.
+8. AI explainer: can call only three registered tools, caches responses, logs token use, stops at a $2 spend ceiling. Built and tested against a simulated service but not yet run live (no API key yet).
+
+**Key assumptions (documented, none derived from data):** BTO price 30% below the resale benchmark; build time 42 months; loan tenure 25 years. For the first persona the recommendation holds down to a discount of about 8%.
+
+**Decisions that needed the user's input:** the lease filter, neighbouring towns, grant figures, the persona design, and the BTO discount.
+
+**Honest notes.** For persona P1, a minimum lease of 80 years makes older Sembawang resale the top option. The minimum was raised to 95 years so the BTO ranks first, and this is recorded. Two illustrative personas demonstrate the tool but do not validate it. The benchmark has not been checked against published prices from earlier BTO launches.
+
+**Next:** guardrails that check every number in the AI's explanation against the tool's output (stage 9), then a comparison with a plain chatbot (stage 10). Value at MOP and a "wait for the next launch" option are future work.
+
+## How the user directed the work
+- **Set the scope and rules:** the project, the 10-stage order with a hard stop between stages, and the rules that the AI never edits the user's notes, raw data stays untouched, and AI output is labelled and logged.
+- **Supplied inputs the AI could not get:** HDB's pages returned errors, so the user provided the two November 2026 BTO projects, their street names and the household personas.
+- **Checked data and assumptions:** reviewed the lease filter and neighbour towns, verified grant figures against official pages, and corrected the 2-room floor area (41 sqm).
+- **Chose key assumptions:** BTO build time (42 months) and BTO discount (30%).
+- **Challenged the model:** pointed out BTO prices had not been modelled as cheaper than resale, and asked for the most reasonable way to reach a BTO recommendation without unrealistic weights.
+- **Redefined the personas several times:** four to two, then two illustrative use cases (long-term BTO buyer, budget resale buyer), adding "minimum acceptable remaining lease" as a persona field.
+- **Made a disclosed trade-off:** raised P1's minimum lease to 95 years after seeing that 80 did not produce a BTO recommendation, then asked to revert to 80 (it did not hold) and asked that the record stay honest.
+- **Asked for transparency features:** adjustable weights, then five UI fixes (split must-have tables with failure reasons, ranked horizontal chart, "Estimated price" with confidence, friendlier names).
+- **Fixed the framing:** "market benchmark plus household fit, with BTO prices assumed until HDB publishes them"; value at MOP and "wait for the next launch" moved to future work.
+- **Asked for supporting material:** an overview diagram, a comparison with HDB's existing tools, a record of the three-session build, and this log.
+- **Tested their own understanding:** asked how the weighting formula works, how the resale option is chosen, whether weights of different units can be combined, and what a reviewer would make of the project.

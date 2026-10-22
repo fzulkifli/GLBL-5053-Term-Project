@@ -46,6 +46,7 @@ Curated, augmented, or synthetic versions of raw material live in `agent_generat
 | `app.py`, `tests/test_app.py` | AI | household, scoring, sensitivity report | 2026-10-21 | Stage 7 UI; `streamlit` added to requirements.txt |
 | `src/llm.py`, `src/agent.py`, `config/llm.yaml`, `tests/test_agent.py` | AI | household, scoring, sensitivity | 2026-10-21 | Stage 8; model id and prices unverified; no live call yet |
 | `agent_generated/tool_overview.svg`, `agent_generated/tool_overview.png` | AI-generated schematic of the tool (the PNG is a Chrome screenshot of the SVG) | CLAUDE.md stages, `src/`, config files | 2026-10-22 | For the presentation; update if stages change (stage 9 and 10 shown as not built) |
+| `agent_generated/progress_log.md` | AI-generated at the user's request (log text and summary of the user's direction) | HANDOVER.md, git history, sessions 2026-10-20 to 22 | 2026-10-22 | For the user to paste into a log for the professor |
 | `config/personas.yaml` | User-supplied illustrative personas (chat 2026-10-21, replaced twice), written to file by Claude | User's chat message | 2026-10-21 | Demo placeholders |
 | `CLAUDE.md` | Co-authored (user decisions, Claude wording) | project_brainstorming.md, interview | 2026-10-20 | Live file |
 | `PROVENANCE.md` | AI-maintained | n/a | 2026-10-20 | Live file |
