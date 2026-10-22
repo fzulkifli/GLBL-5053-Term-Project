@@ -41,6 +41,7 @@ Curated, augmented, or synthetic versions of raw material live in `agent_generat
 | `agent_generated/bto_projects_review_notes.md` | AI-generated: blanks, street checks, draft personas | bto_projects.csv, resales.csv | 2026-10-21 | For user review |
 | `notes_human/existing_tools.md` | User's content, written to file by Claude at the user's request | User's chat message | 2026-10-21 | New file in notes_human; presentation use |
 | `src/household.py`, `tests/test_household.py` | AI | assumptions.yaml, benchmark | 2026-10-21 | Stage 4 |
+| `src/scoring.py`, `config/scoring.yaml`, `tests/test_scoring.py` | AI | household.py, assumptions.yaml | 2026-10-21 | Stage 5; weights are proposed defaults |
 | `config/personas.yaml` | User-supplied personas (chat 2026-10-21), written to file by Claude | User's chat message | 2026-10-21 | Demo placeholders |
 | `CLAUDE.md` | Co-authored (user decisions, Claude wording) | project_brainstorming.md, interview | 2026-10-20 | Live file |
 | `PROVENANCE.md` | AI-maintained | n/a | 2026-10-20 | Live file |

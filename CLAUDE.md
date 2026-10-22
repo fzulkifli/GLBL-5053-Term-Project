@@ -55,6 +55,7 @@ Do NOT start the next stage until the current stage has been tested and the user
 - Clean data (stage 1): `.venv/bin/python -m src.clean` (reads the frozen raw CSV, writes `data/processed/`)
 - Tests: `.venv/bin/python -m pytest tests -q`
 - Comparables (stage 2): `from src.comparables import load_resales, select_comparables` (parameters in `config/comparables.yaml`)
+- Scoring (stage 5): `.venv/bin/python -m src.scoring` (weights in `config/scoring.yaml`)
 - Household economics (stage 4): `.venv/bin/python -m src.household` (personas in `config/personas.yaml`)
 - Benchmark (stage 3): `from src.benchmark import benchmark` returns the all-leases and lease-matched summaries side by side
 

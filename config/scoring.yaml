@@ -1,0 +1,18 @@
+# AI-generated 2026-10-21 (Claude Code). Stage 5 scoring parameters for src/scoring.py.
+# PROPOSED defaults, not sourced facts; the user can change the weights (UI sliders in stage 7). Pending user review.
+weights:                  # normalised to sum to 1 before use
+  affordability: 0.4
+  waiting: 0.3
+  region: 0.3
+waiting:
+  max_months: 60          # waiting time at or beyond this scores 0; 0 months scores 1 (linear)
+region:                   # town-level only, no geocoding
+  same_town: 1.0
+  neighbour_town: 0.5     # a town in config/comparables.yaml `neighbours` of the preferred town (symmetric)
+  other: 0.0
+# Affordability score = 0 if savings cannot cover the cash need after the max permitted loan; otherwise the mean of
+#   cash headroom   = 1 - cash needed / savings
+#   payment headroom = 1 - monthly payment / (MSR cap x income)
+# so options that need less borrowing and less cash score higher.
+# Must-haves (ranking rule): an option that is unaffordable, or exceeds the persona's wait limit, ranks below every
+# option that meets both, whatever its score. The score is still shown.
