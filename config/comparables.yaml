@@ -22,6 +22,10 @@ ladder:
   - {name: "any-area", months: 36, area_tolerance: null, towns: same,       confidence: medium}
   - {name: "nearby",   months: 36, area_tolerance: 0.15, towns: neighbours, confidence: low}
 
+# Street-level step, tried BEFORE the ladder only when a project lists nearby_streets (agent_generated/bto_projects.csv).
+# Same town, resale sales on those exact street names only. PROPOSED defaults (added 2026-10-21); falls back to the ladder.
+street_step: {name: "street", months: 36, area_tolerance: 0.15, confidence: medium}
+
 # If no step reaches min_comparables, the widest step's rows are returned with confidence "insufficient".
 
 # Nearby towns used by the last ladder step. Chosen 2026-10-21 with the user: at most TWO per town.

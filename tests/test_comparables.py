@@ -119,3 +119,14 @@ def test_real_data_tengah_has_no_history_and_falls_back():
 def test_real_data_sparse_town_is_widened_or_flagged():
     r = comp.select_comparables(comp.load_resales(), "BUKIT TIMAH", "5 ROOM", 110)
     assert r.confidence in {"medium", "low", "insufficient"} and r.confidence != "high"
+
+
+def test_street_step_first_then_falls_back():
+    cfg = {**CFG, "street_step": {"name": "street", "months": 36, "area_tolerance": None, "confidence": "medium"}}
+    df = frame(rows("A", 3), rows("A", 3))
+    df["street_name"] = ["X"] * 3 + ["Y"] * 3
+    r = comp.select_comparables(df, "A", "4 ROOM", 90, cfg, streets=["x"])
+    assert (r.step, r.n, r.confidence) == ("street", 3, "medium")
+    r = comp.select_comparables(df, "A", "4 ROOM", 90, cfg, streets=["Z"])          # no sales on Z
+    assert r.step == "tight" and r.steps_tried[0] == ("street", 0)
+    assert comp.select_comparables(df, "A", "4 ROOM", 90, cfg).steps_tried[0][0] == "tight"   # no streets: unchanged

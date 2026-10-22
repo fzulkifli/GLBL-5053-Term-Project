@@ -37,8 +37,13 @@ Curated, augmented, or synthetic versions of raw material live in `agent_generat
 | `raw_materials/README.md`, `review/README.md` | AI-written folder notes (session 1) | n/a | 2026-10-20 | Describe the folder rules; no data |
 | `requirements.txt`, `.gitignore` | AI | n/a | 2026-10-20 | Setup files. `.gitignore` gained `.DS_Store` on 2026-10-21 when the git repo was created |
 | `logs/provenance.jsonl` | Written by `src/ingest.py` and Claude | n/a | 2026-10-20 | Append-only machine log |
+| `agent_generated/bto_projects.csv` | Hand-entered by the user (table pasted 2026-10-21), formatted by Claude; AI-added column `floor_area_sqm_assumed` | HDB project pages (HTTP 503, not saved) | 2026-10-21 | Draft, awaiting user verification |
+| `agent_generated/bto_projects_review_notes.md` | AI-generated: blanks, street checks, draft personas | bto_projects.csv, resales.csv | 2026-10-21 | For user review |
+| `notes_human/existing_tools.md` | User's content, written to file by Claude at the user's request | User's chat message | 2026-10-21 | New file in notes_human; presentation use |
 | `CLAUDE.md` | Co-authored (user decisions, Claude wording) | project_brainstorming.md, interview | 2026-10-20 | Live file |
 | `PROVENANCE.md` | AI-maintained | n/a | 2026-10-20 | Live file |
+
+Note 2026-10-21: both HDB BTO detail pages returned HTTP 503, so no raw copies exist for them; `bto_projects.csv` relies on the user's verification. `src/comparables.py`, `src/benchmark.py` and `config/comparables.yaml` gained street-level matching (`street_step`).
 
 ## Raw materials register
 | File | Source URL | Retrieved | SHA-256 | Notes |

@@ -42,6 +42,7 @@ def select_comparables(
     area_sqm: float | None = None,
     config: dict | None = None,
     min_remaining_lease_years: float | None = None,
+    streets: list[str] | None = None,
 ) -> ComparablesResult:
     """Return comparables for `flat_type` in `town` (and, if needed, its neighbours).
 
@@ -49,6 +50,8 @@ def select_comparables(
     `min_remaining_lease_years`, when set, keeps only sales with strictly more than that
     many years of lease left, at every ladder step. The recency window is still anchored
     to the latest month of the unfiltered data.
+    `streets`, when given, are tried first (config `street_step`, same town only); if that step
+    has fewer than `min_comparables` rows the normal town ladder runs as before.
     """
     cfg = config or load_config()
     town, flat_type = town.strip().upper(), flat_type.strip().upper()
@@ -59,10 +62,15 @@ def select_comparables(
 
     steps_tried: list[tuple[str, int]] = []
     result = None
-    for step in cfg["ladder"]:
+    steps = cfg["ladder"]
+    if streets and cfg.get("street_step"):
+        steps = [{**cfg["street_step"], "towns": "same", "streets": [x.strip().upper() for x in streets]}] + steps
+    for step in steps:
         towns = [town] + (cfg["neighbours"].get(town, []) if step["towns"] == "neighbours" else [])
         cutoff = latest - pd.DateOffset(months=step["months"] - 1)
         mask = base["town"].isin(towns) & (base["month"] >= cutoff)
+        if "streets" in step:
+            mask &= base["street_name"].isin(step["streets"])
         tol = step["area_tolerance"]
         if tol is not None and area_sqm is not None:
             mask &= (base["floor_area_sqm"] - area_sqm).abs() <= tol * area_sqm

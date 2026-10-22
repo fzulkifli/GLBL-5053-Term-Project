@@ -10,7 +10,7 @@ A household choosing between BTO projects faces three questions: what will it re
 ## 2. Scope (cut to fit solo, under 4 weeks)
 **In scope**
 - Frozen HDB resale dataset (data.gov.sg, pulled once, hashed).
-- 5 to 8 hand-entered BTO projects from one recent launch, with source URLs.
+- Hand-entered BTO projects from one recent launch, with source URLs. Updated 2026-10-21: the prototype uses the two projects the user supplied (Bedok, Sembawang) from the November 2026 launch, one row per project x flat type in `bto_projects.csv`.
 - Resale-equivalent benchmark from comparables (median, IQR, n, confidence flag).
 - Effective purchase cost after grants and a simple affordability check.
 - Waiting-time cost.
@@ -23,6 +23,8 @@ A household choosing between BTO projects faces three questions: what will it re
 - Commute, parent proximity, amenities (optional modules, straight-line distance if time allows).
 - Critic agent (stretch only).
 - Live data, routing APIs, a single predicted "true value".
+- **More BTO projects** (the original target was 5 to 8): the table takes extra rows with no code change. Moved to future work 2026-10-21.
+- **Coordinate-based comparable matching** (OneMap geocoding of project and resale blocks) in place of town and street-name matching.
 - Control for flat model in the benchmark (added 2026-10-21 at the user's request; not implemented). Resale comparables mix flat models (Standard, Improved, New Generation, Model A, Premium Apartment, DBSS, etc.). In older towns like Bedok, flats with more than 80 years of lease left are mostly newer models, so the gap between the lease-matched and all-leases benchmark reflects both lease length and flat type. A later version could filter or group comparables by flat model, or adjust for it, to separate the two effects. Until then the benchmark output carries the note: "Benchmark does not control for flat model; older towns may mix very different flat types."
 
 ## 3. Architecture
@@ -82,5 +84,5 @@ Personas: 4 fixed households (for example low-income first-timers, mid-income co
 
 ## 8. Open questions for the user
 1. Confirm OpenRouter model choice (Haiku 4.5 recommended; check current prices).
-2. Which launch (for example June 2026) should supply the 5 to 8 projects?
+2. ~~Which launch should supply the projects?~~ Answered 2026-10-21: the November 2026 launch, two projects.
 3. Do you want the four personas defined together next?
