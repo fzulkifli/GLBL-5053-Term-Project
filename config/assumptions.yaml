@@ -156,8 +156,8 @@ bank_loan:
 
 # Added 2026-10-21 (Claude Code), stage 4. Not from an official page I could read.
 bto_waiting_time:
-  months_launch_to_key_collection: {value: 48, status: unverified,
-    note: "ASSUMPTION used when a project has no est_completion in bto_projects.csv (HDB has not published one). Basis: web-search summaries of MND written answers (mnd.gov.sg Q&As on BTO waiting times; the pages render client-side and could not be read directly): key collections in 2017-2021 had a median of 44 months (range 39-52); projects launched in 2022-23 had a median of 4-4.5 years; HDB aims for 3-4 years from 2024; a June 2026 launch guide lists one project at 52 months. HDB measures selection-to-key-collection, not launch-to-key-collection. 48 months (4 years) is the middle of those figures. Stage 6 should vary it (e.g. 36 to 54)." }
+  months_launch_to_key_collection: {value: 42, status: user-provided,
+    note: "Set to 42 by the user on 2026-10-21 (average build time). Earlier draft was 48. ASSUMPTION used when a project has no est_completion in bto_projects.csv (HDB has not published one). Basis: web-search summaries of MND written answers (mnd.gov.sg Q&As on BTO waiting times; the pages render client-side and could not be read directly): key collections in 2017-2021 had a median of 44 months (range 39-52); projects launched in 2022-23 had a median of 4-4.5 years; HDB aims for 3-4 years from 2024; a June 2026 launch guide lists one project at 52 months. HDB measures selection-to-key-collection, not launch-to-key-collection. Stage 6 should vary it (e.g. 36 to 54)." }
 resale_wait_months: {value: 0, status: assumption, note: "Buy-resale-now row: no waiting time modelled (legal completion takes a few months)." }
 loan_model:
   assumed_tenure_years: {value: 25, status: assumption, note: "The rule is min(25, 65 - average age, remaining lease - 20); applicant ages are not in the personas, so the 25-year cap is used." }
