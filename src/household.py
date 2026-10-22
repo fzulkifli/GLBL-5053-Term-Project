@@ -97,7 +97,7 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
 
 def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict | None = None,
                      projects: list[dict] | None = None, cfg: dict | None = None,
-                     bto_discount: float | None = None) -> list[dict]:
+                     bto_discount: float | None = None, bench_fn=benchmark) -> list[dict]:
     a = a or load_yaml("assumptions.yaml")
     disc = a["bto_price_discount"]["value"] if bto_discount is None else bto_discount
     resales = load_resales() if resales is None else resales
@@ -110,7 +110,7 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
         if p["flat_type"] != persona["flat_type"]:
             continue
         streets = [s for s in p["nearby_streets"].split(";") if s]
-        pair = benchmark(resales, p["town"], p["flat_type"], area, cfg, streets=streets or None)
+        pair = bench_fn(resales, p["town"], p["flat_type"], area, cfg, streets=streets or None)
         b = pair.lease_matched
         est = p["est_completion"] or add_months(p["launch"], default_wait)
         wait = (pd.Period(est, "M") - pd.Period(p["launch"], "M")).n
@@ -121,7 +121,7 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
                                     bench_n=b.n, bench_step=b.step, bench_confidence=b.confidence,
                                     bench_basis="lease-matched"))
     area = area_by_type.get(persona["flat_type"])
-    pair = benchmark(resales, persona["preferred_town"], persona["flat_type"], area, cfg)
+    pair = bench_fn(resales, persona["preferred_town"], persona["flat_type"], area, cfg)
     min_years = pair.lease_matched.min_remaining_lease_years
     for b, basis, tag in ((pair.lease_matched, "lease-matched", f"lease > {min_years:g} yrs"),
                           (pair.all_leases, "all-leases", "older / all leases")):
