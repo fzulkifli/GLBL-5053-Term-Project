@@ -2,6 +2,12 @@
 
 > **Provenance:** AI-generated (Claude Code). Last updated 2026-10-21 (session 3: BTO table, street-level matching, stage 4 built). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; the dated `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
 
+## How the prototype was built (three sessions, not one)
+> Recorded at the user's request on 2026-10-21. The reasons below are the user's account; I did not witness the earlier sessions beyond what the files and git history show.
+- **Three sessions.** Session 1 (2026-10-20): planning, interview, research, proposal, workflow. Session 2 (2026-10-20 to 21): stages 1 to 3 and the grant verification. Session 3 (2026-10-21): the BTO table, personas, street-level matching, and stages 4 to 8.
+- **Why not one.** (1) A context-limit failure, when the resale CSV was loaded into the chat (per the user). This is why the data is handled in code (`src/clean.py`, pandas) and never pasted into the conversation. (2) Decision points that needed the user's input before work could continue: the lease filter (the lease-matched benchmark beside the all-leases one), the neighbour towns (cut to two per town), the grant and ceiling figures (verified against official pages), and the personas (replaced several times).
+- **What carried the work across sessions.** This HANDOVER.md and CLAUDE.md. Each new session started by reading them for status, blockers, decisions and commands, then picked up where the last stopped. PROVENANCE.md and the git history hold the file-level record.
+
 ## Done
 - **Planning:** project description, interview, research, proposal, workflow (`notes_human/`, `agent_generated/`). Decisions are recorded in CLAUDE.md.
 - **Stage 1, ingest and clean (confirmed by the user).**
