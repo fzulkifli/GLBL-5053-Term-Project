@@ -38,3 +38,17 @@ All figures are placeholders I invented for the demo, not data. Incomes are gros
 | P4 | Long-wait constraint | Married couple + 1 child, living with in-laws | $8,000 | $120,000 | 3 ROOM or 4 ROOM | Must move within ~3 years | Sembawang | Waiting time dominates; project with later completion drops |
 
 Questions: (a) are these the right incomes and savings? (b) should any persona be a single or second-timer? I kept all as first-time married couples, the simplest case. (c) P4's "3 years" is the wait limit; confirm.
+
+## 4. Update 2026-10-21 (after your reply)
+`nearby_streets` filled: BDK01 = `BEDOK STH RD;UPPER EAST COAST RD` (your "Bedok South Rd" is spelled `BEDOK STH RD` in the resale data; I dropped the Bayshore streets, which have no sales); SBW01 = `ADMIRALTY DR;ADMIRALTY LINK`. `UPPER EAST COAST RD` still has zero resale rows, so only Bedok South Rd does any work there.
+
+Which step each row uses now (all-leases / lease-matched; n):
+| Row | all-leases | lease-matched |
+|---|---|---|
+| Bedok 2 ROOM | recent+ (41) | nearby (42), street found 0 |
+| Bedok 4 ROOM | street (115) | street (52) |
+| Sembawang 2 ROOM | tight (64) | tight (64) |
+| Sembawang 3 ROOM | tight (94) | tight (94) |
+| Sembawang 4 ROOM | street (191) | street (38) |
+| Sembawang 5 ROOM | street (181) | tight (58) |
+Street matching only helps 4 ROOM (and Sembawang 5 ROOM all-leases); the other rows fall back to the town ladder.
