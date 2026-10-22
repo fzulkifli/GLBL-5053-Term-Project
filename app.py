@@ -10,7 +10,9 @@ import streamlit as st
 
 from src.benchmark import benchmark
 from src.comparables import load_config as load_comparables_config, load_resales
+from src.agent import Session, run_agent
 from src.household import ROOT, evaluate_persona, load_yaml
+from src.llm import BudgetExceeded, LLMClient, key_available
 from src.scoring import normalised, score_options
 
 st.set_page_config(page_title="BTO Decision Support", layout="wide")
@@ -105,6 +107,23 @@ if top["meets_musts"]:
     st.success(f"**Recommended: {top['display_name']}**  (score {top['score']:.2f})")
 else:
     st.warning("**No option meets all of this household's must-haves.** The ranking below is for information only.")
+
+st.subheader("Plain-English explanation")
+if not key_available():
+    st.info("Add OPENROUTER_API_KEY to a gitignored `.env` file to enable the AI explanation. "
+            "The ranking above does not depend on it: every number comes from the deterministic tools.")
+elif st.button("Explain this result"):
+    client = LLMClient()
+    try:
+        with st.spinner("Asking the explainer..."):
+            out = run_agent(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
+        st.write(out["answer"])
+        st.caption(f"Tools called: {', '.join(n for n, _ in out['tool_calls']) or 'none'}. LLM spend so far: ${client.spent():.4f}.")
+    except BudgetExceeded as e:
+        st.error(f"Spend ceiling reached; no call made. {e}")
+    except Exception as e:                                   # network, HTTP or key errors: the ranking still stands
+        st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
+
 
 def table_rows(rs):
     return pd.DataFrame([{

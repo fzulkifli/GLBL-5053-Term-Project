@@ -37,6 +37,13 @@ def test_all_zero_weights_shows_error_not_crash():
     assert not at.exception and at.error
 
 
+def test_no_key_shows_notice_not_button(monkeypatch, tmp_path):
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setattr("src.llm.ENV_PATH", tmp_path / ".env")
+    at = run()
+    assert not at.exception and any("OPENROUTER_API_KEY" in i.value for i in at.info)
+
+
 def test_reset_button_restores_defaults():
     at = run()
     at.sidebar.number_input[0].set_value(9000).run()
