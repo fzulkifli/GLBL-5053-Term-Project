@@ -4,8 +4,12 @@ For one persona it builds one row per option: each BTO project row of the person
 "Buy resale now" row. Price is a resale-equivalent benchmark (never a predicted BTO price; HDB has not published
 one). Grants, loan, upfront cash and the monthly-repayment check follow from it. No scoring here (stage 5).
 
-Simplifications (see assumptions.yaml): the grant replaces borrowing, i.e. loan = max(0, LTV*price - grant); the
-minimum upfront payment is (1 - LTV)*price from savings; the loan tenure is the 25-year cap.
+BTO price = resale-equivalent benchmark x (1 - bto_price_discount). The discount is a stated assumption (HDB has
+not published prices); `breakeven_discount` shows how large it must be for an option to become affordable.
+
+Simplifications (see assumptions.yaml): grants count toward the down payment, so loan = min(LTV*price, price - grants)
+and the loan is also capped at what the monthly-repayment limit (MSR) allows; savings must cover the rest
+(price - grants - loan). An option is affordable when savings cover that cash need. Loan tenure is the 25-year cap.
 """
 import csv
 from pathlib import Path
@@ -51,6 +55,12 @@ def monthly_payment(principal: float, annual_rate: float, years: int) -> float:
     return principal / n if r == 0 else principal * r / (1 - (1 + r) ** -n)
 
 
+def max_loan(monthly_budget: float, annual_rate: float, years: int) -> float:
+    """Largest principal whose monthly payment fits `monthly_budget` (inverse of monthly_payment)."""
+    r, n = annual_rate / 12, years * 12
+    return monthly_budget * n if r == 0 else monthly_budget * (1 - (1 + r) ** -n) / r
+
+
 def add_months(ym: str, months: int) -> str:
     p = pd.Period(ym, "M") + months
     return str(p)
@@ -69,21 +79,25 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     if price is None:
         return row
     ltv = a["hdb_housing_loan"]["ltv_max"]["value"]
-    loan = max(0.0, ltv * price - row["total_grants"])
-    upfront = (1 - ltv) * price
-    pay = monthly_payment(loan, a["hdb_housing_loan"]["interest_rate_pa"]["value"],
-                          a["loan_model"]["assumed_tenure_years"]["value"])
+    rate = a["hdb_housing_loan"]["interest_rate_pa"]["value"]
+    years = a["loan_model"]["assumed_tenure_years"]["value"]
     msr = a["hdb_housing_loan"]["msr_max_share_of_gross_income"]["value"]
+    loan_cap_msr = max_loan(msr * income, rate, years)
+    loan = min(ltv * price, max(0.0, price - row["total_grants"]), loan_cap_msr)
+    upfront = price - row["total_grants"] - loan      # cash/CPF savings needed after grants and loan
+    pay = monthly_payment(loan, rate, years)
     row.update(effective_cost=price - row["total_grants"], loan=loan, upfront_required=upfront,
-               monthly_payment=pay, msr_share=pay / income,
-               upfront_ok=persona["savings"] >= upfront, msr_ok=pay <= msr * income)
-    row["affordable"] = row["upfront_ok"] and row["msr_ok"]
+               monthly_payment=pay, msr_share=pay / income, loan_limited_by_msr=loan >= loan_cap_msr - 1e-6,
+               upfront_ok=persona["savings"] >= upfront)
+    row["affordable"] = row["upfront_ok"]
     return row
 
 
 def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict | None = None,
-                     projects: list[dict] | None = None, cfg: dict | None = None) -> list[dict]:
+                     projects: list[dict] | None = None, cfg: dict | None = None,
+                     bto_discount: float | None = None) -> list[dict]:
     a = a or load_yaml("assumptions.yaml")
+    disc = a["bto_price_discount"]["value"] if bto_discount is None else bto_discount
     resales = load_resales() if resales is None else resales
     projects = load_projects() if projects is None else projects
     default_wait = a["bto_waiting_time"]["months_launch_to_key_collection"]["value"]
@@ -98,8 +112,10 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
         b = pair.lease_matched
         est = p["est_completion"] or add_months(p["launch"], default_wait)
         wait = (pd.Period(est, "M") - pd.Period(p["launch"], "M")).n
+        price = None if b.median is None else b.median * (1 - disc)
         rows.append(evaluate_option(persona, f"BTO {p['project_id']} {p['town'].title()} {p['flat_type']}", "bto",
-                                    b.median, a, wait, town=p["town"], est_completion=est,
+                                    price, a, wait, town=p["town"], est_completion=est, benchmark_price=b.median,
+                                    bto_discount=disc,
                                     bench_n=b.n, bench_step=b.step, bench_confidence=b.confidence,
                                     bench_basis="lease-matched"))
     area = area_by_type.get(persona["flat_type"])
@@ -111,10 +127,21 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
     return rows
 
 
+def breakeven_discount(persona: dict, benchmark_price: float, a: dict, wait_months: int = 0) -> float | None:
+    """Smallest BTO discount (1% steps) vs the resale-equivalent price at which the option is affordable; None if never."""
+    for pct in range(0, 100):
+        if evaluate_option(persona, "", "bto", benchmark_price * (1 - pct / 100), a, wait_months)["affordable"]:
+            return pct / 100
+    return None
+
+
 if __name__ == "__main__":
     pd.set_option("display.width", 250)
     for per in load_yaml("personas.yaml")["personas"]:
         print(f"\n{per['id']} {per['name']}")
         df = pd.DataFrame(evaluate_persona(per))
-        print(df[["option", "price", "total_grants", "effective_cost", "upfront_required", "monthly_payment",
+        print(df[["option", "benchmark_price", "price", "total_grants", "effective_cost", "upfront_required", "monthly_payment",
                   "msr_share", "wait_months", "wait_ok", "affordable", "bench_n", "bench_step"]].round(3).to_string(index=False))
+        a = load_yaml("assumptions.yaml")
+        for r in df[df.kind == "bto"].itertuples():
+            print(f"  break-even discount, {r.option}: {breakeven_discount(per, r.benchmark_price, a)}")

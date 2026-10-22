@@ -30,9 +30,24 @@ def test_monthly_payment_known_value():
 def test_bto_row_arithmetic():
     r = h.evaluate_option(P1, "x", "bto", 400000, A, 48)
     assert r["total_grants"] == 50000 and r["effective_cost"] == 350000
-    assert r["loan"] == pytest.approx(0.75 * 400000 - 50000)
-    assert r["upfront_required"] == pytest.approx(100000) and not r["upfront_ok"]   # savings 80k < 100k
+    assert r["loan"] == pytest.approx(300000)                  # 75% LTV binds: 400k - 50k grants = 350k > 300k
+    assert r["upfront_required"] == pytest.approx(50000) and r["upfront_ok"]   # 400k - 50k - 300k; savings 80k cover it
     assert r["wait_ok"]
+    big = h.evaluate_option(P1, "x", "bto", 120000, A, 48)     # grants exceed the 25% down payment: loan shrinks
+    assert big["loan"] == pytest.approx(70000) and big["upfront_required"] == pytest.approx(0)
+
+
+def test_loan_capped_by_msr_and_cash_covers_rest():
+    r = h.evaluate_option(P1, "x", "bto", 800000, A, 0)       # 30% of 6000 = 1800/month
+    assert r["loan"] == pytest.approx(h.max_loan(1800, 0.026, 25)) and r["loan_limited_by_msr"]
+    assert r["monthly_payment"] == pytest.approx(1800)
+    assert r["upfront_required"] == pytest.approx(800000 - 50000 - r["loan"]) and not r["upfront_ok"]
+
+
+def test_breakeven_discount():
+    d = h.breakeven_discount(P1, 565000, A)
+    assert h.evaluate_option(P1, "", "bto", 565000 * (1 - d), A, 0)["affordable"]
+    assert d == 0 or not h.evaluate_option(P1, "", "bto", 565000 * (1 - d + 0.01), A, 0)["affordable"]
 
 
 def test_resale_gets_cpf_grant_and_wait_limit_applies():
