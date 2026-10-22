@@ -164,5 +164,5 @@ loan_model:
 
 bto_price_discount:
   value: 0.30
-  status: assumption        # PROVISIONAL placeholder added 2026-10-21; awaiting the user's choice
+  status: user-provided     # set to 30% by the user on 2026-10-21 (was a provisional placeholder)
   note: "BTO flats are priced below resale. HDB has not published prices for the Nov 2026 projects and no BTO price data is in the repo, so this is NOT sourced. BTO price = resale-equivalent benchmark x (1 - this). Varies in reality by town and by Standard/Plus/Prime class. Stage 6 should sweep it; src.household prints each option's break-even discount."
