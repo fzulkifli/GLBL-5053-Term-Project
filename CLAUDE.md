@@ -13,6 +13,7 @@ Read [agent_generated/HANDOVER.md](agent_generated/HANDOVER.md) for current stat
 - Update PROVENANCE.md whenever a file is added, moved or derived.
 
 ## Core principles
+- Framing, used everywhere (app, diagram, handover): **market benchmark plus household fit, with BTO prices assumed until HDB publishes them.** Value at MOP and "wait for the next launch" are future work, not built.
 - Do NOT estimate a single "true value" of a flat. Produce a resale-equivalent benchmark from relevant comparables instead.
 - Keep calculations deterministic and separate: resale benchmark, effective purchase cost after grants, household-project fit score, sensitivity analysis.
 - The LLM is only an orchestrator and explainer over deterministic tools. It must never make unsupported decisions or invent numbers.

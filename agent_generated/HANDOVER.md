@@ -2,6 +2,14 @@
 
 > **Provenance:** AI-generated (Claude Code). Last updated 2026-10-21 (session 3: BTO table, street-level matching, stage 4 built). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; the dated `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
 
+## What the tool claims (framing, agreed with the user 2026-10-22)
+**Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.**
+- *Market benchmark:* what comparable resale flats sold for (median, range, n, confidence). Not a predicted "true value" and not a prediction of the BTO's selling price.
+- *Household fit:* affordability, waiting time and region for one household, with must-haves (affordable, within the time limit, minimum lease) ranking first.
+- *Assumed BTO price:* benchmark less 30% (user-provided; the recommendation for the P1 persona holds down to about an 8% discount). Replace with HDB's published prices when available.
+- **Not built (future work):** value at MOP from similar-age flats; the "wait for the next launch" option. Do not describe either as a feature.
+- **Flag for the user:** `notes_human/existing_tools.md` (the user's own note, not edited by me) lists "value an upcoming BTO before prices are published" and "estimate value at MOP from similar-age flats" under what no HDB tool does. The first is only partly true of this tool (it benchmarks, with an assumed BTO price) and the second is not built, so the presentation should not claim them as features.
+
 ## How the prototype was built (three sessions, not one)
 > Recorded at the user's request on 2026-10-21. The reasons below are the user's account; I did not witness the earlier sessions beyond what the files and git history show.
 - **Three sessions.** Session 1 (2026-10-20): planning, interview, research, proposal, workflow. Session 2 (2026-10-20 to 21): stages 1 to 3 and the grant verification. Session 3 (2026-10-21): the BTO table, personas, street-level matching, and stages 4 to 8.

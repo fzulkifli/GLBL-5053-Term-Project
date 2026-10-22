@@ -57,6 +57,7 @@ resales, A0, SC, PERSONAS = load_all()
 CFG = load_comparables_config()
 
 st.title("BTO Decision Support")
+st.markdown("**Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.**")
 st.caption("Compares upcoming BTO projects with buying resale now, for one household. Estimates for comparison only: "
            "for official eligibility, grants and loan, use your HDB Flat Eligibility (HFE) letter.")
 
@@ -175,7 +176,8 @@ for r in ranked:
 
 st.subheader("Limits to keep in mind")
 st.markdown(
-    "- Prices are **resale-equivalent benchmarks**, not predicted values, and BTO prices are an assumed discount off them.\n"
+    "- Prices are **resale-equivalent market benchmarks**, not predicted values. BTO prices are **assumed** (a discount off the benchmark) until HDB publishes them.\n"
+    "- Not modelled: the flat's value at MOP (when it can first be resold) and the option to wait for the next launch.\n"
     "- The benchmark does not control for flat model; older towns may mix very different flat types.\n"
     "- Grant, ceiling and loan figures come from `config/assumptions.yaml`; some are still unverified (see the grant verification note).\n"
     "- Remaining lease is the median of each option's comparables, not a per-flat check."

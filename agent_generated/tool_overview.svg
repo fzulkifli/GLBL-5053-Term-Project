@@ -7,7 +7,8 @@
   <rect width="1700" height="1040" fill="#ffffff"/>
 
   <text x="40" y="52" font-size="34" font-weight="700" fill="#1a202c">BTO Decision Support: how the tool works</text>
-  <text x="40" y="86" font-size="20" fill="#4a5568">A household's numbers go through fixed calculations first. The AI only explains the results; it never calculates.</text>
+  <text x="40" y="84" font-size="22" font-weight="700" fill="#2c5282">Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.</text>
+  <text x="40" y="112" font-size="19" fill="#4a5568">Fixed calculations come first. The AI only explains the results; it never calculates.</text>
 
   <!-- column headings -->
   <text x="40" y="150" font-size="22" font-weight="700" fill="#2d3748">1. INPUTS</text>
@@ -55,13 +56,13 @@
     <text x="500" y="301">Needs 30+ sales; flags confidence high / medium / low</text>
 
     <rect x="480" y="352" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
-    <text x="500" y="384" font-weight="700">B. Resale-equivalent price benchmark</text>
+    <text x="500" y="384" font-weight="700">B. Market benchmark (resale-equivalent price)</text>
     <text x="500" y="412">Median and middle range, shown two ways:</text>
     <text x="500" y="438">all leases, and only flats with 80+ years of lease left</text>
 
     <rect x="480" y="489" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
-    <text x="500" y="521" font-weight="700">C. What it costs this household</text>
-    <text x="500" y="549">BTO price = benchmark less 30%.  Then grants, loan,</text>
+    <text x="500" y="521" font-weight="700">C. Household fit: what it would cost</text>
+    <text x="500" y="549">BTO price ASSUMED = benchmark less 30%. Then grants, loan,</text>
     <text x="500" y="575">cash needed, and the 30%-of-income repayment limit</text>
 
     <rect x="480" y="626" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
@@ -110,10 +111,12 @@
     <text x="1250" y="734">Answers cached; spend capped at $2</text>
     <text x="1250" y="774" font-size="17" fill="#4a5568">Built; not yet run live (no API key)</text>
 
-    <rect x="1230" y="830" width="430" height="60" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="1250" y="867" fill="#718096">Next: check every number in the explanation</text>
-    <rect x="1230" y="905" width="430" height="60" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="1250" y="942" fill="#718096">Next: compare against a plain chatbot</text>
+    <rect x="1230" y="815" width="430" height="46" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="1250" y="845" fill="#718096">Next: check every number in the explanation</text>
+    <rect x="1230" y="871" width="430" height="46" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="1250" y="900" fill="#718096">Next: compare against a plain chatbot</text>
+      <rect x="1230" y="927" width="430" height="46" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="1250" y="955" font-size="17" fill="#718096">Future work: value at MOP; wait for next launch</text>
   </g>
 
   <!-- assumptions strip -->

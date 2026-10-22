@@ -5,6 +5,8 @@
 Solo project, under 4 weeks. Deliverables: working Streamlit demo and a presentation.
 
 ## 1. Problem and thesis
+**Framing (used consistently in the app, diagram and handover): market benchmark plus household fit, with BTO prices assumed until HDB publishes them.** The tool does not predict a BTO's selling price; it benchmarks comparable resale flats and ranks options for one household.
+
 A household choosing between BTO projects faces three questions: what will it really cost, how long will it wait, and which project fits best. A plain chatbot answers these fluently but with unsupported numbers. This project tests the thesis that **an LLM constrained to explain deterministic tool outputs is more trustworthy than an unconstrained LLM**, using BTO decisions as the case.
 
 ## 2. Scope (cut to fit solo, under 4 weeks)
@@ -23,6 +25,7 @@ A household choosing between BTO projects faces three questions: what will it re
 - Commute, parent proximity, amenities (optional modules, straight-line distance if time allows).
 - Critic agent (stretch only).
 - Live data, routing APIs, a single predicted "true value".
+- **Value at MOP** (what a BTO flat might be worth when it can first be resold, from similar-age flats) and **"wait for the next launch"** as an option. Neither is built; both are future work (2026-10-22).
 - **Two more personas** (low-income first-timers; mid-income couple), restoring the original four.
 - **More BTO projects** (the original target was 5 to 8): the table takes extra rows with no code change. Moved to future work 2026-10-21.
 - **Coordinate-based comparable matching** (OneMap geocoding of project and resale blocks) in place of town and street-name matching.
