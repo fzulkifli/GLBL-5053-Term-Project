@@ -52,3 +52,8 @@ Which step each row uses now (all-leases / lease-matched; n):
 | Sembawang 4 ROOM | street (191) | street (38) |
 | Sembawang 5 ROOM | street (181) | tight (58) |
 Street matching only helps 4 ROOM (and Sembawang 5 ROOM all-leases); the other rows fall back to the town ladder.
+
+## 5. Update 2026-10-21 (second reply)
+- 2 ROOM `floor_area_sqm_assumed` is now 41 (was 45).
+- `est_completion` stays blank in the CSV (HDB has not published it). Stage 4 fills it as launch + **42 months** (2030-05), the build time you set (`config/assumptions.yaml`, status user-provided). My search-based draft was 48 months; basis was summaries of MND written answers I could not read directly (2017-21 key collections median 44 months; 2022-23 launches 4-4.5 years). Our resale data cannot give this: it has no launch dates.
+- Personas trimmed to two (`config/personas.yaml`); section 3's four-persona table is superseded.

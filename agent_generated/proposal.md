@@ -23,6 +23,7 @@ A household choosing between BTO projects faces three questions: what will it re
 - Commute, parent proximity, amenities (optional modules, straight-line distance if time allows).
 - Critic agent (stretch only).
 - Live data, routing APIs, a single predicted "true value".
+- **Two more personas** (low-income first-timers; mid-income couple), restoring the original four.
 - **More BTO projects** (the original target was 5 to 8): the table takes extra rows with no code change. Moved to future work 2026-10-21.
 - **Coordinate-based comparable matching** (OneMap geocoding of project and resale blocks) in place of town and street-name matching.
 - Control for flat model in the benchmark (added 2026-10-21 at the user's request; not implemented). Resale comparables mix flat models (Standard, Improved, New Generation, Model A, Premium Apartment, DBSS, etc.). In older towns like Bedok, flats with more than 80 years of lease left are mostly newer models, so the gap between the lease-matched and all-leases benchmark reflects both lease length and flat type. A later version could filter or group comparables by flat model, or adjust for it, to separate the two effects. Until then the benchmark output carries the note: "Benchmark does not control for flat model; older towns may mix very different flat types."
@@ -67,7 +68,7 @@ Principle: every number the user sees comes from `tools.py`. The agent receives 
 1. **Plain-LLM baseline:** give the same persona and projects to an LLM with no tools. Compare it with the agent on the checks below.
 2. **Numeric fidelity:** extract every number in each explanation and check it against tool output. Report the mismatch rate for both systems.
 3. **Ranking stability:** report each persona's rank-flip points; show the explainer surfaces them.
-Personas: 4 fixed households (for example low-income first-timers, mid-income couple, high income above the EHG cap, a household with a long-wait constraint). Fixed personas make the whole evaluation reproducible and cacheable.
+Personas: 2 fixed households for the prototype (trimmed from 4 on 2026-10-21; see `config/personas.yaml`): a first-timer couple who gets EHG, and a higher-income couple in a hurry above the EHG cap. The original four (low-income, mid-income, high income above the EHG cap, long-wait) are future work. Fixed personas make the whole evaluation reproducible and cacheable.
 
 ## 6. Budget and risk
 - **Cost:** about $0.30 estimated for a full evaluation run on Haiku 4.5 through OpenRouter, well inside the $1 to $3 cap. Cache every response; log tokens per call; stop at a hard $2 ceiling in code.
