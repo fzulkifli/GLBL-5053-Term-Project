@@ -11,9 +11,9 @@ personas:
     savings: 80000            # cash + CPF OA
     flat_type: 4 ROOM
     wait_limit_months: null   # no time pressure
-    min_remaining_lease_years: 80
+    min_remaining_lease_years: 95   # raised from 80 on 2026-10-21 (user's choice): a long-term buyer wants nearly the full 99 years
     preferred_town: SEMBAWANG
-    tests: "A BTO (99-year lease) should suit a household that wants a long lease and can wait"
+    tests: "A BTO (99-year lease) should suit a household that wants nearly the full lease and can wait"
   - id: P2
     name: Budget-focused resale buyer
     household: Married, first-timers, no children; may upgrade later
