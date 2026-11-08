@@ -1,0 +1,6 @@
+{"ts": "2026-11-07T22:52:50", "key": "9f139b078014164cbedbbd2403b8973c727c65195754ea52b130402dbf0753df", "model": "anthropic/claude-haiku-4.5", "cached": false, "prompt_tokens": 870, "completion_tokens": 58, "cost_usd": 0.00116}
+{"ts": "2026-11-07T22:52:52", "key": "d8e741101d160ee3ec63762baf0a5719a3bf6159838146e343c2a351fc729095", "model": "anthropic/claude-haiku-4.5", "cached": false, "prompt_tokens": 1740, "completion_tokens": 226, "cost_usd": 0.00287}
+{"ts": "2026-11-07T22:53:00", "key": "9f139b078014164cbedbbd2403b8973c727c65195754ea52b130402dbf0753df", "model": "anthropic/claude-haiku-4.5", "cached": true, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
+{"ts": "2026-11-07T22:53:01", "key": "d8e741101d160ee3ec63762baf0a5719a3bf6159838146e343c2a351fc729095", "model": "anthropic/claude-haiku-4.5", "cached": true, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
+{"ts": "2026-11-07T22:53:01", "key": "9f139b078014164cbedbbd2403b8973c727c65195754ea52b130402dbf0753df", "model": "anthropic/claude-haiku-4.5", "cached": true, "prompt_tokens": 0, "completion_tokens": 0, "cost_usd": 0.0}
+{"ts": "2026-11-07T22:53:03", "key": "dda7471654126a32da2578bf449a243dd19650b03d3807a2c5c5271787935e1b", "model": "anthropic/claude-haiku-4.5", "cached": false, "prompt_tokens": 1703, "completion_tokens": 219, "cost_usd": 0.002798}

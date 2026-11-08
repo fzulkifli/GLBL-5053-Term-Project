@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794109981-1NGxuM7Yu2YFty7zApHh",
+ "object": "chat.completion",
+ "created": 1794109981,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Bedok resale now, older / all leases (4-room)** ranks first and meets the household's must-haves.\n\n**Why it fits best:**\n- **Immediate availability** (0 months wait) aligns with the household's preference for no delay\n- **Preferred location** in Bedok\n- **Affordable** with $49,179 cash needed against $80,000 savings\n- **Manageable monthly payment** of $1,800\n- **High confidence** resale benchmark\n\nThe estimated price is $575,944 (resale benchmark, high confidence), with $130,000 in grants available. The household will have $30,821 remaining savings after purchase.\n\nThe trade-off: 59 years remaining lease versus 99 years for BTO options. However, the other options either require unaffordable upfront cash or involve a 42-month wait. Confirm eligibility and grants with your HFE letter.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1703,
+  "completion_tokens": 219,
+  "total_tokens": 1922,
+  "cost": 0.002798,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002798,
+   "upstream_inference_prompt_cost": 0.001703,
+   "upstream_inference_completions_cost": 0.001095
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

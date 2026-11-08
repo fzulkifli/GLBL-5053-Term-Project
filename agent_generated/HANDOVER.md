@@ -20,7 +20,7 @@
 | 5 Scoring | Built, confirmed |
 | 6 Sensitivity | Built, confirmed |
 | 7 UI (Streamlit) | Built; user reviewed and asked for five fixes, all done. Not formally re-confirmed after the fixes |
-| 8 Agent orchestration | Built and tested with a scripted fake; **never run live** (no `.env`). **Awaiting the user's checkpoint** |
+| 8 Agent orchestration | Built, tested with a scripted fake, **and run live on 2026-11-07** (P1 and P2, one tool call each, total spend $0.0068, second run served from cache at $0). **Awaiting the user's checkpoint** |
 | 9 Guardrails | Not started |
 | 10 Evaluation | Not started |
 
@@ -44,7 +44,7 @@ Recorded at the user's request; the reasons are the user's account. Session 1 (2
 P1 recommends the Sembawang BTO (0.52), robust to build time, rate, lease threshold and weights; flips if the discount < ~8%, savings < ~$50K, or minimum lease <= 90. P2 recommends older Bedok resale (0.68); flips to the Sembawang BTO only if the loan rate > ~3.4% or the affordability weight > ~0.87.
 
 ## Open threads (what needs the user)
-1. **Stage 8 checkpoint and a live run.** Create a gitignored `.env` with `OPENROUTER_API_KEY=...` (Claude has never seen the key), confirm the model id (`anthropic/claude-haiku-4.5`) and the $1/$5 per million token prices on openrouter.ai (both unverified in `config/llm.yaml`), then run `.venv/bin/python -m src.agent --persona P1`. Cap: $2 in code. No call has been made, nothing spent.
+1. **Stage 8 checkpoint.** The live run worked on 2026-11-07 (model id `anthropic/claude-haiku-4.5` was accepted by OpenRouter; its $1/$5 per million token prices in `config/llm.yaml` are still unverified, so the logged cost is an estimate). Responses are cached in `data/llm_cache/` and usage is in `logs/llm_usage.jsonl` (both tracked, no key inside). `.env` holds the user's key (gitignored; Claude has never read it). **Live-run finding for stage 9:** P2's explanation said "$30,821 remaining savings", which the tools never returned (it is $80,000 minus $49,179, computed by the model); it also said P2 has a "preference for no delay" (the persona has no time limit) and implied the other options all fail or wait, though the Sembawang BTO passes the must-haves. Numbers matched the tools otherwise. These are exactly what the stage 9 numeric check and prompt tightening should catch.
 2. **Push to GitHub.** Claude commits locally only. `origin` (https://github.com/fzulkifli/GLBL-5053-Term-Project, private) was last in sync at `ff37e1e`; many commits since. Run `git push`. Never commit `.env`.
 3. **Verify `bto_projects.csv`:** `classification` (Standard/Plus/Prime) and `est_completion` blank on all rows; Sembawang `nearest_mrt` blank; floor areas are assumptions. HDB's BTO pages returned HTTP 503, so no raw copies exist; rows rely on the user's verification.
 4. **Decision offered, unanswered:** make the resale option's town selectable, or add a resale row in each BTO's own town, to remove the region bias toward resale.
