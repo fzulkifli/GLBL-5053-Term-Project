@@ -25,6 +25,7 @@ A household choosing between BTO projects faces three questions: what will it re
 - Commute, parent proximity, amenities (optional modules, straight-line distance if time allows).
 - Critic agent (stretch only).
 - Live data, routing APIs, a single predicted "true value".
+- **DCF-based affordability** (present value of housing cost against income, including rent during the BTO wait), as a switchable alternative to the current affordability score. Deferred until after stages 9 and 10 (2026-11-07).
 - **Value at MOP** (what a BTO flat might be worth when it can first be resold, from similar-age flats) and **"wait for the next launch"** as an option. Neither is built; both are future work (2026-10-22).
 - **Two more personas** (low-income first-timers; mid-income couple), restoring the original four.
 - **More BTO projects** (the original target was 5 to 8): the table takes extra rows with no code change. Moved to future work 2026-10-21.
