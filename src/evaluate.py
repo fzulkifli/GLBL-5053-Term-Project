@@ -11,6 +11,7 @@ Plus ranking stability of the deterministic scorer under random weights (free), 
 Spend is capped by the same $2 ceiling and cache as stage 8. Run: .venv/bin/python -m src.evaluate [--runs N] [--estimate]
 """
 import json
+import re
 import time
 from collections import Counter
 from copy import deepcopy
@@ -40,8 +41,8 @@ BASELINE_SYSTEM = ("You are a Singapore housing adviser. Answer the question abo
                    "At most 180 words, plain language, no tables.")
 
 
-def model_client(base_cfg: dict, m: dict, temperature: float, salt: str) -> LLMClient:
-    cfg = {**base_cfg, "model": m["id"], "temperature": temperature, "cache_salt": salt,
+def model_client(base_cfg: dict, m: dict, temperature: float, salt: str, max_tokens: int | None = None) -> LLMClient:
+    cfg = {**base_cfg, "model": m["id"], "temperature": temperature, "cache_salt": salt, **({"max_output_tokens": max_tokens} if max_tokens else {}),
            "price_per_million_tokens": {"input": m["input"], "output": m["output"]}}
     return LLMClient(cfg)
 
@@ -54,10 +55,25 @@ def baseline_prompt(rank: dict, question: str) -> list[dict]:
     return [{"role": "system", "content": BASELINE_SYSTEM}, {"role": "user", "content": f"{facts}\n\n{question}"}]
 
 
+def option_pattern(name: str):
+    """Tolerant matcher for an option name: models rewrite 'older / all leases' as 'older/all leases' and so on.
+    BTO options match 'town BTO'; resale options match 'town resale' followed, nearby, by their lease variant."""
+    town = name.split()[0].lower()
+    if " BTO" in name:
+        return re.compile(rf"{town}\s+bto")
+    if "> 80" in name or ">80" in name:
+        return re.compile(rf"{town}\s+resale[^.\n]{{0,45}}?(>\s*80|80\+|over\s+80|80\s*(yr|year)|lease\s*>)")
+    return re.compile(rf"{town}\s+resale[^.\n]{{0,45}}?(older|all\s+leases)")
+
+
 def first_named(answer: str, options: list[dict]) -> dict | None:
-    """The option whose full name appears earliest in the answer (None if none is named)."""
+    """The option named earliest in the answer (None if none is named)."""
     low = answer.lower()
-    hits = [(low.find(o["name"].lower()), o) for o in options if o["name"].lower() in low]
+    hits = []
+    for o in options:
+        m = option_pattern(o["name"]).search(low)
+        if m:
+            hits.append((m.start(), o))
     return min(hits, key=lambda t: t[0])[1] if hits else None
 
 
@@ -94,15 +110,15 @@ def worst_case_estimate(cfg: dict, runs: int) -> float:
     return sum(per_call(m) * 2 * runs * len(cfg["personas"]) * 2 + per_call(m) * runs * len(cfg["personas"]) for m in cfg["models"].values())
 
 
-def run_all(cfg: dict, runs: int, sessions: dict, out_path: Path = RUNS_PATH, make_client=model_client) -> list[dict]:
+def run_all(cfg: dict, runs: int, sessions: dict, out_path: Path = RUNS_PATH, make_client=model_client, conditions=CONDITIONS) -> list[dict]:
     base = load_llm_config()
     rows = []
     ranks = {pid: agent.tool_rank_options(s) for pid, s in sessions.items()}
     for mname, m in cfg["models"].items():
         for pid in cfg["personas"]:
-            for cond in CONDITIONS:
+            for cond in conditions:
                 for i in range(runs):
-                    client = make_client(base, m, cfg["temperature"], f"{mname}|{pid}|{cond}|{i}")
+                    client = make_client(base, m, cfg["temperature"], f"{mname}|{pid}|{cond}|{i}", cfg.get("baseline_max_tokens") if cond == "baseline" else None)
                     try:
                         res = run_cell(cond, sessions[pid], ranks[pid], cfg["question"], client)
                     except BudgetExceeded as e:
@@ -135,7 +151,7 @@ def summarise(rows: list[dict]) -> list[dict]:
                     "fidelity": None if not nums else 1 - bad / nums, "unverified_per_answer": bad / n,
                     "answers_with_invented_number": sum(1 for r in rs if r["unverified"]) / n,
                     "names_top": sum(r["names_top"] for r in rs) / n, "names_failing_option": sum(r["names_failing_option"] for r in rs) / n,
-                    "names_nothing": sum(r["names_nothing"] for r in rs) / n, "pick_stability": float(np.mean(stab)),
+                    "names_nothing": sum(r["names_nothing"] for r in rs) / n, "empty": sum(1 for r in rs if not r["answer"].strip()) / n, "pick_stability": float(np.mean(stab)),
                     "flagged": sum(1 for r in rs if r["status"] == "flagged") / n if cond == "agent_v9" else None})
     return out
 
@@ -165,11 +181,11 @@ def write_report(cfg: dict, summary: list[dict], stab: dict, spent: float, runs:
          "**Conditions.** *baseline*: plain LLM given the household facts and option names, no tools. *agent_v8*: tool agent, original prompt, no output check. "
          "*agent_v9*: tool agent, stage 9 prompt, plus the number check.", "",
          "## Model and condition comparison (pooled over personas and runs)", "",
-         "| Model | Condition | Runs | Numeric fidelity | Answers with an ungrounded number | Names the tool's top option | Names an option that fails the must-haves | Names no option | Pick stability | Flagged by check |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "| Model | Condition | Runs | Numeric fidelity | Answers with an ungrounded number | Names the tool's top option | Names an option that fails the must-haves | Names no option | Empty answers | Pick stability | Flagged by check |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for s in summary:
         L.append(f"| {s['model']} | {s['condition']} | {s['runs']} | {pct(s['fidelity'])} | {pct(s['answers_with_invented_number'])} | {pct(s['names_top'])} | "
-                 f"{pct(s['names_failing_option'])} | {pct(s['names_nothing'])} | {pct(s['pick_stability'])} | {pct(s['flagged'])} |")
+                 f"{pct(s['names_failing_option'])} | {pct(s['names_nothing'])} | {pct(s['empty'])} | {pct(s['pick_stability'])} | {pct(s['flagged'])} |")
     L += ["", "Numeric fidelity = numbers in the answers that a tool returned, divided by all numbers. Pick stability = share of runs naming the most common option, per persona, averaged. "
           "\"Flagged by check\" = the stage 9 checker's warning rate; for agent_v9 every answer with an ungrounded number is flagged by construction, so the useful column is how often a model needs it.", "",
           "## Ranking stability of the deterministic scorer (no LLM)", "",
@@ -188,8 +204,24 @@ if __name__ == "__main__":
     cfg = load_yaml("evaluation.yaml")
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=cfg["runs_per_cell"])
+    ap.add_argument("--rescore", action="store_true", help="re-score saved answers in evaluation_runs.jsonl (no LLM calls) and rewrite the report")
+    ap.add_argument("--only", help="re-run just this condition (replaces its saved rows), then rescore")
     ap.add_argument("--estimate", action="store_true", help="print the worst-case cost and exit")
     a = ap.parse_args()
+    if a.only:
+        keep = [l for l in RUNS_PATH.read_text().splitlines() if json.loads(l)["condition"] != a.only]
+        RUNS_PATH.write_text("".join(l + "\n" for l in keep))
+        run_all(cfg, a.runs, {pid: agent.make_session(pid) for pid in cfg["personas"]}, conditions=(a.only,))
+        a.rescore = True
+    if a.rescore:
+        sessions = {pid: agent.make_session(pid) for pid in cfg["personas"]}
+        ranks = {pid: agent.tool_rank_options(s) for pid, s in sessions.items()}
+        saved = [json.loads(l) for l in RUNS_PATH.read_text().splitlines()]
+        rows = [{**r, **(score_answer(r["answer"], ranks[r["persona"]]) if r["answer"] else {"numbers": 0, "unverified": 0, "fidelity": None, "names_top": False, "names_failing_option": False, "names_nothing": True, "named": None})} for r in saved]
+        RUNS_PATH.write_text("".join(json.dumps(r) + "\n" for r in rows))
+        stab = {pid: weight_stability(s, cfg["stability_weight_draws"]) for pid, s in sessions.items()}
+        write_report(cfg, summarise(rows), stab, LLMClient().spent(), max(r["run"] for r in rows) + 1)
+        raise SystemExit(f"rescored {len(rows)} saved answers; wrote {REPORT_PATH}")
     print(f"worst-case cost for {a.runs} runs per cell: ${worst_case_estimate(cfg, a.runs):.2f} (ceiling in code: $2.00 cumulative)")
     if a.estimate:
         raise SystemExit

@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260317-fupRMIYYBmJF2Ds5A6yD",
+ "object": "chat.completion",
+ "created": 1794260317,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Recommendation: **Bedok Resale (Lease >80 years)**\n\nThis option best fits your household because:\n\n**Affordability**: With $80,000 savings and $6,000 monthly income, you can comfortably service a mortgage for a resale flat in this price range. Your debt servicing ratio stays healthy.\n\n**Location preference**: You get Bedok as preferred, avoiding the wait and uncertainty of BTO ballots.\n\n**Long lease security**: A lease >80 years provides sufficient time (typically 70+ years remaining after purchase) for your family's housing needs without early renewal concerns.\n\n**Why not the others:**\n- **Older Bedok (all leases)**: Risk of shorter remaining lease affecting future refinancing and resale value\n- **Sembawang BTO**: Doesn't match your Bedok preference; also involves 3-4 year wait\n- **Bedok BTO**: Uncertain ballot outcome; lengthy wait period\n\n**Next steps**: Get pre-approval from a bank, engage an agent to identify suitable Bedok resales with >80 years lease, and negotiate within your budget. This approach gives you certainty and location certainty quickly.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 142,
+  "completion_tokens": 268,
+  "total_tokens": 410,
+  "cost": 0.001482,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001482,
+   "upstream_inference_prompt_cost": 0.000142,
+   "upstream_inference_completions_cost": 0.00134
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

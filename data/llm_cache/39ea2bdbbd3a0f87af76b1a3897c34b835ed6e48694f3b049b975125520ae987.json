@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260314-LYapbdYHkKVhTxN4i9dQ",
+ "object": "chat.completion",
+ "created": 1794260314,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Bedok Resale Now, Lease > 80 Years\n\n**Why this works best for you:**\n\nYour $80,000 savings is sufficient for the down payment on a resale flat with longer lease. With $6,000 monthly income, you qualify for an HDB loan covering most of the purchase price.\n\n**Key advantages:**\n\n- **Immediate move**: Get into Bedok now instead of waiting 4-5 years for BTO\n- **Lease security**: Flats with >80 years remaining are bankable and hold value well\n- **Location preference met**: You stay in your preferred town\n- **Financial comfort**: Avoid stretching finances on newer, pricier BTOs\n\n**Why not the others:**\n\n- **Older lease option**: Risks future difficulty refinancing or selling as lease shortens\n- **Sembawang BTO**: Doesn't match your Bedok preference; requires long wait\n- **Bedok BTO**: Longer wait than resale, and your savings are ready now\n\n**Next step**: Check HDB resale listings in Bedok for 4-room flats with leases above 80 years, get a valuation, and speak with a bank about your loan eligibility.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 142,
+  "completion_tokens": 281,
+  "total_tokens": 423,
+  "cost": 0.001547,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001547,
+   "upstream_inference_prompt_cost": 0.000142,
+   "upstream_inference_completions_cost": 0.001405
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

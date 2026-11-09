@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260147-CeTsimiq6ag5jaXENEpL",
+ "object": "chat.completion",
+ "created": 1794260147,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Bedok BTO (4-room).**\n\n**Why:",
+    "refusal": null,
+    "reasoning": "I'm weighing the Singapore housing options for a household earning $6,000 a month with $80,000 in savings, focusing on Bedok with no lease or waiting-time limits. I'm checking which grants and income ceilings apply at that income level, starting with the Enhanced CPF Housing Grant.\n\nI'm working out the EHG amount at this income level, which I'd estimate at roughly tens of thousands of dollars rather than an exact figure. Bedok is a mature estate, so its BTO flats are usually Plus or Prime, which are harder to get and come with a 10-year MOP. With no wait limit, a Bedok BTO still looks like the best fit: resale prices there are likely too high for an $80,000 savings pool, and the BTO grants and longer lease make it more affordable.\n\nI'm settling on a fallback: if the Bedok BTO comes with Plus or Prime status and its 10-year MOP, a Sembawang BTO is the cheaper alternative, though it's outside the preferred town. Before committing, I'll need to check the HFE letter.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm weighing the Singapore housing options for a household earning $6,000 a month with $80,000 in savings, focusing on Bedok with no lease or waiting-time limits. I'm checking which grants and income ceilings apply at that income level, starting with the Enhanced CPF Housing Grant.\n\nI'm working out the EHG amount at this income level, which I'd estimate at roughly tens of thousands of dollars rather than an exact figure. Bedok is a mature estate, so its BTO flats are usually Plus or Prime, which are harder to get and come with a 10-year MOP. With no wait limit, a Bedok BTO still looks like the best fit: resale prices there are likely too high for an $80,000 savings pool, and the BTO grants and longer lease make it more affordable.\n\nI'm settling on a fallback: if the Bedok BTO comes with Plus or Prime status and its 10-year MOP, a Sembawang BTO is the cheaper alternative, though it's outside the preferred town. Before committing, I'll need to check the HFE letter.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 700,
+  "total_tokens": 878,
+  "cost": 0.007356,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007356,
+   "upstream_inference_prompt_cost": 0.000356,
+   "upstream_inference_completions_cost": 0.007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 675,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259883-gnYBPyMUId1vQefAscr4",
+ "object": "chat.completion",
+ "created": 1794259883,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room)** ranks first and is the only option that meets this household's must-haves.\n\n**Why it fits best:**\n- Matches the preferred town (Sembawang)\n- Meets the 95-year minimum remaining lease (99 years)\n- Affordable within savings: cash needed is $48,875 against $80,000 saved\n- Monthly payment of $1,346 is manageable on $6,000 monthly income\n- Estimated price is $395,500 (medium confidence), which is a resale benchmark less a BTO discount\n- Grants of $50,000 help affordability\n\nThe 42-month wait aligns with the household's unlimited wait tolerance. Resale options in Sembawang either fall short on lease length or exceed available savings.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1869,
+  "completion_tokens": 189,
+  "total_tokens": 2058,
+  "cost": 0.002814,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002814,
+   "upstream_inference_prompt_cost": 0.001869,
+   "upstream_inference_completions_cost": 0.000945
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

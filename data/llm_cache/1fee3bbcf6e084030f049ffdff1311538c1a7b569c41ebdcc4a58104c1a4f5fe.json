@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260082-Ds7OvhOZqVgR8TFonCfk",
+ "object": "chat.completion",
+ "created": 1794260082,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Sembawang 4-room BTO.**\n\n- **Lease:** A new BTO starts at 99 years, so it meets your 95-year minimum. Resale flats can't. A flat must be at least 5 years old before it can be sold, so even the \">80 years\" resale flats will be under 95 years. The \"older / all leases\" option is clearly out",
+    "refusal": null,
+    "reasoning": "I'm weighing the household income, savings, and Sembawang preference against a minimum remaining lease of 95 years. Resale flats usually fall short of that, since most have well under 95 years left, so I'm considering whether any Sembawang resale options could still qualify.\n\nResale flats are ruled out here, since a flat has to be at least five years old before it can be resold, which leaves it at most about 94 years of lease. A BTO flat gives 99 years and fits the Sembawang preference with no wait-limit issue, and at a $6,000 household income I should check the Enhanced CPF Housing Grant and the rough price range for a Sembawang BTO, along with the 30% MSR monthly loan figure and the usual assumptions about eligibility and ballot odds.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm weighing the household income, savings, and Sembawang preference against a minimum remaining lease of 95 years. Resale flats usually fall short of that, since most have well under 95 years left, so I'm considering whether any Sembawang resale options could still qualify.\n\nResale flats are ruled out here, since a flat has to be at least five years old before it can be resold, which leaves it at most about 94 years of lease. A BTO flat gives 99 years and fits the Sembawang preference with no wait-limit issue, and at a $6,000 household income I should check the Enhanced CPF Housing Grant and the rough price range for a Sembawang BTO, along with the 30% MSR monthly loan figure and the usual assumptions about eligibility and ballot odds.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "CAQSxA8KEAgTGAI4AUIIdGhpbmtpbmcSDHcqgbROPZoD7qEnaRoMcl45bLVZzDyXS3HXIjA0hYkLokQH9ZJ4aowwDtyOtZiwyRkiB2z+m+LR7FgDJVTfekX7vu6nj9iGbHCcA1kq4Q5I1bdTF6zENyw2wp+oFUu259Lmg6QJk2zzbUhHKCa2/EFuZM5O4uqJR1Y8LUxe3AC/AphUaQvqiR/eScg6+C+t9whJw1xVWqlnZdtHRxmzrYHdlc39KgnBla+W5Kypmg5gc3v3Z6GUepb/dq0tjMaduY/yPHWh61Am1nKVV4WasZ4Z4SYlI/l04pq003A51U1B4J/fH0TAsaZQm5t2ztIdXPZ/mipY9EBY9C+mLd42lRv9svdD6LEyJr7mNykYvlcodhePyRDlKUI5HVTC/N40zh8ZSsSwzkqKLAmbT7GLkTzH1ywVXySGKv+8K0/u+Wus5vC6CvohuTUyrUYXnlcGpsNjZSDNJtpaJ8hg+o7ldfBcBwhT60SdmciDbW1U2oXYlvYi4h/h3Rmpudy6jX9utg4AYWN72KO04OEVoU+qFpGmiRwucS4H8hA48TDrf6E8D7TLlo8Ybf83DWmxuY8NkgYFQ8q7WGLoehGwA2ZrhQUFwpAAI6Cv+zwWyjBN5mh7OdmdjLUkXFggTydsUDAe9OsmMcvG58MJYZtqmQTzdmfYH9b5tYZaszqUabd7ss6le3sd+2zteSrO8zcBVLrxXKAvOja4K+X32ZhQ2YB91IQRsjjh3YNc+gPFafrkM7meu/BAOAVItorz1RIBjVJ7zguQ4Q2x6hLWFrI9TX40TbrhoaeR5h3gpe7SiF+Y3cYBtxAnpgvW0LqQJBcMAUk9lPy+tMUuMYkO/qqEg1tuUmMq54k9sOkvi17fv8BnBijlbmCv6vG0KVFwFrjx2pGvXIV6LrkIwonRRSfwn1d6CDWdGC+u786FJdyHChQzFfUiwtE4fgtR7WUa7HKhdFE0ciAmDNj4drkYPQpAw3SEEdW+8SJSLjhn2pjI7qDM5rTxehKzUjGMM90S2eCLfBQQ84Nsi/Wge7Bvu5xF1FSU+Qcr7HK6I9QoM8qGo1wKbKHwdpBe8ECkveyNyAoidyT/Nx5iz2ATeMFATd44Es2HKsO7CEpBOSxOzYt0BFVfBtq6aj5ox7J19AQOLmPXFtoUugeJzB6tPyKamG88HR3Ioek6Kl+I2b46VpDAF4gDFnlsCMLevbRD61Rd/B/05ABUbGp2XI/XGE3bBmyK+yXQNzys6K5l/kI8uo25Q9qYyM8OVWBKoT4PYr6eJhEYeGJqlRayQTUj3C/tdFKnse3yE4JgEaZe+LmTkEx2uLWbpVlAQdz1ZC8nsd2wadsTJaDyJzdOG4dsbGt45NostfBvKgU8HYsKQPTjI2N0NeKlWixrUIDKPu2WL2BAS8yM8jKQq2GRCD8vrYR3tbDDBXrcEirMQ1HrbP+ciVa746IvAuQXu/qPPa0SD/UT03hd5MTyFuxZvf1FN6MAhu90y4SIDkHksrv15dP1G0UNueN/ZEsNij+Ny8pmbz5b4v+X3r28DRGiaT+RlP3Bol3uUOFBLAWd4jzDUzXcTjYZ3HmZNRb9An1Wka/qcAmwamyi6KLXLtzksHCJsNLYw26ydKA8aikYBUa2fqbySYJqW14dCyUCivtg5q7FGxzt4RqCI/bwS7CcDUgoFCAJclfajnArwKskr0I1u5FuftxufzAGSzvstZ0irZ3/Fhx4g70kiTKU5h40LRIApx6arleCYFr2aUmoekKIpG2Oi77M3SuIC4XYQZShBK3E+GAi7OKURPlBT7bj2WnZvuT+V6mamInMQleWbBZH/iVsfDvtwto7ooBLU8RpuuKU3FqI1R2drPkbGa3I7mhmSPFVlrfjl4YZoSmrzc3ZOEmFP2pwhFjDYcqjlwKFu4kIDX3eG8aU31GAwP+ZLo8d3Vs8CnGTaTNbpZXg8PlrrOK8Jk0ymJZcIFWRcWs0Q6+swENwZ/uWPDpl+mSNTeu36vbXtA9tgrUI+ggGjau/MyRQgnGTk3Vna/J1kntW9TLeqsrSaU+PU0EUDs0eqlISedgl67q7OiBDX8SoUzuS6OMWGjGAKPKUTqtWFHH1LG7S7MPh6YjlITqx73/lsbOxgepb5/jkY5VUplOlnMCU6RmTuF/R4el5rSIyaJ2B0Tx3RyoclytKFo7qg8tm/mR1SPslnQBmFa7w+iFR98i94FSFrqX3JpqGuGAnIRIl2vi968Eov4fcOn2kqt4KW9er5gZL29YP6oVpkGX/Iefja1f5HwrF5wdkFp+f5rrwFouhi8qMsV32P78ysxJ9HA3AAwL8IeijjMyVBImpRFGGW4q6VZCk39sYTAweTcRCDneYuSiD+mvnTICqjyzvukuSK45SHVXrxVJX2CmvshkRlBTGiD8DDs6Bomryj0OU6CMRCY5g1ktvOmOkV61qPv4mi8HqXnclG7TgxNMA5+lzyvwP9fwPdH+t/05yXE71vydzbNB5VqbT8w8iE1hIEVwb0Lbv6XG36JjH28wIaWoxg6pPTlmPp9EGUXw21YyIERzdIilkWgHbZzMAjVf4UhtYL7wL8Eix7EGBRJLadJv8BFj0KO/1GsJ2lEYTsmzO455ZSCYJ3qxoLxzgpRgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 700,
+  "total_tokens": 885,
+  "cost": 0.00737,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00737,
+   "upstream_inference_prompt_cost": 0.00037,
+   "upstream_inference_completions_cost": 0.007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 583,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

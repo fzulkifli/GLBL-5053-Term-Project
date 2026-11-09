@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260123-JspKbrnXKLImUJYCI9xp",
+ "object": "chat.completion",
+ "created": 1794260123,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room)** ranks first. It's the only option that meets all the household's must-haves.\n\n- **Price:** The estimated price is $395,500. This isn't an HDB price. It's the resale benchmark less an assumed 30% BTO discount, and the benchmark confidence is medium.\n- **Grants:** The tool shows $50,000 in grants.\n- **Cash:** You'd need about $48,875 in cash, which fits within the $80,000 savings.\n- **Monthly payment:** The monthly payment is $1,346.\n- **Lease:** The remaining lease is 99 years, above the 95-year minimum.\n- **Location:** It's in your preferred town, Sembawang.\n- **Trade-off:** The wait is 42 months.\n\nThe two Sembawang resale options have higher scores, at 0.617 and 0.6, against 0.518 for the BTO. Both fail a must-have, so they rank below it. Their remaining leases are about 90 and 92 years, under the 95-year minimum. The second one also needs $123,235 in cash, which is more than your savings. Both do avoid the wait.\n\nThe Bedok BTO needs $243,046 in cash, which is far above your savings.\n\nPlease check your HFE letter for your official eligibility and grant amounts.",
+    "refusal": null,
+    "reasoning": "I'm putting the Sembawang BTO at rank 1 since it's the only option that meets all the must-haves, even though some of the failing options score higher. The numbers are a 395,500 price (based on an assumed 30% discount off the resale benchmark, medium confidence), 50,000 in grants, 48,875 in cash needed, 1,346 monthly, a 42-month wait, and a 99-year lease, with 80,000 in savings.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm putting the Sembawang BTO at rank 1 since it's the only option that meets all the must-haves, even though some of the failing options score higher. The numbers are a 395,500 price (based on an assumed 30% discount off the resale benchmark, medium confidence), 50,000 in grants, 48,875 in cash needed, 1,346 monthly, a 42-month wait, and a 99-year lease, with 80,000 in savings.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "CAQSuwcKEAgTGAI4AUIIdGhpbmtpbmcSDCLvtQ1OU8TFV7A63RoM7ughL0n3amHR1cAsIjDr5ihAxOsOdBHD0cLo47nsi5Xr/hGLQxiKtUhq/+AbfvYPvCmHwjYU5/QPb+k5vIgq2AYFma/0BRjHdt38r1BtMDlVlLOZPHT7WW4S7MgVD56smbvXcACVIHCbvK5t3DDtS1k9hyStmmLLgBxjlZcUye2z7QJ50wWLUfpBd4sHDdM9X1ZE5WY4un69mS065O539AGzQreTmDG6z2hee9veQCwC7pxRZeO83djE1ypf45lJaP/+ikf4rC9r0UJLpOyIfdGTFakqXDG7a8YBRNQ6FTkCy3TD8zZLi80vGPdPOpur+rjxbLK5eRB+n//pJia/hZ13i2KOA5FK9Sqe9AB/QBkh54wr0TvLxA8nw72j4IUytYXCMjbBwv7rvGKSUHMRzyaOE1FmCss5QPoEZPG+Z2xMGrZ2rebIPz1rQK79qGz9zpdyOk4l5A8z8lJ52NnA/krZtIvTAwwSrCi0BOb3tD3m1i6WLVPps1nHyBzb8FNeCN0866RAhgDxCIbJq47KyjW3UOIX/oHGo3Y8Zk0VKhF9hazQ8IhVV6HRHtsMdqWmEBlg0z2UY2zLopus/Um/Ypn1O8Zrxp3Ki/FsAGk/X+m5MgO2WSdstyTcqKE2YIlpZvHUuZg8kOb6chjCnpREXrPqpoAlCpbyIhzZd/aDoR5/QLRf+/EgxN9J+bqbKk0NknN0FiwUnofPkXszeBn0BFjAOnqSidTvGIy9qKUq7qUWvBvcacO7KjjfKNimVphKOcHphpgZzBHslcjkEBQebDFJ6LNMnTs8Txh777tWIyd0X6H6XIysHX77PFH83HQNrR7rGFQx+jn8oE1kFS5reCRP0nctDDPZBkwCW7slNWBu5nUCOeaFDEJDezwyHmunmcq5TYnXUB2pvgCyO68tyKlIBs8T6qWLyk5iEqliPUaTV0gkZeMYp1fr35ZT5zeZNEw93G6ZwLSBP5NZYXf2CKxAzEnakBfBi4ZADAyQPABUJW3gs4YaMZ1SDM6XrL+2dxwT8lTr1NYpG1zlW1+vqYwHuqvjaQvPUyNVm4tjpyJtYL1ngRVqim/4SZhs+TBWlX9bPpttJOn+Ts1ZyEiEGN8d4tCpKGjpvf0ZmIIAigKQIZdNiPG0QkYG2RUwqasnxn6SmFFav91lygVaeQ1ukxbw8UXKvFsbQpdZjZAfbM8ZEFcozpUrCO76gnVoGTwNdfuyk0BHZIMeGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1820,
+  "completion_tokens": 557,
+  "total_tokens": 2377,
+  "cost": 0.00921,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00921,
+   "upstream_inference_prompt_cost": 0.00364,
+   "upstream_inference_completions_cost": 0.00557
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 133,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

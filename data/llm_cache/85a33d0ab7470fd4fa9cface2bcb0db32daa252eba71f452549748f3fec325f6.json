@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260422-NycqmkXA0VMjZlRJvKJt",
+ "object": "chat.completion",
+ "created": 1794260422,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: Sembawang BTO (4-room).**\n\n- **Lease:** You need at least 95 years remaining. A new BTO starts at 99 years, so it clearly meets this. Resale flats in Sembawang, even those with \"more than 80 years\" left, are unlikely to reach 95. The \"older / all leases\" option almost certainly fails.\n- **Town:** It is in Sembawang, your preferred town. Bedok BTO doesn't match.\n- **Waiting:** You have no wait limit, so the 3-4 year BTO build time costs you nothing. That removes the main advantage of resale, which is moving in sooner.\n- **Affordability:** At $6,000 a month, you are well within the BTO income ceiling for families. You may also qualify for CPF housing grants, which, with $80,000 in savings, should make the down payment and early costs manageable. Check your exact grant amount and loan eligibility on the HDB website.\n\n**Caveats:** BTO is subject to balloting, so you may need more than one application. Eligibility depends on citizenship and household type. If you don't get a flat after a few tries, a recent Sembawang resale with a lease close to 95 years would be the fallback.",
+    "refusal": null,
+    "reasoning": "I'm checking the household numbers: $6,000 a month income, $80k in savings, a preference for Sembawang, and a minimum of 95 years of remaining lease. Only a BTO flat comes with a fresh 99-year lease that meets that, so I'm weighing whether any resale flat with more than 80 years left could work.\n\nSembawang BTO looks like the strongest fit here, since it's the only route to a fresh lease long enough for the 95-year minimum. I'm also thinking about the Enhanced CPF Housing Grant at this income level, but I'll keep the exact amount out and just note that eligibility determines it. The main assumptions to flag are citizenship and family nucleus, plus a BTO wait of several years, and Sembawang being a non-mature estate, which could mean lower prices.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm checking the household numbers: $6,000 a month income, $80k in savings, a preference for Sembawang, and a minimum of 95 years of remaining lease. Only a BTO flat comes with a fresh 99-year lease that meets that, so I'm weighing whether any resale flat with more than 80 years left could work.\n\nSembawang BTO looks like the strongest fit here, since it's the only route to a fresh lease long enough for the 95-year minimum. I'm also thinking about the Enhanced CPF Housing Grant at this income level, but I'll keep the exact amount out and just note that eligibility determines it. The main assumptions to flag are citizenship and family nucleus, plus a BTO wait of several years, and Sembawang being a non-mature estate, which could mean lower prices.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 1007,
+  "total_tokens": 1192,
+  "cost": 0.01044,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.01044,
+   "upstream_inference_prompt_cost": 0.00037,
+   "upstream_inference_completions_cost": 0.01007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 614,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

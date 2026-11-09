@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260055-GoP5Xyxzah8h827HWF2c",
+ "object": "chat.completion",
+ "created": 1794260055,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": "**Top pick: Bedok resale now, older / all leases (4-room).** It meets the must-haves and ranks first on a score of 0.677. It scores highest on waiting (0 months) and region (Bedok), but lowest on affordability (0.19). Its estimated price is $575,944 (high-confidence resale benchmark), with $130,000 in grants, $49,179 cash needed, a $1,800 monthly payment, and 59 years of remaining lease.\n\n**Other options that pass the must-haves:**\n- **Sembawang BTO (4-room):** ranks second, score 0.218. Estimated price $395,500 (medium confidence, a resale benchmark less an assumed BTO discount of 0.3). Cash needed is $48,875, the monthly payment is $1,346, and the wait is 42 months. It scores poorly on region.\n\n**Options that fail:**\n- **Bedok resale, lease over 80 years:** cash needed of $401,235 exceeds your $80,000 savings.\n- **Bedok BTO (4-room):** cash needed of $243,046 exceeds your $80,000 savings.\n\nYour household",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "CAQSzgsKEAgTGAI4AUIIdGhpbmtpbmcSDIonXN2ito+MMCy0xhoMHc+D0e+Q2yKfFlRXIjC33xaFTl+BNaZZ/UaH2eqkUGsukdFkjRPL6PEqNyw1lhPmdknk5sMjie7O8d/E1v0q6woQh5ZnvWYzSSaCoGSbWpgMWLoejbrrE3kyPW4qMlRtXM11ncVnZxfeCYmBKq3cWNfjK+txtUi4J+bZynO0FtjJ63jBUB8gYknKNMspDoaaecFT3TFUdbziwhlaVfZhEhr78De26n0XygjohCYf103sFHYgiN++67GL4Cx1fDtOe42wyzf3GGPmghfmTwZDs/ssXgNKuiaB4pHKcOlIBudWC8BqaUDY1uIOU0i/F18XD2QtrToTZEB7LT47pXHHntydMmOkl1kFTXDTE59+ypvHZvlj2K8txIMP5haL0Q/hkWaSbZgZmTEBuAUS9+T7So6Q4DRXZtnHOs3WTHfIRPCFGc6ranToNHk3ys62kJJdxjC+yEbrBB3kowoCbvncabIzF4vMQIQcaKhopcqnQMNF+mnOTN6Y5+NXywSOjUW9AoMqh4BHK9UCHlLtxyNiPgPbCu4rczb7n4sHHRhCiAZGm4vEPU0mv+a51hhW0nwTqsQCA52ohXAQkpm1Erj2Daep5Fjg2XvT/+FxYhFRd7xiUsSwdT7ljiSqCD5RZu5BGlwbvutOEKwSEsnUAnqvwT5PPyMvsNWwge+0v3oE8HKtz8PgAqB70LXIk+03DVURK1bP4H3EAXZilkVJQMgW8ptkctJF1Soy7OwIVQ+K9wMZykG1oi/pbGUvHGF8Gfq0tgT1LpMxY6DKLocy3TwW6i94D+l0Ua6cDw8VUk0z9yjeykdeoOUktZaIHRRknhTWqQzySIXSq0+uKUK6E2rGc5SYNtnXBfleN8WIKax3hRu3isCEAQPlnzstOVNLUzLE1M4yAAe+Dv5K1jFPI/CEMy1UKmiUZYyBQbcnVvIYsXfGilDIc2zq5ytGTgIc2kWDIEEfEXcXT+fsSn/3W5gtCTt9muARsGRVJRJW4GLNjD5DhZDwzw7zIh0JgruFMBivOSK8criNneLXm7WXkNeBn+PqApTIxJUma7GqAuqUudLBLFaU6ykhpwO6+5SQXRZknlHvFsFcZjQ1iZkFOEGkwWODc6uAw9w+eh9aaEUMstFePO64rETJgp93iqbpSRkku++izY3nqZ8o1NFeuQGAjsk+2sPIanjEzljX08PIFr8aOOO9zaRBO9vNuvGBOlPdEYSszefDF4FD1CiAHC9ui/n04kDajH/K9pxrhhDfiL+93KMCqhurS50d+yylTxspYaD7xehc+4jA6anfNe4TKSNciBHKhN8rdDjtfPjGg9R9zzuWFgPuHS8nscv3yIwgdd/EjOxpVSNzNeVDLhWkDuyLbEihFcwGF8C8lskSIZMpHm9tSbiQsjr4lFcTQasHVdwUqfHaUNWWFyusc2YAuuAo579wiOKSQdVmPum1kXA8FubdSvBaqSj28kWTaFpkpnPqGPrQZHiKxByin9mYrTsAmx9D57yj0cdkKJmS7YCi8yNjVgziKp1cv/A1GsH1fOhbqVwbGhEiVbgbfJXkXHRBVnsMiiRmDpRSsxCoJX9rt/g4uocT+YcxrsDhokrOsuzfQoHfMzOm+WLvAsyEHlaJUomwIov35Yncx4q/qcEOOEBRCAQPujd8UIwF7EtLxYX22AAZ7xZbC7oGQt64qSzQpvtloUitJP9/bMTrRz46VWdZBnvS2w+4yLKFyshFHcQ1jZN/SXbLe0yCgvm3+5eVqAgQx2Xj8+ll46YaBuG8+MD8mXYZ3SlrgP+K+YsFJ+va1VtpK5qXxPVaALcrOmDgzG4YNT43rIezx2GxsiR/w1Ex5q5c+UZrvc7Or3wINxNoqsD0idKikAaBUuwwbtMxPoW7Mev+xvthcjA42h5s2KruRXQc7uqp2DH2+qvUD6ZoXI7tZRxUpsJtGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1944,
+  "completion_tokens": 700,
+  "total_tokens": 2644,
+  "cost": 0.0005444,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0005444,
+   "upstream_inference_prompt_cost": 0.0001944,
+   "upstream_inference_completions_cost": 0.00035
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 330,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259894-LccepoI4aXIKkLSihv4D",
+ "object": "chat.completion",
+ "created": 1794259894,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Bedok Resale Now, Lease > 80 Years\n\nThis option is ideal for your household because:\n\n**Affordability**: With $80,000 savings and $6,000 monthly income, you can afford a resale flat with longer lease. Banks will lend generously for leases above 80 years, keeping your monthly mortgage manageable.\n\n**Location preference met**: You get Bedok immediately without waiting, which aligns with your preference.\n\n**Lease security**: A lease above 80 years means the flat remains valuable and financeable throughout your ownership. Older flats with shorter leases become harder to sell and refinance later.\n\n**Immediate occupancy**: Unlike BTO options requiring 3-5 year waits, you move in soon.\n\n**Why not others?**\n- Older Bedok flat (all leases): Risky\u2014short leases become difficult to mortgage and sell\n- Sembawang BTO: Wrong location; you preferred Bedok\n- Bedok BTO: Longer wait; resale option achieves your goal faster\n\nFocus your search on 4-room Bedok resale flats with remaining leases above 80 years in your budget range (~$400-450k).",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 142,
+  "completion_tokens": 283,
+  "total_tokens": 425,
+  "cost": 0.001557,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001557,
+   "upstream_inference_prompt_cost": 0.000142,
+   "upstream_inference_completions_cost": 0.001415
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

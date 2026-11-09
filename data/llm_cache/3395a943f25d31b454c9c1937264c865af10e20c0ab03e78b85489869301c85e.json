@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260215-pe1Wt8vS2YR7oDMQZ4FH",
+ "object": "chat.completion",
+ "created": 1794260215,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: Bedok resale now, older / all leases (4-room).** It ranks first with a score of 0.677 and meets the household's must-haves.\n\n- **Price:** The estimate is $575,944, based on a resale benchmark with high confidence.\n- **Grants:** $130,000.\n- **Cash needed:** $49,179, against savings of $80,000.\n- **Monthly payment:** $1,800.\n- **Wait:** None, so the household can move in now.\n- **Location:** It's in Bedok, the preferred town.\n- **Remaining lease:** 59 years. The household set no minimum lease.\n\n**Also passing:** Sembawang BTO (4-room) ranks second with a score of 0.218.\n- Its estimated price is $395,500. BTO prices here are an assumed discount off a resale-equivalent benchmark, not HDB prices. Benchmark confidence is medium.\n- Cash needed is $48,875 and the monthly payment is $1,346.\n- The wait is 42 months, and it isn't in Bedok.\n- Remaining lease is 99 years.\n\n**Not passing:** Bedok resale with a lease over 80 years and Bedok BTO both need more cash than the household's $80,000 in savings.\n\nCheck your HFE letter for official eligibility and grants.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1944,
+  "completion_tokens": 426,
+  "total_tokens": 2370,
+  "cost": 0.008148,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.008148,
+   "upstream_inference_prompt_cost": 0.003888,
+   "upstream_inference_completions_cost": 0.00426
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

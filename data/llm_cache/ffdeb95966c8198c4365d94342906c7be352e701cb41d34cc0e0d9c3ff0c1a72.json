@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260439-LdRg6AqLTsUxLzIwh3J9",
+ "object": "chat.completion",
+ "created": 1794260439,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Bedok BTO (4-room).**\n\n- **Location:** It is your preferred town, and a new flat comes with a fresh 99-year lease. Since you have no wait limit, BTO's 3-4 year build time isn't a drawback.\n- **Affordability:** At $6,000 a month, the 30% mortgage servicing limit gives you roughly $1,800 a month for the loan, which supports a loan of about $400,000. BTO prices are subsidised, and at your income you should qualify for a sizeable Enhanced CPF Housing Grant. Please check the current amount on HDB's website. Bedok resale 4-rooms usually sell well above BTO prices, so with $80,000 savings you would likely face a large cash-and-CPF shortfall.\n- **Resale options:** Older-lease flats are cheaper but come with lease decay and more limited CPF and loan use. Longer-lease Bedok resale is more expensive and probably a stretch.\n\n**Caveats:** Bedok BTO launches are rare and balloting is competitive. Apply for Sembawang as a backup, though it is further from your preferred town. Check your CPF balance and your eligibility before applying.",
+    "refusal": null,
+    "reasoning": "I'm working out what I can say without current price data. The household brings in $6,000 a month with $80,000 in savings, wants a Bedok flat, and has no minimum lease or wait limit. I'm also recalling the BTO income ceiling and the Enhanced CPF Housing Grant, which I think is up to $120,000 for household income at or below $9,000.\n\nI'm checking the Enhanced CPF Housing Grant amount for a $6,000 household income, which lands somewhere around $60,000 to $70,000, so it's a sizable help. Bedok is probably a Plus or Prime location with a resale clawback, and the BTO cost there looks like roughly $450,000 to $600,000. I'm also weighing a resale flat, but at $600,000 or more it would need far more cash and CPF than they have.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm working out what I can say without current price data. The household brings in $6,000 a month with $80,000 in savings, wants a Bedok flat, and has no minimum lease or wait limit. I'm also recalling the BTO income ceiling and the Enhanced CPF Housing Grant, which I think is up to $120,000 for household income at or below $9,000.\n\nI'm checking the Enhanced CPF Housing Grant amount for a $6,000 household income, which lands somewhere around $60,000 to $70,000, so it's a sizable help. Bedok is probably a Plus or Prime location with a resale clawback, and the BTO cost there looks like roughly $450,000 to $600,000. I'm also weighing a resale flat, but at $600,000 or more it would need far more cash and CPF than they have.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "CAQShBAKEAgTGAI4AUIIdGhpbmtpbmcSDCAmy6MEoyUC9gccEBoMRRUqQGbF8SUrehuQIjCuz7aaAPf3PEyt6+UapvaDwB4gwiTeZytQfOl66jKwXNC519vvA5959F/oJgZGb7UqoQ9U9RDFVYNd1pKIZ4/Jl1G3mnBHhUuPAiFYmLlX3dT/4BHwu+AL3efeml7xJXHLmTTOkwsFvVTBAyicYXoxhsnjM3KPzYmxfNywYK/ESg7ckVaNu0+ncjYHHpX2QNhtkjNbbeX8SVO+MBmqQzBDyKq8p9siLcZqXPzJQSuNuQZDIUCqP3Ym9Tx7VHgg9nXxOQUq05/yA/SKl+jfNXjvvUURdpCu0oT8J/v4xM6ngwz4MsWaSuoHzYj1qBWXDcjceHZBZl8xQ1YOWSG0zpExH+nALp/o0cqbnpNCOcGVUaIjHQNVnwWUTtPYwsTMdQUPjuBSgWkk6IyPfoYdrGXRC/hyk/2uiIRtwq8i7K4CZjaSBgs+Xe0TXJ0ZbYqiCpPWl6cwlvpU2bLfRHrxMxx9UFyLXPIaDE4kVkNrHBEWfUx0Gtqwln7+0jji0eDv7MqNXYhncOjavgzRZfTPH1gIJKJ9M5ecmYIbuyV/x1uGR6xM99/IudYsgx1twXWWjhark1m9/+MDgZaSxXZa/4zKygt+XBkeOGhjsO6HuNipDxlYlqMBkilzvaXpVHLDGhpHHJgfSxgkdgdKTHERLE5Yf0JNpCNSNDSTOiVdOmFExFobnC8i5blBjTg4Xjc/OjDtNeHFUluI6h9ru4iodW7lnIUn7c4dpn2iJ5Ro7mKQQmUd0WMhBT70F8nRCgQIPh7Hkwky8HSM7La14ftPBinSu9UMbIrCeFvtLdSDgS/ktsbPEvj//8ZYOYAq8ip3Mz45b1n4RS+JwGzyqZl/vp6f+R6zqEqgZmndnAG6psshkm+qWr1HI15nC+8t0Atqp1he5HGvGL3YGi21e/zHpXVIeBgG2BdJhzZ2+gtUbyel/ZXN+qKnzmL4K4pcpAQwxbUXivO8Wx3GHoRhpwoKXH0QxhXuUO/F0tSr5wyMis1ds6oFaU0QWL5RsnwHqzR9HlJDDtUxSLvtQXlX0eHF+gc/chbuppnFl4bNbZpRNny2j6PGK74pIbh5F7RHYr7yjKREup37bdynq/jl8bRKXXn0GqrpM9to5kLFxQs7wMwzD7yTFej1GnF4Uttx3hRpSXCMILgom8Iygg0yLoD+ARiuf5knxAwc+22Y5bQ3IUd20p6LQojhX4pL6mYNTsAYWrVQURCms9w6XNh+XkTRI57ddxW7CBd/ykyuIy39HWCDwMKovGJTJYBczmEOlA/jqVMz6528qpH75dfmSTcfVLQH2pcii3/og9Lakj0KNU5285OiKL9xIWbByh4633ADLnwf7YBcnzivhK2uaL5xnF6LxT1IBVgKGUgUkS7nGRTzlOcQaCMGInSP8l/W85UhKW3DnOKSa06ljiDCI1uXvaQBIVqL57GUbW8LYvagzcCQu/x1fzsCrisfVosWLNjO1H+hIWSloG/llUqQcVvhKAW2wkG1FdqeYEAljKVUY1aKATre+z3i/6bSmPrUtdUeqcnrj/yNo5njFvYvN0mJafxvZ87i6B1h/lUkPTbrTFRprQyIj0iva3g/+yG7Z6Obl6rJEiTix2LFN8b2EHdzWjfDhyLT57EbPePXlgTS/5bJc76Y195zo2D/MxoxzOGPAnbU9IGwvEbI/UKzY05/Eu10M8z9wLcihSLy2VJzpNF5Y9tjG4Q/g1cI3PH8PuOwRywPR8xQWtbnmth2SMmkil2lpAcXcL+ZKzhx4A1jmuJiMbTpxL3Uxo4V1CjHo6O3MJMB6/leSRqFrUe0VxlK9eAnAsGaIKakvtIlQVNsHj25gOgbIUZQTq6kf9k9iWaisGNOVoURCEU8kOowQrHvb1GejuPELdtyOZd5JmTz2H/7iF8rAclDR6enSE3CsN7RAXBYyyPza27htJ5TsQ4Jlj2nHaHI5OVOgjRg7uok/r4hHPdLuDOb+D9X8u+CmG3rRV7jnGR4ksA14L1KR2t5d1ciuIeJQqjriyhmRaUk2dL0VX5mST2MVNj5VE8dltEA1HjRszAz1+wGDJ0UgumjS0g3PA5EaBekTbL17V8B7AALr7D2Ppa8aqYF0qow8S4F187DDoyOCMErmi+fVJENyv27gZNFY14wGm58KFl5RUZG8jIqYfv1HeggpoqVtdhacaZSLLeMR9gbjD8RgKWUE94rCwV3jrpUgQ+MSXbGfpsRfd4t9WLQIGmI+9+2meI4VsPudiJAP0jktP4InlkUqLxoAq7gBYepclIQcjgyZzwT+ibPUyF+6qm0j4+0HTCU6tweg8zftitArEtbDSH6MzPj6PjB047jndUfFQztGFvczpiI/C0bR8woZNMmwqAgh4kJl7IltCZtaSJ/ZEQUx5bzxaeXvEY8/t5TPWnOZmd3nyvWxr+l4MfTrcXNyKj/SwOqp1ocgXmb0qBwwy8lfpKc1tS4H2d6NQ1rZngGQQVQcP/ZWvELDnKP8zGjEB9U9bYHyC1HHr0t2D7dz4w0LhwaPN/a3plS9t3d2BF3G7p9ebLyO2f2u2PubSPhZmL46bCCfceiF6aNDHMihd8vqQifNtTMlLIw1ODrv/bhg4zKiDzN8DjBqKkdQOvv8cqLpYNIyeQWYa2e34DYnaEzH5x4wOmo5L9Pm5wp/YqEpiGqPQNC3S8YAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 1037,
+  "total_tokens": 1215,
+  "cost": 0.010726,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.010726,
+   "upstream_inference_prompt_cost": 0.000356,
+   "upstream_inference_completions_cost": 0.01037
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 644,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

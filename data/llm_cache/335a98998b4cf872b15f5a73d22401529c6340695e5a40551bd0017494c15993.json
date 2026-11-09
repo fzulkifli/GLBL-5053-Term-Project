@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259841-jyHBcMg4a0wpUh4GP43W",
+ "object": "chat.completion",
+ "created": 1794259841,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Sembawang Resale (Lease > 80 years)\n\n**Why this works best for you:**\n\nYour $80,000 savings is tight for BTO (needs ~$35,000 down payment plus renovation), leaving little buffer. A resale with >80 years lease gives you immediate housing in your preferred town without the 3-4 year BTO wait.\n\n**Key advantages:**\n- Move in quickly to Sembawang as you prefer\n- Lease >80 years is still acceptable for financing and future resale\n- Established neighborhood with amenities ready to use\n- Your $6,000 monthly income supports the mortgage comfortably\n\n**Why not the others:**\n- **Sembawang BTO**: Long wait, renovation costs strain your savings\n- **Older leases**: Resale difficulty and financing challenges as lease ages\n- **Bedok BTO**: Takes you away from preferred location\n\n**Next step:** Get a bank pre-approval for your mortgage to confirm your borrowing capacity, then start viewing resales in Sembawang with leases above 80 years.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 147,
+  "completion_tokens": 251,
+  "total_tokens": 398,
+  "cost": 0.001402,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001402,
+   "upstream_inference_prompt_cost": 0.000147,
+   "upstream_inference_completions_cost": 0.001255
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

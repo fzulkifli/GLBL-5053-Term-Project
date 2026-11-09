@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259844-augBIOCd9NhadVD4TjEA",
+ "object": "chat.completion",
+ "created": 1794259844,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Recommendation: Sembawang Resale (Lease > 80 years)\n\nThis option best fits your household for these reasons:\n\n**Financial fit:** Your $80,000 savings covers the down payment comfortably. With $6,000 monthly income, you qualify for an HDB loan. Resale gives you immediate occupancy without waiting.\n\n**Location preference:** You want Sembawang, so resale in your preferred town lets you move in now rather than waiting years for BTO completion.\n\n**Lease consideration:** Choosing resale with >80 years remaining lease is smart. It balances affordability with future resale value\u2014properties under 80 years become harder to finance and sell later. This protects your long-term investment.\n\n**Why not the others:**\n- Sembawang BTO requires waiting (timeline unclear) and has longer construction period\n- Older resale (all leases) risks lease decay below 80 years, affecting future financing and value\n- Bedok BTO doesn't match your location preference\n\n**Action:** Get a property agent to identify Sembawang resale 4-rooms with >80 years lease in your budget range (~$350-400K). Proceed with loan pre-approval quickly to secure your preferred unit.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 147,
+  "completion_tokens": 284,
+  "total_tokens": 431,
+  "cost": 0.001567,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001567,
+   "upstream_inference_prompt_cost": 0.000147,
+   "upstream_inference_completions_cost": 0.00142
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

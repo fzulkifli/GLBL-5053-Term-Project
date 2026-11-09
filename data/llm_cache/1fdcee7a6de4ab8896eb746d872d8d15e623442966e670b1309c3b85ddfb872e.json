@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260074-P73Lous1mOzseYZTDFiW",
+ "object": "chat.completion",
+ "created": 1794260074,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Sembawang BTO (4-room).**\n\n- **Lease:** Only a new BTO starts with a full 99-year lease, so it clears your 95-year minimum. Resale flats, even",
+    "refusal": null,
+    "reasoning": "I'm checking the household's numbers against the lease rule: they want at least 95 years remaining, and only a new BTO reliably gives about 99, so a Sembawang BTO looks like the best fit. Working through the income requirement next.\n\nI'm checking the grant side now: the Enhanced CPF Housing Grant for a $6,000 household should be somewhere around $35k to $50k, but I can't pin the exact schedule down from memory, so I'll avoid quoting a figure. I'm also noting that a Sembawang BTO is probably a standard-rather-than-prime location, and that with no wait limit a 3 to 4 year wait is acceptable. Resale would likely fall under the 95-year threshold, which I can't confirm, so I'm treating the BTO as the safer route.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm checking the household's numbers against the lease rule: they want at least 95 years remaining, and only a new BTO reliably gives about 99, so a Sembawang BTO looks like the best fit. Working through the income requirement next.\n\nI'm checking the grant side now: the Enhanced CPF Housing Grant for a $6,000 household should be somewhere around $35k to $50k, but I can't pin the exact schedule down from memory, so I'll avoid quoting a figure. I'm also noting that a Sembawang BTO is probably a standard-rather-than-prime location, and that with no wait limit a 3 to 4 year wait is acceptable. Resale would likely fall under the 95-year threshold, which I can't confirm, so I'm treating the BTO as the safer route.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 700,
+  "total_tokens": 885,
+  "cost": 0.00737,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00737,
+   "upstream_inference_prompt_cost": 0.00037,
+   "upstream_inference_completions_cost": 0.007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 632,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

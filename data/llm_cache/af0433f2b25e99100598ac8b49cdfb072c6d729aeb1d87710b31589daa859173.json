@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260132-U8ymo2Z2rBrBlqwvgfYG",
+ "object": "chat.completion",
+ "created": 1794260132,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room) fits best, and it's the only option that meets the household's must-haves.**\n\n- **Price:** The estimated price is $395,500. This is an assumed discount off a resale-equivalent benchmark, not an HDB price. Benchmark confidence is medium.\n- **Grants:** $50,000.\n- **Cash needed:** $48,875, which is within the household's $80,000 savings.\n- **Monthly payment:** $1,346.\n- **Wait:** 42 months. The household set no wait limit.\n- **Lease:** 99 years remaining, which meets the 95-year minimum.\n- **Score:** 0.518.\n\nThe other options fail a must-have:\n- **Sembawang resale (older / all leases):** This scores higher at 0.617, but its remaining lease is about 90 years, below the 95-year minimum.\n- **Sembawang resale (lease > 80 years):** Its lease is about 92 years, below the minimum. It also needs $123,235 in cash, which is more than the household's savings.\n- **Bedok BTO:** It needs $243,046 in cash, which is more than the household's savings.\n\nCheck your HFE letter for official eligibility and grant amounts.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1994,
+  "completion_tokens": 397,
+  "total_tokens": 2391,
+  "cost": 0.007958,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007958,
+   "upstream_inference_prompt_cost": 0.003988,
+   "upstream_inference_completions_cost": 0.00397
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -56,6 +56,7 @@ Do NOT start the next stage until the current stage has been tested and the user
 - Clean data (stage 1): `.venv/bin/python -m src.clean` (reads the frozen raw CSV, writes `data/processed/`)
 - Tests: `.venv/bin/python -m pytest tests -q`
 - Comparables (stage 2): `from src.comparables import load_resales, select_comparables` (parameters in `config/comparables.yaml`)
+- Evaluation (stage 10): `.venv/bin/python -m src.evaluate [--estimate | --rescore | --only baseline]` (calls live models, cached, $2 ceiling; writes `agent_generated/evaluation_report.md`)
 - Guardrails (stage 9): `src/guardrails.py`, `guarded_run` wraps the agent (used by the CLI and app); checks every number in the answer against tool output
 - Agent (stage 8): `.venv/bin/python -m src.agent --persona P1 --question "..."` (needs `OPENROUTER_API_KEY` in `.env`; cached; $2 ceiling)
 - UI (stage 7): `.venv/bin/streamlit run app.py`

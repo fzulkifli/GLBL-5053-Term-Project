@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259835-fsReZ3uRLO69oDeXmXur",
+ "object": "chat.completion",
+ "created": 1794259835,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Sembawang Resale (Lease > 80 years)\n\n**Why this works best for you:**\n\nYour $80,000 savings is solid but modest for a $6,000 monthly income. You'll need to borrow around $250,000-$280,000 for a 4-room flat, which is manageable at your income level.\n\n**Sembawang Resale (lease > 80 years)** is ideal because:\n- **Immediate occupancy** \u2013 move in within months instead of waiting 5-7 years for BTO\n- **Lease security** \u2013 80+ years remaining means no urgent renewal concerns for decades\n- **Affordability** \u2013 slightly cheaper than newer leases, stretching your budget further\n- **Location match** \u2013 stays in your preferred Sembawang area\n\n**Why not the others:**\n- **Older resale (all leases)** \u2013 some may have leases under 80 years, risking future refinancing difficulties\n- **Sembawang BTO** \u2013 long wait doesn't suit your timeline; you'd wait years while paying rent\n- **Bedok BTO** \u2013 contradicts your Sembawang preference\n\n**Next step:** Get pre-approval from a bank to confirm your borrowing capacity, then start viewing resale flats in Sembawang with leases above 80 years.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 147,
+  "completion_tokens": 313,
+  "total_tokens": 460,
+  "cost": 0.001712,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001712,
+   "upstream_inference_prompt_cost": 0.000147,
+   "upstream_inference_completions_cost": 0.001565
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

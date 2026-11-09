@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794259951-cws4DYp8IGe05SvrqLPt",
+ "object": "chat.completion",
+ "created": 1794259951,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 700,
+  "total_tokens": 885,
+  "cost": 0.0003685,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0003685,
+   "upstream_inference_prompt_cost": 1.85e-05,
+   "upstream_inference_completions_cost": 0.00035
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 700,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260351-O7PnbgSWndDkBVbVyxf1",
+ "object": "chat.completion",
+ "created": 1794260351,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: Sembawang BTO (4-room).**\n\n- **Location:** It's in your preferred town, Sembawang.\n- **Lease:** New BTO flats carry 99-year leases, so remaining lease at handover should still be above your 95-year minimum. Confirm the exact figure with HDB when you apply.\n- **Waiting:** You've set no wait limit, so a BTO's typical wait of several years is acceptable. You'll need to plan for rent or staying where you are in the meantime.\n- **Affordability:** Your $80,000 in savings comfortably covers the cash and CPF downpayment for a BTO. A monthly mortgage around $1,800 or less (about 30% of your $6,000 gross income) is a common guideline, and a BTO loan is usually within it.\n\n**Why not the others:**\n- **Sembawang resale, all leases:** Older flats may have less than 95 years remaining, which breaks your minimum.\n- **Sembawang resale, lease over 80 years:** The 80-year threshold is below your 95-year minimum, so it doesn't fit your criteria. Resale prices also tend to push monthly loan repayments above the comfortable range on your income.\n- **Bedok BTO:** It's not in your preferred town.",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 1430,
+  "total_tokens": 1615,
+  "cost": 0.0007335,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0007335,
+   "upstream_inference_prompt_cost": 1.85e-05,
+   "upstream_inference_completions_cost": 0.000715
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1017,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

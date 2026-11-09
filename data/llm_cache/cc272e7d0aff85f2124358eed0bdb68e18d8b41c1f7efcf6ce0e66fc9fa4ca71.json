@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259866-jcVagiZwNoeFTrsnGYZR",
+ "object": "chat.completion",
+ "created": 1794259866,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room)** ranks first and is the only option that meets your must-haves.\n\n**Why it fits best:**\n- It matches your preferred town (Sembawang) with a full 99-year lease, well above your 95-year minimum.\n- It is affordable: you need $48,875 cash with your $80,000 savings, and monthly payments of $1,346 fit your income.\n- You get a $50,000 grant.\n- The estimated price is $395,500 (a resale benchmark less assumed BTO discount, medium confidence). Check your HFE letter for official eligibility and grants.\n\nThe other options fail because resale flats have leases below 95 years or require more cash than you have saved. Bedok BTO is unaffordable and outside your preferred town.\n\n**Wait time:** 42 months to a Sembawang BTO unit.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1854,
+  "completion_tokens": 217,
+  "total_tokens": 2071,
+  "cost": 0.002939,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002939,
+   "upstream_inference_prompt_cost": 0.001854,
+   "upstream_inference_completions_cost": 0.001085
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

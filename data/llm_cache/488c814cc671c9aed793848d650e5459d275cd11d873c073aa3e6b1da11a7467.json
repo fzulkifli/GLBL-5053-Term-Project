@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260301-HN96UYfBZ0Y1dt9UuH88",
+ "object": "chat.completion",
+ "created": 1794260301,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Sembawang Resale (Lease >80 years)\n\n**Why this works best for you:**\n\nYour $80,000 savings and $6,000 monthly income give you solid financial flexibility. You can afford a 4-room resale in Sembawang with lease above 80 years.\n\n**Key advantages:**\n\n- **Move in soon** \u2013 No BTO wait, so you get your home quickly\n- **Strong lease remaining** \u2013 80+ years is healthy for future resale and HDB loan approval\n- **Stay in preferred town** \u2013 Sembawang location as desired\n- **Financial comfort** \u2013 Your income supports the mortgage, and $80,000 covers down payment plus buffer\n\n**Why not the others:**\n\n- **Sembawang BTO** \u2013 Unnecessary wait when you can buy resale now\n- **Older resale (all leases)** \u2013 Risky; leases under 80 years complicate future selling and financing\n- **Bedok BTO** \u2013 Wrong location; you prefer Sembawang\n\nThe resale option with 80+ year lease balances your preference for Sembawang, your financial capacity, and your desire to move in without delay.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 147,
+  "completion_tokens": 275,
+  "total_tokens": 422,
+  "cost": 0.001522,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001522,
+   "upstream_inference_prompt_cost": 0.000147,
+   "upstream_inference_completions_cost": 0.001375
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259876-UTLGP2zuY6t6AsT1XLm4",
+ "object": "chat.completion",
+ "created": 1794259876,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room)** ranks first and **meets the household's must-haves**.\n\nThis option fits best because:\n\n- **Preferred location**: It's in Sembawang, matching the household's stated preference.\n- **Lease requirement met**: 99 remaining years exceeds the 95-year minimum.\n- **Affordable**: Cash needed is $48,875, within the $80,000 savings. Monthly payment is $1,346.\n- **Grants available**: $50,000 grant reduces the out-of-pocket cost.\n- **Reasonable wait**: 42 months to completion aligns with the household's flexibility (no wait limit was set).\n\nThe estimated price is $395,500 (a resale benchmark less BTO discount, medium confidence). The household would need to cover the gap between savings and cash needed through the HDB loan. Check your HFE letter for official eligibility and grant confirmation.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1854,
+  "completion_tokens": 216,
+  "total_tokens": 2070,
+  "cost": 0.002934,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002934,
+   "upstream_inference_prompt_cost": 0.001854,
+   "upstream_inference_completions_cost": 0.00108
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

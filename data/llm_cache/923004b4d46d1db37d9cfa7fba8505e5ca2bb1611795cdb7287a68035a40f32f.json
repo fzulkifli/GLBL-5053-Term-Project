@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259852-bVh6HxKtWIAOKJHM0zwB",
+ "object": "chat.completion",
+ "created": 1794259852,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room) fits this household best.**\n\nIt's the only option that meets the household's must-haves: a 95-year minimum lease and affordability within savings. \n\n**Why it ranks first:**\n- **Meets all requirements**: 99-year remaining lease and cash needed ($48,875) is well within savings ($80,000)\n- **Best value**: Estimated price $395,500 (resale benchmark less 30% BTO discount, medium confidence), with $50,000 grants and $1,346 monthly payment\n- **Preferred location**: Sembawang as requested\n- **Reasonable wait**: 42 months\n\nThe resale options in Sembawang fail because they either fall short of the 95-year lease requirement or exceed available savings. Bedok BTO is unaffordable and not in the preferred town.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1740,
+  "completion_tokens": 202,
+  "total_tokens": 1942,
+  "cost": 0.00275,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00275,
+   "upstream_inference_prompt_cost": 0.00174,
+   "upstream_inference_completions_cost": 0.00101
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

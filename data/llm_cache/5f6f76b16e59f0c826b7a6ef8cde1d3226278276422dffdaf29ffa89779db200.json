@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260431-xvGLUxDHrW1CtkOcqpVq",
+ "object": "chat.completion",
+ "created": 1794260431,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Sembawang BTO (4-room).**\n\n- **Lease:** A new BTO flat starts with a 99-year lease, so it clears your 95-year minimum. No Sembawang resale flat is likely to do so. Even the newest ones have already used up several years, so \"lease > 80 years\" doesn't guarantee 95, and older leases clearly fall short.\n- **Location:** It is in Sembawang, your preferred town. Bedok BTO is the wrong town, and it is a mature estate, so it would probably come with tighter resale rules and a higher price.\n- **Waiting:** You have no wait limit, so the 3 to 4 years a BTO takes is not a problem. This is the main thing that makes BTO workable.\n- **Affordability:** At $6,000 a month, a Sembawang 4-room BTO is usually manageable with CPF, your $80,000 savings and any housing grants you qualify for. Grants like the Enhanced CPF Housing Grant can help at your income level.\n\nCaveats: this assumes you meet the usual HDB eligibility rules, such as being first-timers and citizens. BTO launches are also competitive, so you may need more than one application. Check your exact grant and loan amounts with HDB's calculators before you apply.",
+    "refusal": null,
+    "reasoning": "I'm weighing a BTO against a resale flat in Sembawang, with the household's income, savings, and the 95-year minimum lease in mind. A BTO's fresh 99-year lease clears that bar, while a resale flat with an older lease may fall short, so I'm checking how much remaining lease the newer Sembawang resale flats actually have.\n\nI'm checking whether a BTO here fits the budget and grant rules: $6,000 income is under the ceiling, and the Enhanced CPF Housing Grant may apply, though I'll treat that cautiously. Sembawang is likely a non-mature estate, which would put it under the Standard scheme. The main assumptions are first-timer status, citizenship, and affordability for a 4-room flat around $350-450k.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm weighing a BTO against a resale flat in Sembawang, with the household's income, savings, and the 95-year minimum lease in mind. A BTO's fresh 99-year lease clears that bar, while a resale flat with an older lease may fall short, so I'm checking how much remaining lease the newer Sembawang resale flats actually have.\n\nI'm checking whether a BTO here fits the budget and grant rules: $6,000 income is under the ceiling, and the Enhanced CPF Housing Grant may apply, though I'll treat that cautiously. Sembawang is likely a non-mature estate, which would put it under the Standard scheme. The main assumptions are first-timer status, citizenship, and affordability for a 4-room flat around $350-450k.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 905,
+  "total_tokens": 1090,
+  "cost": 0.00942,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00942,
+   "upstream_inference_prompt_cost": 0.00037,
+   "upstream_inference_completions_cost": 0.00905
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 489,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

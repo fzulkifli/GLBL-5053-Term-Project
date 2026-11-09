@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794259969-Vrxy7CaZbiPsMixdTQDk",
+ "object": "chat.completion",
+ "created": 1794259969,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room)** ranks first and meets all your must-haves. It has the strongest region fit for Sembawang, a 99-year remaining lease (above your 95-year minimum), and no cash shortfall.\n\n- **Estimated price:** $395,500. This is an assumed discount off a resale-equivalent benchmark, not an HDB price. Confidence is medium.\n- **Cash needed:** $48,875, against your $80,000 savings.\n- **Grants:** $50,000.\n- **Monthly payment:** $1,346.\n- **Wait:** 42 months.\n\nIts weak point is affordability, which scored lowest of its three criteria. The 42-month wait is its other trade-off.\n\nThe Sembawang resale options cost more and mostly fail on lease length or cash. The Bedok BTO fails because cash needed ($243,046) far exceeds your savings.\n\nEligibility and grant amounts depend on your HFE letter, so check that for official figures.",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "CAQSnggKEAgTGAI4AUIIdGhpbmtpbmcSDAcjGfYVhNitrvoilxoM3ngf1id+CcANcmYsIjD6A3+nD1XQTGhuOeU1hTDEf+d5MmC5dZRdTjWFZe7NoR1sIdC+MkeM83OyT/DS2zUquwcBjF3y/7en/D8MAseP6S67A/0y5N3RLy4mVWenV7t/ow70m3paQywzB9IcUin6maY4p/PbqCeMw7yI1dN09dTrDPbTTeiV4cLHMyN2wfRaAROhiFuMMhhuGRMlR+AFvZQLYsNpmP2DYqQSjUtxUtYHc2ElJlSM1YJBFfTucz/0LgjCgnA5OUhpQ0ucbqHw0equebIE5hHDDhWp2KqjXMDOhjnPML/9Y7XSm7hvfXldQH1F9MOVq00Z6PRK4+Z4UcEYYiSpdPGfFvj2CILFYGgNRilWqnxeLks40VYO6WSsyBG4ODPrc5p7egW56oZyL6oRbuE6C8vCFf5jmq2Cfo3PpPRTKQ6HKHgEdgkulyXzoN3EG/cBsTPwyuOikTcyjwlPbna8CPgPjyRvOf6w7V1dkUYCX3EODKaen2M+1rhYb3yssDHuyHvDxNONTApkhTk5Dup4RFQYmx/b7F+y40j+kiwGxMQLHKE/EaT43v5VTrn0XzHGvnQysEJcDencanNqyyRu6u7TJk3yS3V+DeowiKagnvx07MdRSUtLWLkUkGLa0N5TE3E29Yt6yvqkmshmzkspbr3noYJ+RNnJwRUCMOceQxOvZjotSVWUf34SyVI1tDfOeA7ogNvVANaV9P04e7mg0QmsBnKS97ueoE7K2+P8h8miW+ICbS4KqdatHuRNBrieFXHooPhwVLbjnAoSWKQE5hF60xHDAjC6m1DS1pRAN0R6F5IfU0HU5JtCuxlDCYCDO9+Y2Bm1g3JZfH9UGAVqdOEtO9YRTqBhfo7tvvSaOpFFDpBPsFRbQjSPdlI50K69T2cr2IRfQ8gxU9ZLuiL7z8YDLdDHSX8NA40kiN4PM7MgyE306B0DPWy830+vc5pUEohvZA5MY577XWfU57ic7c/kFZWfhr3EbHYXBZaPrI5Six3YZ7kvsR47xSKb0tUkXJGxQizl9aPDfsaCL1ufdyMS9HO7kY8sOeJuDz/NOFHHQ8JpqjFhZoI1NBJI3TWwmURPxrJifLxpg1YsfO5ZSzc4Ko6YsUWVO/aibS9f9e3vmS8Z4GbMJLF7ebZuedvzgyDDE22wPFjmy0aGwNjkOnGttJL7b6zFBprIcD47XrUzuQPxfCCpvba1GPcj0C0SiG/e5dPdzHTMAoJ8DEpwUH+2xUkOizUO1acdQ3AzHap4MFR3PI7Ya+Ak39dnXqn9ng9HCuJo3QHl+MputLbEyq8Z6QGQxWhxGQmuzQAEq6qI6r9Q/eJefkucjskJv/zoThTBHC1TGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1820,
+  "completion_tokens": 499,
+  "total_tokens": 2319,
+  "cost": 0.0004315,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0004315,
+   "upstream_inference_prompt_cost": 0.000182,
+   "upstream_inference_completions_cost": 0.0002495
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 177,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

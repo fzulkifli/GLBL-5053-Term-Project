@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260180-9cV2ZF6jdQ5uPteMireS",
+ "object": "chat.completion",
+ "created": 1794260180,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "refusal": null,
+    "reasoning": "I'm weighing Bedok options against a $6,000 monthly household income and $80,000 in savings. An older four-room resale flat in Bedok looks like the cheaper route, roughly $500,000 to $600,000, though its remaining lease is shorter. Leases above 80 years are scarce there and pricier, around $800,000 or more, with newer Bedok flats from the 2010s as one example.\n\nI'm checking the CPF Housing Grant for a $6,000 household income, which I'm unsure about, so I'll leave the exact figure open and note that the grant applies in some amount. I still need to work out the loan limit from the 30% monthly servicing ratio, which comes to $1,800 a month.\n\nI'm estimating a loan of roughly $350,000 to $400,000, and I'm keeping in mind that the HDB rule caps monthly servicing at 30% of income, which applies here.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm weighing Bedok options against a $6,000 monthly household income and $80,000 in savings. An older four-room resale flat in Bedok looks like the cheaper route, roughly $500,000 to $600,000, though its remaining lease is shorter. Leases above 80 years are scarce there and pricier, around $800,000 or more, with newer Bedok flats from the 2010s as one example.\n\nI'm checking the CPF Housing Grant for a $6,000 household income, which I'm unsure about, so I'll leave the exact figure open and note that the grant applies in some amount. I still need to work out the loan limit from the 30% monthly servicing ratio, which comes to $1,800 a month.\n\nI'm estimating a loan of roughly $350,000 to $400,000, and I'm keeping in mind that the HDB rule caps monthly servicing at 30% of income, which applies here.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 700,
+  "total_tokens": 878,
+  "cost": 0.007356,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007356,
+   "upstream_inference_prompt_cost": 0.000356,
+   "upstream_inference_completions_cost": 0.007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 700,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

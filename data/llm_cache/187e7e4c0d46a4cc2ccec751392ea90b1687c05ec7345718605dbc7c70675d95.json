@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260136-IS1gxchY1JtzNCMSXjwB",
+ "object": "chat.completion",
+ "created": 1794260136,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**The Sembawang BTO (4-room) fits best. It's the only option that meets the household's must-haves.**\n\n- **Price:** The estimated price is $395,500. This is an assumed discount off a resale-equivalent benchmark, not an HDB price. Benchmark confidence is medium.\n- **Cash and grants:** Cash needed is $48,875, which is within the $80,000 savings. Grants are $50,000.\n- **Monthly payment:** The monthly payment is $1,346.\n- **Lease:** The remaining lease is 99 years, which meets the 95-year minimum.\n- **Wait:** The wait is 42 months. The household set no wait limit.\n- **Location:** It's in the preferred town, Sembawang.\n\nTwo Sembawang resale options score higher overall (0.617 and 0.6, against 0.518 for the BTO). Both fail the must-haves. One has a remaining lease of about 90 years. The other has about 92 years and needs $123,235 in cash. The Bedok BTO also fails, because it needs $243,046 in cash.\n\nPlease check your HFE letter for official eligibility and grants.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1994,
+  "completion_tokens": 372,
+  "total_tokens": 2366,
+  "cost": 0.007708,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007708,
+   "upstream_inference_prompt_cost": 0.003988,
+   "upstream_inference_completions_cost": 0.00372
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

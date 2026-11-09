@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260014-odAhbvObOnO41aep3peU",
+ "object": "chat.completion",
+ "created": 1794260014,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 700,
+  "total_tokens": 878,
+  "cost": 0.0003678,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0003678,
+   "upstream_inference_prompt_cost": 1.78e-05,
+   "upstream_inference_completions_cost": 0.00035
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 699,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

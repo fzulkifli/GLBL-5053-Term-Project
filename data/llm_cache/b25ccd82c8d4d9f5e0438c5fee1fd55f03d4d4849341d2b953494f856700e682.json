@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260118-jQSKnfTkmmhNHzgTZHxi",
+ "object": "chat.completion",
+ "created": 1794260118,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room) ranks first, and it is the only option that meets the household's must-haves.**\n\n- **Price:** The estimated price is $395,500. This is an assumed discount off a resale-equivalent benchmark, not an HDB price. The benchmark confidence is medium.\n- **Cash and grants:** Grants of $50,000 are included. The cash needed is $48,875, which is within your $80,000 savings.\n- **Monthly payment:** The estimated payment is $1,346.\n- **Lease:** The remaining lease is 99 years, which meets your 95-year minimum.\n- **Location:** It is in your preferred town, Sembawang.\n- **Trade-off:** The wait is 42 months. That is the main cost of this option.\n\nThe two Sembawang resale options score higher on paper, at 0.617 and 0.6, against 0.518 for the BTO. Neither meets your must-haves, so they rank below it:\n- The first has a remaining lease of about 90 years, below your 95-year minimum.\n- The second also has a lease of about 92 years. It needs $123,235 in cash, which is more than your savings.\n\nThe Bedok BTO needs $243,046 in cash, which is also more than your savings.\n\nPlease check your HFE letter for your official eligibility and grant amounts.",
+    "refusal": null,
+    "reasoning": "Sembawang BTO comes out on top because it's the only option that meets the must-haves, even though several others score higher and still fail them. The ranking puts must-haves first, so I'll keep that order in mind. I'm also noting the figures: a price of 395,500, an assumed discount rather than a confirmed one, grants of 50,000, cash of 48,875, a monthly payment of 1,346, and a wait of 42.\n\nThe lease is 99 years, and I'm still weighing how confident I can be in these figures, which I'd put at medium.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "Sembawang BTO comes out on top because it's the only option that meets the must-haves, even though several others score higher and still fail them. The ranking puts must-haves first, so I'll keep that order in mind. I'm also noting the figures: a price of 395,500, an assumed discount rather than a confirmed one, grants of 50,000, cash of 48,875, a monthly payment of 1,346, and a wait of 42.\n\nThe lease is 99 years, and I'm still weighing how confident I can be in these figures, which I'd put at medium.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "CAQSgwgKEAgTGAI4AUIIdGhpbmtpbmcSDGKGsgacLKplu8NY0BoMLMAYg9nNScGZwlhvIjB0kvFUyFEO86j4O774tdrD8uvdgy1muM40La9d2EzkKdMLZ+7+ZPYkNizUUQ5aGMYqoAd+RlOVCuGgG0o67C7rK12BtLEge8zV6VOQn64fldRc+4iJwy+ESs0yNpPeqXJMLSfTRbe1ag42b9UCn09SVyBdcrwWiKE6DxvkztomdTgPhQHr31gay5xxW6bF+Wbe8egFAWfzJ0lpWsDmkglvgSIZyj77CgwTRcPVt3A0BD5rhEEggjEM7VVtXkOp7PwZ+1+lA3b5678a6C/Gcgr6FX0hIO/YFZ5lpBcy7ga4LVktA1HeAvLTAKhvsMgkrawZqURNbmziq+0/nURMtxiji4NG8asoycyO2HuUWumEt4cp46rwt0U+m9k0dXBanC+mQEQU5ixhCHKuOvN0NQU51eUplyAmkLKQpQoZG1t3tCld9EliTSlOAhTdnmkK6MRCqlHkhqMJKqp0OQq3j+kUG+bpkQE9IJiHoeMNsRIOqCixTLRJM4K5IeQCD40xvJZuLXI77CKwF4ranIkJr54r0Szv1PyC1NHHxeeGb5VKKrtNOESHq1ph8uve6iEwoT/PzRUOK6e2y36fX2zM02BWh5dMoLQ/LJnJ7e8ftMAMjKeIJ4trYEKrBIiwtgMsrp55K9TvaOTBV1CH7AwrvDp7W9LQduPnlfbKACzydHtdDzHVrp17SyUnS232nYao0W2tJpfnBD7qNEx1OwqH2lvELwTBy1U0Q1+pWhfxdIQWifAMLc15TjNIwkB8JtJcRjHzKNtNoF6c+TjlH1flRjuTbtNEcPMqwZW8zdN0vN/EYrhvTJTnut6i/23PfHZg9owIR7IklL8C/qsQEDhCypYmfd4joaIhMleHsoXEvhHv4b0LO0kCvJ8dtT2oQgMR1+xSV98Ha/bgXOAkDrjlbv8SZQH73P9yEDaZ5V6u3uhPHJIlBXR8G8NjBhAYkOFOv61mdaBkVFl1hDHpr6bG/dS1IyHTltgzR7gEyRxRgd02+nuQzRhpKJdqL/Fa8C/qapHlRKyuFLDiVbUmDekZ6vJ5UPCyuK0EaMzejOJ3YWXKCnuQkDu/k8qwWdAPjRJyp1nX9xR8GLKG18guBY0b98kDCrQWOePw01LmzYH9zj/FdZ+twy/8XzBWo7KPQycQvyO/wVT4xDJg5hg4ZnDumkL4oGWDDlCVltgY9dvKPPMBcEKWOK7N9PJcc/DY6nx5jD9L0yjsQA4lUPMuT6RGsHom0PYfVEzwrGmQXvTeSDUUW8W4PiHxMUA4e7wUnnd6kUroynP1xA2XGaJPF5T4y5uOwZJfGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1820,
+  "completion_tokens": 592,
+  "total_tokens": 2412,
+  "cost": 0.00956,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00956,
+   "upstream_inference_prompt_cost": 0.00364,
+   "upstream_inference_completions_cost": 0.00592
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 165,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

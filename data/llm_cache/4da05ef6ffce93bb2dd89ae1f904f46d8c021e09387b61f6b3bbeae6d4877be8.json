@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260308-WzZ3uyLQIRbfOe90H8HI",
+ "object": "chat.completion",
+ "created": 1794260308,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Bedok Resale Now, Lease >80 Years\n\n**Why this works best for you:**\n\nYour $80,000 savings is sufficient for a down payment on a resale flat with longer lease. With $6,000 monthly income, you qualify for an HDB loan of around $280,000-$300,000, giving you total purchasing power of roughly $360,000-$380,000.\n\nA Bedok resale with >80 years remaining lease offers:\n- **Location**: Stays in your preferred Bedok town\n- **Lease security**: Significantly longer remaining lease means better resale value and fewer future concerns\n- **Immediate occupancy**: Move in sooner versus waiting for BTO\n- **Loan approval**: Easier approval since longer lease reduces lender risk\n\n**Why not the others:**\n\n- **Bedok BTO**: Longer wait (4-5 years) and uncertain allocation\n- **Sembawang BTO**: Wrong location\u2014you prefer Bedok\n- **Older Bedok resale (all leases)**: Risky; very short remaining lease limits future resale and may breach loan eligibility\n\nThe >80 year lease resale balances your location preference, financial capacity, and practical housing needs immediately.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 142,
+  "completion_tokens": 288,
+  "total_tokens": 430,
+  "cost": 0.001582,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001582,
+   "upstream_inference_prompt_cost": 0.000142,
+   "upstream_inference_completions_cost": 0.00144
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

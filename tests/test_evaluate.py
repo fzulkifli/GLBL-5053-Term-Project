@@ -40,7 +40,7 @@ def test_baseline_prompt_has_facts_and_names_but_no_tool_numbers(p1):
 
 
 def test_summarise_rates():
-    base = {"model": "m", "condition": "agent_v9", "persona": "P1", "status": "ok", "numbers": 4, "unverified": 0, "named": "A",
+    base = {"model": "m", "condition": "agent_v9", "persona": "P1", "status": "ok", "answer": "x", "numbers": 4, "unverified": 0, "named": "A",
             "names_top": True, "names_failing_option": False, "names_nothing": False}
     rows = [base, {**base, "unverified": 2, "status": "flagged", "named": "B", "names_top": False}]
     s = ev.summarise(rows)[0]
@@ -58,7 +58,7 @@ def test_run_all_end_to_end_with_fake_transport(tmp_path, p1):
             return tool_call("rank_options")
         return final(P1_OK)
 
-    def make_client(base, m, temp, salt):
+    def make_client(base, m, temp, salt, max_tokens=None):
         return llm.LLMClient({**base, "cache_salt": salt, "model": m["id"]}, transport, tmp_path / "c", tmp_path / "u.jsonl")
 
     cfg = {"models": {"x": {"id": "x/y", "input": 1, "output": 5}}, "personas": ["P1"], "temperature": 0.7, "question": "Q?"}

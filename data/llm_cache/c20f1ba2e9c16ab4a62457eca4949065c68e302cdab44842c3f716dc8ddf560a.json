@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260019-SIiM0Hcno5niqW6hXcIs",
+ "object": "chat.completion",
+ "created": 1794260019,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": "**",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 700,
+  "total_tokens": 878,
+  "cost": 0.0003678,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0003678,
+   "upstream_inference_prompt_cost": 1.78e-05,
+   "upstream_inference_completions_cost": 0.00035
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 699,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

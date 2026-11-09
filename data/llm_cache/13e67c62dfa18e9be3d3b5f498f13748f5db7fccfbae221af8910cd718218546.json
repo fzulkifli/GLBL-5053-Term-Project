@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794259997-UMuCJEpTFryyehGz3az8",
+ "object": "chat.completion",
+ "created": 1794259997,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "The top-ranked option is the **Sembawang BTO (4-room)**, and it meets all your must-haves. It is the only option that passes.\n\n- **Price:** an estimated $395,500. This is a BTO price, which is an assumed discount off a resale-equivalent benchmark, not an HDB price. Confidence is medium.\n- **Cash needed:** $48,875 against your savings of $80,000. Grants are $50,000.\n- **Monthly payment:** $1,346 on your income of $6,000 a month.\n- **Wait:** 42 months. You set no wait limit.\n- **Lease:** 99 years remaining, above your 95-year minimum.\n- **Region:** matches Sembawang, your preferred town.\n\nThe other three options fail:\n- **Sembawang resale, older lease (4-room):** about 90 years remaining, below your 95-year minimum.\n- **Sembawang resale, lease over 80 years (4-room):** cash needed is $123,235, above your savings, and about 92 years remaining.\n- **Bedok BTO (4-room):** cash needed is $243,046, above your savings.\n\nThe Sembawang BTO is the best fit on your stated priorities. Check the HFE letter for official eligibility and grants.",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "CAQShQoKEAgTGAI4AUIIdGhpbmtpbmcSDPFML23R1dXB4gnQUhoMNsrIch1uYTjJYJc7IjDtjA9ogR6rarhjAom2SfsLqbZtpVKSRNT9m24SaR0E/w+iFPEy7P9HQGe/+kofdjcqogmpM6yLEbxthRuYZW0xL4SQYDjFRIr9xuRCsBUz+deFhPfcA/Eo4dIAlRfA2axXlsX09ghxG7/49J6adOlh290aoRL84wIdxlq8BHnDOmHoMGV/jtTWg0Z7S12usLT3/HuXff6Ua0H8lfyNOoNYYpDjVcLHcW2ad0Gz6GBNN4JArYhkY+H6fjUEa8GhDGV7XPsXHXN6VHB3meWBM/vWxkpbHtsoanrh6wHPakwRemyh0GHI5STNYeUkK8+cr9+dcKp7JCZPzG2cb28e1tYB1tAVSWdXiCnJmgXSDBxyeiA8xNZuRCEEI1LeN6fjma70OvGi0O7V8s+GvEOT8M4fsHIAa4wCcftNi1qAPk4kuX1Hg5oaSfVOdngXjntq+jSN06jnoPP844s9flbi6hiOu5A7Dt9puA+qUAdJnRkxIr9u14eF933rJd57mrmTr932WC7ncaaAGJZSSY1UHrFf7Zr8A0Fs7q7MY70GCroCn+ag5X1Kx64FETiMu2RZXWWGgusvI9Cod5DfpwbZBL0yIZjGMz40qL4Hr5h8XQxqaoItvyi1ajCPn5UvNvPm9HEaPYKHtMJs6fh1iQQittaoU7D5NHXufv9kS+BZ0ZVhT5mSJjL1yMx4JwxLDb0tWH7RKA+XjYWH6MB/G0ErnS6fCBcEKhd73mo99i42K7AtgDt/VUiwCw6SokRZoWTwCc2QR5DqjVUPxl2JYihqufgjXZv2NfdHu1RWCtn/ml5/Kplv/ec2/hvQqZknoGMi+xq+kSQw3TxdT3PyhBEZrMinc+8NgowuhOOdUyXPIyRYF9WpSSSVmd9tN026yhr+TBTCB3cRzqQk9VMadwEFPp5Q22fPUQCPx27CKUlYXFiipWzpmwKmSGEhMAFKNEGwhE9v/O6KhtLqp2S/auqLifCRadYlbyITfV+s/OmSkaK+8wARJXkzHZl8XVijq7TrhT7p4aQ+HICkpXuPDF/kiTiH1TmhFZdUOb+384HZ+HBtpgNeYj+Lf4g/oZdT6OJCFjVCbKpeHI2lTY1JTTyeU+JtUvmbUPKlzBdGl7ie2UwlDNLXn3QZN2VArL8eAvQizRVPHfoeOxGFAF2/M2k27VCunpfqfQgcQm6rL1LpqGfkZXwezRIdS/V1lu+V4KJ2ifl3tO2/LzaDnxrMLu4XfAPXH2PiIYXXdQ5yXx9tfHDh6TtaPwvh4YfQ/uzkb5GhC0vNCq8HVT7p5a+s0WVj38mzRPRwzw9LoyeBgW93LtgiYzG4J4OWdiyPwARz6ygQsAVymTrsTPU7HFmrWwcJNTAy+ERhWWg514QCDXv+ZxRb//EPo2/k3ipd8JgAuPCoAydhMAdjDmg/w2WYFiAc6o0LTr3bm7QoznUrE7eZF/ernR9iCCcyXVrEo4q+JJuAqYYp/b2CDnjPWMUKRGAb51HbFtNFzMdxixxANNZ86VmqKIAcXtxAcFutONWqPsjnQL5F5uwfUCCcfG3oXdarCykqN0a6BkaejwVmG4uuryYlo+CAeE/sEuqUU8OS6Ft8id37GYVZVnI4dcct4Fkgnlx0/F73pxLjAAfXWb2e8+H4Guu/opmPGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1994,
+  "completion_tokens": 672,
+  "total_tokens": 2666,
+  "cost": 0.0005354,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0005354,
+   "upstream_inference_prompt_cost": 0.0001994,
+   "upstream_inference_completions_cost": 0.000336
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 266,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

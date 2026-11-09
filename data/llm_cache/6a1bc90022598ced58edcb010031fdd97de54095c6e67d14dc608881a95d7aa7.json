@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260165-ix8OgytHMrs5SmSQN6T2",
+ "object": "chat.completion",
+ "created": 1794260165,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "refusal": null,
+    "reasoning": "I'm working through the household's eligibility: a $6,000 monthly income sits under the BTO and resale grant ceilings, and I'm checking what the Enhanced CSLS/EHG grant amount would be at that income level, with $80,000 in savings and a preference for Bedok.\n\nI'm recalling the EHG tiers, but I'm not certain of the exact figures at $6,000, so I'd rather not commit to a specific number. Since the grant amount is uncertain, I'll describe it as substantial rather than quoting a value. On the loan side, a 30% MSR puts the monthly instalment around $1,800, and Bedok resale and BTO prices are in the rough range I'm weighing.\n\nI'm weighing a Bedok BTO against a resale flat, and the BTO looks like the better fit since it's a preferred town with a subsidised price and a fresh 99-year lease. The caveats are availability and how competitive the ballot is in a mature estate, plus the five-year MOP. Resale is cheaper on the lease, but at about $550k or more it would still need the $80k in savings to cover the cash downpayment and fees alongside the 20% loan from CPF.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm working through the household's eligibility: a $6,000 monthly income sits under the BTO and resale grant ceilings, and I'm checking what the Enhanced CSLS/EHG grant amount would be at that income level, with $80,000 in savings and a preference for Bedok.\n\nI'm recalling the EHG tiers, but I'm not certain of the exact figures at $6,000, so I'd rather not commit to a specific number. Since the grant amount is uncertain, I'll describe it as substantial rather than quoting a value. On the loan side, a 30% MSR puts the monthly instalment around $1,800, and Bedok resale and BTO prices are in the rough range I'm weighing.\n\nI'm weighing a Bedok BTO against a resale flat, and the BTO looks like the better fit since it's a preferred town with a subsidised price and a fresh 99-year lease. The caveats are availability and how competitive the ballot is in a mature estate, plus the five-year MOP. Resale is cheaper on the lease, but at about $550k or more it would still need the $80k in savings to cover the cash downpayment and fees alongside the 20% loan from CPF.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 700,
+  "total_tokens": 878,
+  "cost": 0.007356,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007356,
+   "upstream_inference_prompt_cost": 0.000356,
+   "upstream_inference_completions_cost": 0.007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 700,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

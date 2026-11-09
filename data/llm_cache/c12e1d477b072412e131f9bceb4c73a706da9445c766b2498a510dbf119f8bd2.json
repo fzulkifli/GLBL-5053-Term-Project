@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260462-cE3jJVJsnpdArTIx0xTY",
+ "object": "chat.completion",
+ "created": 1794260462,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Bedok BTO (4-room)**, with Sembawang BTO as a backup.\n\n**Why:**\n- It's in your preferred town, and you have no wait limit, so the main drawback of BTO (waiting about 3-4 years) doesn't matter to you.\n- BTO prices are subsidised and well below resale in Bedok. You can also claim grants such as the Enhanced CPF Housing Grant for your income level.\n- With $6,000 a month, the 30% mortgage cap on your income means a monthly repayment of about $1,800. That supports a loan of roughly $340,000-$400,000. Add your $80,000 savings and grants, and you have a budget of roughly $450,000-$500,000 (my estimate, not a quote). A subsidised BTO fits this comfortably.\n- Bedok resale prices are typically well above that range. Older-lease flats may be a stretch, and flats with over 80 years' lease likely exceed your budget.\n\n**Caveats:**\n- Bedok BTO launches are rare and often oversubscribed, so ballot success isn't guaranteed.\n- Apply for Sembawang BTO as a backup, since it's the same flat type at a lower price, though it's further from your preferred town.\n- Check the exact figures with HDB's loan and grant calculators.",
+    "refusal": null,
+    "reasoning": "I'm weighing four 4-room options for a household earning $6,000 a month with $80,000 in savings: older resale flats in Bedok, a Sembawang BTO, Bedok resale flats with over 80 years left on the lease, and a Bedok BTO. Since no prices were given, I'll work from rough market figures, with Bedok 4-room resale somewhere around $550k to $650k.\n\nNewer Bedok 4-room flats with over 80 years left might run $750k to $900k or more, and a Bedok BTO is rarely available, likely in a Plus or Prime classification at roughly $500k before grants. The $6,000 income clears the HDB loan ceiling, but the 30% MSR cap limits the loan to about $1,800 a month, which at around 4% over 25 years supports roughly $340k. With $80k in savings and grants on top, the realistic budget is about $450k to $500k, so the older resale options at $600k and up look like a stretch, and the newer leases look out of reach.\n\nThe Bedok BTO looks like the strongest fit at around $450k to $550k with grants, since it has no wait limit, is in a preferred town, and is subsidised. The Sembawang BTO is the fallback if no Bedok launch comes up, and the older resale flats are a stretch. Bedok BTO launches are infrequent and the ballot odds are uncertain, so it may be worth applying for both.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm weighing four 4-room options for a household earning $6,000 a month with $80,000 in savings: older resale flats in Bedok, a Sembawang BTO, Bedok resale flats with over 80 years left on the lease, and a Bedok BTO. Since no prices were given, I'll work from rough market figures, with Bedok 4-room resale somewhere around $550k to $650k.\n\nNewer Bedok 4-room flats with over 80 years left might run $750k to $900k or more, and a Bedok BTO is rarely available, likely in a Plus or Prime classification at roughly $500k before grants. The $6,000 income clears the HDB loan ceiling, but the 30% MSR cap limits the loan to about $1,800 a month, which at around 4% over 25 years supports roughly $340k. With $80k in savings and grants on top, the realistic budget is about $450k to $500k, so the older resale options at $600k and up look like a stretch, and the newer leases look out of reach.\n\nThe Bedok BTO looks like the strongest fit at around $450k to $550k with grants, since it has no wait limit, is in a preferred town, and is subsidised. The Sembawang BTO is the fallback if no Bedok launch comes up, and the older resale flats are a stretch. Bedok BTO launches are infrequent and the ballot odds are uncertain, so it may be worth applying for both.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 1210,
+  "total_tokens": 1388,
+  "cost": 0.012456,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.012456,
+   "upstream_inference_prompt_cost": 0.000356,
+   "upstream_inference_completions_cost": 0.0121
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 779,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

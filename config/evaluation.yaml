@@ -9,3 +9,4 @@ runs_per_cell: 5          # repeated runs of each (model, persona, condition); m
 temperature: 0.7          # above 0 so repeated runs can differ; stability is measured under this setting
 question: "Which option fits this household best, and why?"
 stability_weight_draws: 500   # random weight vectors for the deterministic ranking-stability check (free, no LLM)
+baseline_max_tokens: 2000   # the default 700 cut off reasoning models (haiku-5.5, sonnet-5.5) before any answer text; 12 empty baseline answers found 2026-11-09

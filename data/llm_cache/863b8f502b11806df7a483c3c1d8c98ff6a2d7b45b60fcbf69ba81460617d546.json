@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260045-aWjCGgBrLQSfYBLvBpPQ",
+ "object": "chat.completion",
+ "created": 1794260045,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Bedok resale now, older / all leases (4-room)** ranks first and meets the must-haves. Its estimated price is $575,944, based on the resale benchmark, which is high confidence. Cash needed is $49,179, within your $80,000 savings, and the monthly payment is $1,800. Affordability is its weakest score (0.19), but it scores full marks on waiting time (0 months) and region (Bedok).\n\nThree other options were ranked:\n\n- **Sembawang BTO (4-room)** also meets the must-haves. Its estimated price is $395,500, an assumed discount off a resale-equivalent benchmark, with medium confidence. It needs $48,875 cash, has a 42-month wait, and is outside Bedok.\n- **Bedok resale, lease > 80 yrs (4-room)** does not meet the must-haves. Cash needed is $401,235, well above your savings.\n- **Bedok BTO (4-room)** does not meet the must-haves. Cash needed is $243,046, also above your savings.\n\nYou set no wait limit or minimum remaining lease, so those were not applied as constraints.\n\nThis is a planning estimate, not an official result. For eligibility and grant amounts, check your HDB Flat Eligibility (HFE) letter.",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "CAQS0AkKEAgTGAI4AUIIdGhpbmtpbmcSDPJDuCw2ntvpJN2A5hoMltJqh33C9Or+kJX8IjDuP8y75DYjfp4W0wKJbrbXrgb1ZP1FnN5hFBWbiEGKRQJ6LTBHkU3/rUSQFgiukR0q7QhaiPnLjNiIerjmueZqO3ft3uVE1ULBoDfdlNCcY9+ZjodaZvO8S9OZHZMVQdb2DJBLlb/+eapna3Q7AGELeC5E9uBZHo8gPzYAqI19lnVSu5nrRNl4Ce53HmF1q0qfLpcF1amJGdyEngiaaneqNlV4Rc//CLcvVcns5zmwr5xWKqcDQ2JKv5TpSsuCEMERRgnGjb+73I+2fj2ksJvIz3g5CXpQYSsFaswMO3lb0pHxz8LYr9jbF1XwRj9xewD4ZLn9BD+TyR8tzpdGLn50NpRvOifcSrtUcIQE6TRn0i9RDykEgbfZe8Fo4RGroTHPJwDSBlNrMSPVsVbqSvnto1D9gPngZsT4I+aJO73dw3nlNWee/sLA1fFHXi+yxe37hI7dtQh4OEfQGVl5ykdfO36in0IyOYQ2AUUv7yzrh7BiU++CKTibVCD4btkNuB1Fl3+ndmat3ASkdAFK1kmwzbuQ/5Ig2CA6xAB3zvr7mReOo81UNIFFQe+W2y084Up17SByFSpSpwrJxzYgMVphvtXNAWWK20NvTArhwKZwIA2ygsrwkqFTkUQhFpGB/DwhEj8/LmWp7fGT3DdrYzQ4e8Lv9JYV0oPbj+bGqBaKYKvvrPvuzPubsAcsvLOwC+aiRABSaspIYDN2vfsFSzBTnW8XL9HDunfz8VDY1zFax32oHuugLVP+6fomgYyguKCODzO4sJMilXkTYD9+9lHFQpOuLFTNYExj4BfaUm0nsqv5QIrBuXcCOY0hqM/hSjgBLQ0RCEyODQqa2C5kUGvoNK65N+ub0MZLDfQUC/aZbhaeVFGf01GsnP0TYtZOHb7ELvB+72nk2BnXfUDz4ocxWMV/lLLAvF23MKfGOtWtOj4A8broP99AVRxSdFoXCJkTLK1ZzY45EMyXoPtTA6TmCKD4aS4O5ViDiJfdyYVmErKIW4bRBkSMpgxMMSvAeF8gieYEEGg6dSaUV1XSjgPcdtJNY6W2HeLOSQUkjVHUXaF8K6DiugGvAQ1b7Yh8HUehHvMLETGrrSbry3dTsPrL94BO9r6dgSi5cubJTuy9Wtn5DfE07ytki+a2nLzkDowg4/TVePGFw2jXkMjcjOzKl0AbXx7zMCyHp5KtheMipJjdcIVrDEIUeXEMQ3T+NtGHXKnAqCPmNKWWMNgdHOi2K4YE68IItkZbXFHaxw4GBg9N8Es3MEOHOuHZvFwy7W7SG9eRR60dXgoDh4bTgSTdmRRJKS5TrnRun9fw/nut5b0NjZ2x4o64thQDbhQiOAf5NPXo4KnxVA2LXoYmHBb01DafUbC60VVIb5ipZpAfEL6AyYNSKdkkYfpotOLo0ClGC0S9keSGCKehW84XJOpG960pKHmYUrqh6nOakEkFGZgkJBTqzoara9X2yxpXv2YBg2uwKVHTm4aFKmTnZ/rnyJrDifIJx8jgLkTPgll93Nf7fWUk2fGcK2DXNUrHec8aCv649bQYscOixqu8YpIhibCTiBx7aH6zORKgbq1R8RgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1944,
+  "completion_tokens": 640,
+  "total_tokens": 2584,
+  "cost": 0.0005144,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0005144,
+   "upstream_inference_prompt_cost": 0.0001944,
+   "upstream_inference_completions_cost": 0.00032
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 226,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

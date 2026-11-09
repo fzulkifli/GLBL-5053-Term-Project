@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260211-447ih8dzHdEhkg6n3A6f",
+ "object": "chat.completion",
+ "created": 1794260211,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: Bedok resale now, older / all leases (4-room).** It ranks first with a score of 0.677 and meets the household's must-haves.\n\n- **Price:** It's estimated at $575,944 on a resale benchmark, and the benchmark confidence is high.\n- **Grants:** Grants are $130,000.\n- **Cash needed:** $49,179, against savings of $80,000.\n- **Monthly payment:** $1,800.\n- **Wait:** None. The household can buy now.\n- **Location:** It's in Bedok, the preferred town.\n- **Lease:** 59 years remain. The household set no minimum lease limit.\n\n**Also passing: Sembawang BTO (4-room).** It ranks second with a score of 0.218.\n\n- **Price:** The estimated price is $395,500. This is an assumed discount off a resale-equivalent benchmark, not an HDB price. Benchmark confidence is medium.\n- **Cash needed:** $48,875.\n- **Monthly payment:** $1,346.\n- **Wait:** 42 months.\n- **Location:** It isn't in Bedok.\n\n**Not passing:**\n- Bedok resale with a lease over 80 years needs $401,235 in cash.\n- Bedok BTO needs $243,046 in cash.\n\nBoth need far more cash than the household's $80,000 savings.\n\nPlease check your HFE letter for official eligibility and grant amounts.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1944,
+  "completion_tokens": 467,
+  "total_tokens": 2411,
+  "cost": 0.008558,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.008558,
+   "upstream_inference_prompt_cost": 0.003888,
+   "upstream_inference_completions_cost": 0.00467
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

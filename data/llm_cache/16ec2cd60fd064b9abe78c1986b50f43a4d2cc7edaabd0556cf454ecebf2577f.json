@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260406-v0npZxDXAiaxcOCC9O9j",
+ "object": "chat.completion",
+ "created": 1794260406,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Sembawang BTO (4-room).**\n\n- **Lease:** You need at least 95 years remaining. A new BTO starts at 99 years. Sembawang resale flats, even those with more than 80 years left, can't be relied on to reach 95, and the \"older / all leases\" option clearly fails.\n- **Town:** It's in Sembawang, your preferred town. The Bedok BTO also meets the lease need but is in the wrong town, so it only makes sense if you can't get a Sembawang flat.\n- **Waiting:** You have no wait limit, so the BTO's wait of roughly 3\u20134 years from launch isn't a problem.\n- **Affordability:** At $6,000 a month you're well under the BTO income ceiling. Monthly loan repayments are capped at about 30% of income, roughly $1,800. Your $80,000 savings, plus CPF and any first-timer grants you qualify for, should comfortably cover the down payment and costs for a non-mature-estate 4-room flat.\n\n**Suggestion:** Apply for Sembawang BTO launches and check HDB's loan and grant calculators. Bedok BTO can be a backup application, though you'd need to weigh the distance from your preferred town.",
+    "refusal": null,
+    "reasoning": "I'm checking the household's profile: $6,000 income, $80k savings, a Sembawang preference, and a minimum remaining lease of 95 years with no wait limit. A 95-year remaining lease points only to a new BTO flat, since resale leases in that area fall short of the threshold.\n\nSembawang BTO looks like the best fit: it's the preferred town, the lease runs about 99 years, and with no wait limit the 3\u20134 year BTO wait is fine. Their $6,000 income is well under the $14,000 ceiling, so they're eligible. I'll note that grants may help and suggest checking HDB's calculator, and that a 30% MSR puts the monthly loan ceiling around $1,800.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm checking the household's profile: $6,000 income, $80k savings, a Sembawang preference, and a minimum remaining lease of 95 years with no wait limit. A 95-year remaining lease points only to a new BTO flat, since resale leases in that area fall short of the threshold.\n\nSembawang BTO looks like the best fit: it's the preferred town, the lease runs about 99 years, and with no wait limit the 3\u20134 year BTO wait is fine. Their $6,000 income is well under the $14,000 ceiling, so they're eligible. I'll note that grants may help and suggest checking HDB's calculator, and that a 30% MSR puts the monthly loan ceiling around $1,800.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 903,
+  "total_tokens": 1088,
+  "cost": 0.0094,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0094,
+   "upstream_inference_prompt_cost": 0.00037,
+   "upstream_inference_completions_cost": 0.00903
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 497,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

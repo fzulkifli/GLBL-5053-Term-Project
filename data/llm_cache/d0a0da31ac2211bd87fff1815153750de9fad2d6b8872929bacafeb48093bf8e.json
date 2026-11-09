@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260033-WtUBM8Bl3hF51e6up0Z6",
+ "object": "chat.completion",
+ "created": 1794260033,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Top pick: \"Bedok resale now, older / all leases (4-room).\"** It meets your must-haves and has the highest score, 0.677.\n\n- **Price:** estimated at $575,944, based on a resale benchmark with high confidence. It is not a BTO price.\n- **Cash needed:** $49,179, within your $80,000 savings. Grants are $130,000, and the estimated monthly payment is $1,800.\n- **Waiting:** none, since it is available now.\n- **Trade-off:** affordability scores only 0.19, and the remaining lease is 59 years.\n\n**Runners-up:**\n- **Sembawang BTO (4-room)** also meets must-haves, scoring 0.218. It has a 42-month wait and no Bedok location, and its BTO price is an assumed discount off a resale benchmark (medium confidence). The estimated price is $395,500, with a 99-year lease.\n- **Bedok BTO (4-room)** and **Bedok resale, lease over 80 years** fail because their cash needs exceed your savings.\n\nOfficial eligibility and grant amounts should be confirmed with your HFE letter.",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "CAQS3woKEAgTGAI4AUIIdGhpbmtpbmcSDH+7kzRaX2QvdoTS8RoMj2xs2AGaVbkxe7SIIjC6lB39L+tjIhJzbYKrLD+b4sEL5s/nsuc5pbcLSTqTg8krZMiiEcrexUY7/TBnNokq/AnZH2SKqqU++lme62RZparhE/bZn0x/UK3nuAmObw3Mg54V9XUWwyRiWJ8pTanzYqmcdjPIvPnWtkSEotV+AQmOZ+NED1ZXmxLGJbfh2HoC13lVVW3s8FcqtEU0/6PFf19Y0ZYatkMtnRg8RFkjaYkAI57r17BU8YvrSX+clhYFsuPy2C+CWa0hD9iVMgt/90IShZN3wHilVX5692sliCVwKCjx9hyiR3YTu/U580UsdpntswuLK3xumCWmp4JzctmsxuFwOVHMzXnG2ah+760zyh21j+XsKeW6WwI6hXe1fLQ364orUVIgusfKce0Ee5TKmah8WYOxdwJFZVaa785f48GsxQ+KWxylMVMNBERDTlgfz44ZFO+k0q7XPzpDgdzML8d9tfjDfuSkbOvNYYzPH3ZDCVSq6jWxRB1pX4I1lG/sQCek+/ab1olpAsL+awriDGT3Hb7j4c4b/dCfjS5Z1q6GEJZjVDNJfxmo/8AndEt4h/rJ9bJcaKuuTRU9BFi53AWB8Du/CoG1DVUlYGdNUIosBvv/l6765rDTc9lXyc0vcZE6palupjwg2G5dcwBJWhJNKzrifouqQQ9et2XFAGaMyOW3PPRm++TfWSozHkUcLWJnoz6CiREErRB7SsU0u6+WtKpNEOHcssAQLr4EV8+m3Cg/lfiibb0N3l4pMQbh/9CgIPridJL89ZaxqQexNwvsef/BL2cnODXETn/mjM8zdVONRYjI4I6FPFpsCqcXVWG4uQ6JweqVgmIH6QybNyl27ryCSqUQlX74iT0+9JHVj4zz2Ev1O9auVYhheG/xN9Me6zCFsEKxWx2Q9nOV5a1qBJbvS8BzrVMY3lYHo+kgqp25M/WPmVUVWEWjF6/wkfm7SqniyMl6TYc722wnWu2Y8wfTCXrtcKMSPlIpVG00IisQjsg21f+Bov9/dwuX+dYVYWliyiQOSN8jhvg5IwoRYGorO40m1SzD276fabqKA77q6A+nPbxZl5x0tpVCEriCnnpxgfj/fI50QKWESh/IB8NdZdXSEAgnj8qTNYhQ0wwDrjvxvnJYxDZmhCQIzoF8CLtnWm8EmlyeXjXPJ4oyZTUWd9V9Eb+Rhn0d053M+lJIiooL/6XqkS5Hb8LUwjsZXI+g4ItBRh2GOOnRUA8DZ4AQs9CVG2WxAwvRCLqLLLu/qZPu65HlE97IjgUf8EMM35D8Y3a+X+pkraQvsodbcSGL++By9ZtX2oeJ2P5TYCdYesIj43AFeTLCeZfnASg7Wm6M/MCAUAOS4FfXPcMOUgFO4//wnz1B09gi+geA4U3aZ/2pI6mv1XzUODs07fw7u+l8PzP5rom1IEuWF2BWbWu8ZlmhKuz1M56EGzvGkQs01o090U5oY81pDLtUNmhOrBARpgIUD5gf4VIJn0usbBUuEhVuG3KRBVGZ8nbFk76HWjA2UWDzBjmb1BD9b+0TiuR64hAl0ZLBMZqGvQIT061lorbx6rxKAnz232Crgz4lveQeHPoFmlqVatw2lWYTZ7Q8X5B/khFhRbPc6Yo3qfIxHuoUDGeV62WcO6QPKLBgZRBAj7nAK3W1TlQ2YhHts6VMdG9h2xdknDOsPhq7yIZv+U4/ilQFLFXTWru3bi9Oop2pqDg/RANbgwI9B44Sx0DMYyuYvyEiw0Aqcr7VcHbeuSTDjhP9LiT+EBE+QGMIfL06mg/wGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1770,
+  "completion_tokens": 673,
+  "total_tokens": 2443,
+  "cost": 0.0005135,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0005135,
+   "upstream_inference_prompt_cost": 0.000177,
+   "upstream_inference_completions_cost": 0.0003365
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 301,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

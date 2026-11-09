@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260345-s9Ewlkrw1slCbgmTMtDS",
+ "object": "chat.completion",
+ "created": 1794260345,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: the Sembawang BTO (4-room).**\n\n- **Town:** It's in your preferred town, Sembawang.\n- **Lease:** BTO flats are sold on 99-year leases, so the remaining lease will comfortably exceed your 95-year minimum.\n- **Affordability:** Your $6,000 gross income supports a 4-room flat. Under the usual limit that monthly mortgage payments can't exceed 30% of gross income (about $1,800), a loan is manageable. Your $80,000 in savings can cover the down payment and fees, with room to spare. Confirm the exact loan eligibility with HDB's calculator.\n\n**The resale options don't work.** Both fail your 95-year minimum lease. The \"older / all leases\" option includes flats with shorter leases, and the \"lease over 80 years\" option still allows leases below 95 years.\n\n**Trade-offs:**\n- BTO flats take several years to build, so this only works if you can wait. Your \"wait limit: none months\" entry is unclear. If you need a home sooner, you'd need to look at resale flats that meet the 95-year rule, which would mean widening your search.\n- Bedok BTO also meets the lease requirement, but it's not in your preferred town. It's a fallback only if you're willing to move away from Sembawang.",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 185,
+  "completion_tokens": 1124,
+  "total_tokens": 1309,
+  "cost": 0.0005805,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0005805,
+   "upstream_inference_prompt_cost": 1.85e-05,
+   "upstream_inference_completions_cost": 0.000562
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 697,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

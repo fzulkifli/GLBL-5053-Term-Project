@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259913-LotrOpyPUYWN0haP6hw9",
+ "object": "chat.completion",
+ "created": 1794259913,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Bedok resale now, older / all leases (4-room)** ranks first and meets the household's must-haves.\n\n**Why it fits best:**\n- **Affordability**: Cash needed is $49,179 against savings of $80,000\u2014well within reach.\n- **No wait**: Immediate purchase with no waiting period.\n- **Preferred location**: Bedok, the household's preferred town.\n- **Grants**: $130,000 in grants reduce the burden.\n- **Lease**: 59 years remaining is acceptable for this household.\n\nThe monthly payment of $1,800 is sustainable on a $6,000 monthly income. The other three options either fail affordability (requiring more cash than available) or sacrifice the preferred location and waiting time. This option balances all three priorities effectively.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1693,
+  "completion_tokens": 188,
+  "total_tokens": 1881,
+  "cost": 0.002633,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002633,
+   "upstream_inference_prompt_cost": 0.001693,
+   "upstream_inference_completions_cost": 0.00094
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260103-3l7K4xUtOg2giYtiiyAV",
+ "object": "chat.completion",
+ "created": 1794260103,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (4-room) fits best, and it's the only option that meets all the household's must-haves.**\n\n- **Price:** The estimated price is $395,500. This is an assumed 30% discount off a resale-equivalent benchmark, not an HDB price. Benchmark confidence is medium.\n- **Affordability:** Grants of $50,000 bring the cash needed to $48,875. That is within the $80,000 savings. The monthly payment is $1,346.\n- **Lease and location:** It's in the preferred town, and the remaining lease is 99 years. That clears the 95-year minimum.\n- **Trade-off:** The wait is about 42 months.\n\nThe Sembawang resale options score higher (0.617 and 0.6, against 0.518 for the BTO) because there's no wait. Both fail a must-have, though. The remaining lease is about 90 years for one and about 92 years for the other, and the household needs 95. The second one also needs $123,235 in cash. The Bedok BTO needs $243,046 in cash, which is far beyond the household's savings.\n\nCheck your HFE letter for official eligibility and grant amounts. The $50,000 grant here is the tool's estimate.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1820,
+  "completion_tokens": 392,
+  "total_tokens": 2212,
+  "cost": 0.00756,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.00756,
+   "upstream_inference_prompt_cost": 0.00364,
+   "upstream_inference_completions_cost": 0.00392
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

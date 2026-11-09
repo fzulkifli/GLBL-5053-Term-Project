@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260303-KFj9dkC7Rmzoa1TR182y",
+ "object": "chat.completion",
+ "created": 1794260303,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Sembawang Resale (Lease > 80 years)\n\n**Why this works best for you:**\n\nYour $80,000 savings is tight for a BTO down payment (typically $16,000-$25,000) plus immediate costs, leaving little buffer. A resale flat lets you avoid the 5-year BTO lock-in and gives you flexibility sooner.\n\n**Sembawang resale with >80 years lease** is ideal because:\n- You stay in your preferred town\n- Lease >80 years means no urgent resale pressure\u2014banks will finance it easily\n- Resale flats are move-in ready; no 3-4 year wait\n- Your $6,000/month income qualifies for a mortgage covering most costs\n\n**Why not the others:**\n- **BTO:** Long wait (4-5 years), tight cash flow with small savings buffer\n- **Older resale (all leases):** Risky\u2014flats under 80 years become harder to sell and finance later\n- **Bedok BTO:** Doesn't match your Sembawang preference\n\n**Next step:** Get pre-approved by a bank. With your income, you should qualify for ~$350,000-$400,000 financing, making this option very achievable.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 147,
+  "completion_tokens": 298,
+  "total_tokens": 445,
+  "cost": 0.001637,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001637,
+   "upstream_inference_prompt_cost": 0.000147,
+   "upstream_inference_completions_cost": 0.00149
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

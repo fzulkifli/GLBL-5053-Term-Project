@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259838-v9kxgb2vzmDfyBjpYoAj",
+ "object": "chat.completion",
+ "created": 1794259838,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Sembawang Resale Now (Lease >80 years)\n\n**Why this works best for you:**\n\nYour $80,000 savings is tight for a BTO down payment (typically needs $16,000-20,000) plus immediate housing costs. A resale flat lets you move in quickly without the 4-5 year BTO wait.\n\nChoosing the **lease >80 years option** over \"all leases\" is smart. While slightly more expensive, it protects your investment. Flats below 80 years face financing and resale difficulties\u2014banks hesitate to lend, and future buyers disappear as the lease shortens. You'll struggle to sell later.\n\n**Why not the others:**\n\n- **Sembawang BTO**: Long wait (4-5 years) when you likely need housing now; tight savings buffer\n- **Older resale (all leases)**: High risk\u2014difficult to refinance or resell as lease ages; poor long-term value\n- **Bedok BTO**: Doesn't match your Sembawang preference\n\n**Your situation**: At $6,000/month income, you qualify for HDB loans. Your savings are adequate for resale down payment (5-10%). The lease >80 years gives you a quality 4-room in your preferred town with reasonable future flexibility.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 147,
+  "completion_tokens": 303,
+  "total_tokens": 450,
+  "cost": 0.001662,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001662,
+   "upstream_inference_prompt_cost": 0.000147,
+   "upstream_inference_completions_cost": 0.001515
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

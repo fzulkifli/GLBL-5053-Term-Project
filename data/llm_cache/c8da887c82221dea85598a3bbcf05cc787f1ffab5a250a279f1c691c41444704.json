@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260173-m1CCbpRasP9BhZWGaUDY",
+ "object": "chat.completion",
+ "created": 1794260173,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: Bedok BTO (4-room).**\n\n**Why:**\n- **Affordability:** At $6,000 a month, the HDB loan limit (mortgage at most 30% of income) is about $1,800 a month. That supports a loan of roughly $300,000 or a little more. A new BTO is priced well below the resale",
+    "refusal": null,
+    "reasoning": "I'm checking the household income of $6,000 a month and $80,000 in savings against the BTO ceiling and the CPF Housing Grant limits, since a Bedok flat with no minimum lease or wait limit is what the user wants.\n\nI'm weighing the Bedok BTO against resale options: BTO prices there run about $450\u2013600k, resale older flats $550\u2013700k, and with $80k in grants and savings plus a loan near $300k the resale route looks tight. A BTO in Bedok fits the preference, has no wait limit, and is affordable on $6,000 a month, though availability and the Plus/Prime restrictions are caveats, with Sembawang as the fallback. Resale with grants could work if I pick an older lease, but lease decay and financing limits matter, so I'll keep the figures approximate.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm checking the household income of $6,000 a month and $80,000 in savings against the BTO ceiling and the CPF Housing Grant limits, since a Bedok flat with no minimum lease or wait limit is what the user wants.\n\nI'm weighing the Bedok BTO against resale options: BTO prices there run about $450\u2013600k, resale older flats $550\u2013700k, and with $80k in grants and savings plus a loan near $300k the resale route looks tight. A BTO in Bedok fits the preference, has no wait limit, and is affordable on $6,000 a month, though availability and the Plus/Prime restrictions are caveats, with Sembawang as the fallback. Resale with grants could work if I pick an older lease, but lease decay and financing limits matter, so I'll keep the figures approximate.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 700,
+  "total_tokens": 878,
+  "cost": 0.007356,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007356,
+   "upstream_inference_prompt_cost": 0.000356,
+   "upstream_inference_completions_cost": 0.007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 593,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "gen-1794260156-veuGkYtFY7XBAOwe2J15",
+ "object": "chat.completion",
+ "created": 1794260156,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "length",
+   "native_finish_reason": "max_tokens",
+   "message": {
+    "role": "assistant",
+    "content": null,
+    "refusal": null,
+    "reasoning": "I'm weighing the options: Bedok resale flats in older and all lease ranges, a Sembawang BTO, a Bedok resale with a lease over 80 years, and a Bedok BTO, all 4-room. My household income of $6,000 a month falls under the income ceiling for BTO and resale grants, and I have $80,000 in savings with no minimum lease or wait limit to work around.\n\nI'm checking the Early Homeowner Grant amounts, which I'm not sure of, so I'll avoid quoting an exact figure. Bedok BTO launches are rare, and Bedok is likely a Plus or Prime estate, so there's a 10-year minimum occupation period and resale levy to weigh. The 3-4 year BTO wait is fine since there's no wait limit, and a new Bedok BTO may come in cheaper than a Bedok resale 4-room.\n\nI'm weighing whether a Bedok BTO would be the best fit if one becomes available, since the resale 4-room is a real stretch on my savings and loan limits, with an older resale as the cheaper fallback.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm weighing the options: Bedok resale flats in older and all lease ranges, a Sembawang BTO, a Bedok resale with a lease over 80 years, and a Bedok BTO, all 4-room. My household income of $6,000 a month falls under the income ceiling for BTO and resale grants, and I have $80,000 in savings with no minimum lease or wait limit to work around.\n\nI'm checking the Early Homeowner Grant amounts, which I'm not sure of, so I'll avoid quoting an exact figure. Bedok BTO launches are rare, and Bedok is likely a Plus or Prime estate, so there's a 10-year minimum occupation period and resale levy to weigh. The 3-4 year BTO wait is fine since there's no wait limit, and a new Bedok BTO may come in cheaper than a Bedok resale 4-room.\n\nI'm weighing whether a Bedok BTO would be the best fit if one becomes available, since the resale 4-room is a real stretch on my savings and loan limits, with an older resale as the cheaper fallback.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 178,
+  "completion_tokens": 700,
+  "total_tokens": 878,
+  "cost": 0.007356,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.007356,
+   "upstream_inference_prompt_cost": 0.000356,
+   "upstream_inference_completions_cost": 0.007
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 700,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

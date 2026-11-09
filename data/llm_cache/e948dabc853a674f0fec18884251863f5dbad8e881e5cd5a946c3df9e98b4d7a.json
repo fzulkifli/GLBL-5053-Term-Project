@@ -1,0 +1,54 @@
+{
+ "id": "gen-1794260025-C6aLSQZ9MIkq88BsIpgX",
+ "object": "chat.completion",
+ "created": 1794260025,
+ "model": "anthropic/claude-haiku-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Top pick: Bedok resale now, older/all leases (4-room).** It meets all must-haves, which are empty for this household. Its score is 0.677.\n\n- **Location and timing:** It is in your preferred town, Bedok, and you could move in with no wait.\n- **Price:** The estimated price is $575,944, based on the resale benchmark with high confidence.\n- **Cash:** You would need $49,179 cash against your $80,000 savings. Grants total $130,000, and the monthly payment is $1,800.\n- **Trade-off:** Affordability scores low at 0.19, and the remaining lease is 59 years.\n\n**Runner-up:** Sembawang BTO (4-room) scores 0.218. It is cheaper at an estimated $395,500 (medium confidence, a resale benchmark less an assumed 30% BTO discount), but it is not in Bedok and has a 42-month wait.\n\n**Ruled out:** Bedok BTO and the longer-lease Bedok resale option both need more cash than your savings.\n\nGrants and eligibility depend on your HFE letter, so check that for official figures.",
+    "refusal": null,
+    "reasoning": null,
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "signature": "CAQSpQoKEAgTGAI4AUIIdGhpbmtpbmcSDKka1S/NR/QzoXqG6hoM5TjHPnNIUKsxvqypIjBwPQEgI0KXvDaaM0spk/z7Rh+06BMmb7LYjeuosbJ5KpATUxfPIFvH0TBbNfIVimgqwgm7YGMOwUsdN/7/je4UsFnaFQqjHBDtxD86XWSITNMVVk5paZLJsbg6z415xmr+z6dv+DNzFgAYZ38QRtARj7qzs6vlIIascdQmv8XsE6YPQmVQHGx6s1ocrrEib9Xouer/4rBffmI8BLTlZDTRHV4m4oUB7/pimjTEZw1S6AR5D2MVEfUU9V0DD1DgouSvz0ZxbLMTb/osiJI8YRejofmu1Ok4qJLT+rwTrIHA4qbb45e+fiiUgR/x03Pc5t937A+9oZmXK5r4xBdwg5C6eqCK171rx/yT7bcdaG+cZx4rpt6DPh48faByBPcDrq3jUNmh9ZVS1iE2Ae/KbR2dF+8SjsD2uQQQeYGjf+pS362M/6sLX4nSWPWLAS+F4eVdcfBTcuErArInTELHpavSye5YcJX6PQSKAIX81NfBnAjwOzP2h0xn3L3kAe+vqyhqXk+lonrHcY6WC/pxhwDqAUkXfkVWBEuqPK/Iv7l1jUprnLVdLzgkU2otmbZcP2Ck/eLyrLlnU3/8SgPJ6GCY4NShdZdP/2a+PyGGbdcpd72JapU1AY6mrHinC8/nC4HKq2kxRhx/qYrR1lhXYn+2dmLq/yjwvceT/cml0TNzxpYd2yTJDzPsPQ1B1VxchwwnjcKHiwOrz42oJ9vv+KRZbLMHxG4On0pJglGXOso5tKZDpHDnBTt6TDAmbEKUO5pBcDyZVjUgsJlVuaKJgclp/nGvnmQGuBcPD7XMxSD1tHp5qqaMicE39G2jjp+eH7sCe6xHnEFTczR1RJx9/1+1IJhTcwh4lAmdmwekw02gfIWaqfsc8PAJQjPwHIeSvy4CJVo5Ms2SUa5Ja+x2NgrX4bc5HyTocJH04IXIy8jo6nciM9W4mO7YqlUwDeZmIoUv7tyy62l8d25Hm4yh6OyBF/IvsRIH7/t/lytXETw8ozFUiL9lcMryW1cLG7h0HCiZv5i4x303Fu3NM7i2avrfCGdjgny8gjb2fC7gd1LFmVxu7nDb2OnqA1NcjseBvUPWbK9TYjNJaQEjwLY06o80mGYTetBSjSf6CjwY0Skl3gb/EyRoJQ0fn3rjMCn84QeLdiDSBCV8v0U4EmPCHJKByfHzO4iUhXtFOrFc+r7Ip2oM73jUexyk9/y3KxJh+lRtT66u23wtVRQPUw4UcxNc81Tz8Z/5DjFtelPQFPZ53kCJ1kkNTijpPUmiECwl88T+HRuKsDHSu4do78VmzKs+nHy618KZKsuy8flO6XSbN8RA/+z39zNA5f9kCTOPOuvX5X6Dtypj2PvZxTlsIozLSw+Ok1WI8jUQihHS1dJ5Qdksah7L6NeG7QqU/Fbk46YP1dhjf+hiRh6loMpgqvg+CYXc1/f4UFzJODMa9PZYjdx/gAqzRCf8gvjbktlR5KiSEp9ViItxdhJIIKS98fogMi49+bZkwToGXcPIvBorm1yxQi6Ojwggj3+ETutIccE/w9keyH2Ki9FdCZYPKIFYgV4rZOZYbsKdi0xHKUDWNcRbB3CuMNchIV+vPKeZJY7/ExjgafeDoQmLIKbljCzpidvBuLYA9+Uk8u42DFSB281rOgaxRnXAaj98+zQPtaBLggMY/bXQf+L18XHvIbaH4fg0lOoYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+      "format": "anthropic-claude-v1",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1770,
+  "completion_tokens": 632,
+  "total_tokens": 2402,
+  "cost": 0.000493,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.000493,
+   "upstream_inference_prompt_cost": 0.000177,
+   "upstream_inference_completions_cost": 0.000316
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 267,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

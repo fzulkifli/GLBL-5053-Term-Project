@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260219-cvGZoEpfAs3Jke1oPSBm",
+ "object": "chat.completion",
+ "created": 1794260219,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Best fit: Bedok resale now, older / all leases (4-room).** It ranks first with a score of 0.677 and meets the household's must-haves.\n\n- **Price:** The estimated price is $575,944, with high benchmark confidence. It's a resale benchmark.\n- **Grants:** $130,000.\n- **Cash needed:** $49,179, against savings of $80,000.\n- **Monthly payment:** $1,800.\n- **Wait:** None. The household is in its preferred town, Bedok.\n- **Remaining lease:** 59 years. The household set no minimum lease.\n\n**Also passing: Sembawang BTO (4-room).** It ranks second with a score of 0.218.\n- Its estimated price is $395,500, with medium confidence. This is an assumed 0.3 discount off a resale-equivalent benchmark, not an HDB price.\n- It needs $48,875 in cash, and the monthly payment is $1,346.\n- The wait is 42 months, and it isn't in Bedok.\n\n**Don't meet the must-haves:**\n- Bedok resale with a lease over 80 years needs $401,235 in cash.\n- Bedok BTO needs $243,046 in cash.\n\nBoth need far more cash than the $80,000 in savings.\n\nCheck your HFE letter for official eligibility and grants.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1944,
+  "completion_tokens": 433,
+  "total_tokens": 2377,
+  "cost": 0.008218,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.008218,
+   "upstream_inference_prompt_cost": 0.003888,
+   "upstream_inference_completions_cost": 0.00433
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

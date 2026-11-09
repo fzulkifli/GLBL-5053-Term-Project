@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794260311-B6shTQ6cFEGp06AroznK",
+ "object": "chat.completion",
+ "created": 1794260311,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "# Best Option: Bedok Resale, Lease >80 Years\n\n**This is your best fit.**\n\n**Why:** With $80,000 savings and $6,000 monthly income, you can afford a resale flat in your preferred town immediately. The lease >80 years option is crucial\u2014it preserves your flat's value long-term and keeps it mortgageable for the full loan period. Older flats with shorter leases depreciate quickly and become hard to sell or refinance.\n\n**Why not the others:**\n\n- **Bedok resale, all leases:** Flats with very short remaining leases are risky investments. Banks may refuse mortgages, and resale becomes difficult. Avoid this.\n\n- **Sembawang BTO:** You'd wait years for a new flat in a less-preferred location. Since you can buy resale in Bedok now, there's no benefit to waiting.\n\n- **Bedok BTO:** Also requires a long wait. Resale gives you immediate housing in your preferred area.\n\n**Next step:** Get a bank pre-approval to confirm your borrowing power, then search Bedok resale listings with 80+ years remaining lease.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 142,
+  "completion_tokens": 270,
+  "total_tokens": 412,
+  "cost": 0.001492,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.001492,
+   "upstream_inference_prompt_cost": 0.000142,
+   "upstream_inference_completions_cost": 0.00135
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

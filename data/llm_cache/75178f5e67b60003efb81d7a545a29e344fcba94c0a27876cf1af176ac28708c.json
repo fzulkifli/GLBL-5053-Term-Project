@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259902-5H6AYutm132QkzzRWVn6",
+ "object": "chat.completion",
+ "created": 1794259902,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Bedok resale now, older / all leases (4-room)** ranks first and meets the household's must-haves.\n\nThis option scores highest (0.677) because it balances all three priorities well: it's in the preferred town (Bedok), requires no wait, and is affordable given $80,000 savings. The estimated resale price is $575,944 (high confidence), with grants of $130,000 and cash needed of $49,179. Monthly payment is $1,800 with 59 years remaining lease.\n\nThe second-ranked option, Sembawang BTO (4-room), also meets must-haves but scores lower (0.218) because it's outside Bedok, requires a 42-month wait, and receives only $50,000 in grants. However, it offers a lower monthly payment of $1,346.\n\nThe other two options fail because cash needed exceeds savings. Check your HFE letter for official eligibility and grant amounts.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1697,
+  "completion_tokens": 227,
+  "total_tokens": 1924,
+  "cost": 0.002832,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002832,
+   "upstream_inference_prompt_cost": 0.001697,
+   "upstream_inference_completions_cost": 0.001135
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}
