@@ -33,7 +33,7 @@ Status key: **Fixed** (verified by test), **Controlled** (detected or limited, n
 ## Assumptions that are not failures but are unsourced
 | # | Assumption | Source | Control | Next measure |
 |---|---|---|---|---|
-| A1 | BTO price = lease-matched benchmark less 30% | User-provided, unsourced | Adjustable in the app; sensitivity sweep; labelled "assumed" everywhere | Task D: compare with HDB's published prices for an earlier launch |
+| A1 | BTO price = lease-matched benchmark less 30% | User-provided, unsourced | Adjustable in the app; sensitivity sweep; labelled "assumed" everywhere | Checked 2026-11-09 against HDB's published Nov 2026 prices (`discount_validation.md`): model estimates fall inside every published 4-room range; observed discount against the model's benchmark is about 31% to 36%, so 30% is slightly conservative. One launch only; backtest on earlier launches still open |
 | A2 | BTO wait 42 months | User-provided average | Adjustable; waiting is a scored criterion | Check against past launch-to-completion data |
 | A3 | Grants, income ceilings and loan terms conflict across sources | `config/assumptions.yaml`, each with source and status | Single config file; never hard-coded | Verify against official HDB pages |
 | A4 | Floor areas for BTO rows (2-room 41, 3-room 65, 4-room 93, 5-room 110 sqm) | Assumed | Column named `floor_area_sqm_assumed` | Verify |
