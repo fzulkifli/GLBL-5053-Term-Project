@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794259661-LgxKvRZxtdDeZI5D7FZ1",
+ "object": "chat.completion",
+ "created": 1794259661,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Bedok resale now, older / all leases (4-room)** ranks first and meets the household's must-haves.\n\n**Why it fits best:**\n- **Immediate move**: No waiting (0 months) versus 42 months for BTO options\n- **Preferred location**: Bedok, matching the household's preference\n- **Affordable**: Cash needed is $49,179, well within savings of $80,000\n- **Manageable payments**: Monthly payment of $1,800 on $6,000 monthly income\n- **Grants available**: $130,000 in grants reduce the cash burden\n\nThe second-ranked option, Sembawang BTO, also meets must-haves but scores lower because it requires waiting 42 months and is outside the preferred town. The other two options fail because they need more cash than available.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1833,
+  "completion_tokens": 195,
+  "total_tokens": 2028,
+  "cost": 0.002808,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002808,
+   "upstream_inference_prompt_cost": 0.001833,
+   "upstream_inference_completions_cost": 0.000975
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}
