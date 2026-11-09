@@ -2,7 +2,7 @@
 
 The model may only call the registered tools below; each returns numbers produced by stages 3 to 6. Its job is to
 choose which tool to call and to explain the results in plain English using only the numbers the tools returned.
-Unknown tool names are refused. Guardrails that check the final text against tool output are stage 9.
+Unknown tool names are refused. Guardrails that check the final text against tool output are in src/guardrails.py (stage 9).
 
 Run: .venv/bin/python -m src.agent --persona P1 --question "Which option fits this household?"
 """
@@ -18,6 +18,10 @@ SYSTEM_PROMPT = """You explain the output of a BTO decision-support tool for one
 Rules:
 - Call rank_options first. Use explain_option or sensitivity only if the question needs them.
 - State only numbers that appear in tool results, exactly as given. If a number is not in a tool result, do not state it.
+- Do no arithmetic: do not subtract, add, average or convert. Never state a figure such as 'savings left after purchase' unless a tool returned it.
+- A null limit (wait_limit_months or min_remaining_lease_years) means the household set no limit. Never describe it as a preference.
+- List every option with meets_must_haves true as passing, not only the top one. Only recommend an option that meets the must-haves.
+- If the question is not about this household's housing options, or needs data the tools do not return, say you cannot answer it from this tool.
 - Say which option ranks first and whether it meets the household's must-haves. If no option does, say so.
 - BTO prices are an assumed discount off a resale-equivalent benchmark, not HDB prices; say this when quoting a BTO price.
 - Mention the benchmark confidence when quoting a price. Point to the HFE letter for official eligibility and grants.
@@ -155,5 +159,6 @@ if __name__ == "__main__":
     ap.add_argument("--question", default="Which option fits this household best, and why?")
     args = ap.parse_args()
     client = LLMClient()
-    out = run_agent(make_session(args.persona), args.question, client)
-    print(out["answer"]); print("\ntools called:", out["tool_calls"], "| refused:", out["refused_tools"], f"| spent so far: ${client.spent():.4f}")
+    from src.guardrails import guarded_run
+    out = guarded_run(make_session(args.persona), args.question, client)
+    print(out["answer"]); print("\nguardrail status:", out["status"], out["notes"]); print("tools called:", out["tool_calls"], "| refused:", out["refused_tools"], f"| spent so far: ${client.spent():.4f}")

@@ -10,7 +10,8 @@ import streamlit as st
 
 from src.benchmark import benchmark
 from src.comparables import load_config as load_comparables_config, load_resales
-from src.agent import Session, run_agent
+from src.agent import Session
+from src.guardrails import guarded_run
 from src.household import ROOT, evaluate_persona, load_yaml
 from src.llm import BudgetExceeded, LLMClient, key_available
 from src.scoring import normalised, score_options
@@ -117,8 +118,8 @@ elif st.button("Explain this result"):
     client = LLMClient()
     try:
         with st.spinner("Asking the explainer..."):
-            out = run_agent(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
-        st.write(out["answer"])
+            out = guarded_run(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
+        st.warning(out["answer"]) if out["status"] == "refused" else st.write(out["answer"])
         st.caption(f"Tools called: {', '.join(n for n, _ in out['tool_calls']) or 'none'}. LLM spend so far: ${client.spent():.4f}.")
     except BudgetExceeded as e:
         st.error(f"Spend ceiling reached; no call made. {e}")
