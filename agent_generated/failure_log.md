@@ -1,0 +1,45 @@
+# Failure log: what went wrong and how it is managed
+
+AI-generated (Claude Code), 2026-11-09. Derives from the build history recorded in `HANDOVER.md`, `progress_log.md`, `sensitivity_report.md`, the live stage 8 run (`logs/llm_usage.jsonl`, `data/llm_cache/`) and the stage 9 guardrails (`src/guardrails.py`). Not reviewed by the user yet.
+
+**Purpose:** one place to show a reader (professor, presentation audience) what failed, how it was found, what controls exist, and what risk remains. **Add a row or entry whenever something fails or a limit is found.** Keep entries factual; do not remove old ones when fixed.
+
+Status key: **Fixed** (verified by test), **Controlled** (detected or limited, not eliminated), **Open** (known, no control yet), **Assumption** (not a failure, but a number with no source).
+
+## Summary table
+| # | Area | What went wrong | Found by | Control | Status | Residual risk / next measure |
+|---|---|---|---|---|---|---|
+| F1 | LLM | Invented a figure: "$30,821 remaining savings" (savings minus cash needed; no tool returned it) | Live P2 run, 2026-11-07 | `src/guardrails.py` checks every number in the answer against tool output; prompt forbids arithmetic; flagged answers carry a warning | Controlled | Stage 10: rate of unverified numbers per run and per model |
+| F2 | LLM | Wrong reason: "household's preference for no delay" when the wait limit was simply unset | Same live run | Prompt: a null limit means no limit, not a preference | Controlled (prompt only) | Number check cannot catch wrong reasoning; measure in stage 10 by reading outputs |
+| F3 | LLM | Summary named only the top option as passing, loosely | Same live run | Prompt: list every option that meets the must-haves | Controlled (prompt only) | Not checked in code yet |
+| F4 | LLM | Free-text questions could be off-topic or push the model to invent numbers | Anticipated | CLI takes free text but the app does not; prompt says refuse off-topic; question box deferred until after stage 10 | Open | Test with adversarial questions before adding the box |
+| F5 | LLM | Model id and prices in `config/llm.yaml` were unverified (the id worked live) | Config review | $2 hard ceiling in code, worst-case cost checked before every call, cache, usage log | Controlled | Verify prices on openrouter.ai (user) |
+| F6 | Loan model | Grants double-counted against the down payment, making BTO look worse than it is | User: "BTO should be cheaper than resale" | Rewritten and tested in `test_household.py` | Fixed | None known |
+| F7 | Loan model | Loan was not capped by the 30% repayment limit, so resale failed on a technicality | Persona run | `max_loan` takes the least of 75% of price, price minus grants, and the repayment cap | Fixed | Grant and loan figures still conflict across sources (see A3) |
+| F8 | Results | P1 did not get a BTO recommendation at a realistic 80-year minimum lease; it did at 95 | Persona run, stage 5 | Reported honestly: 95 is a user choice, not a neutral default; sensitivity report shows the flip | Controlled | Present the flip point, not just the recommendation |
+| F9 | Results | The resale option is a benchmark, always in the preferred town, so it always scores 1.0 on region (biased toward resale) | Review of scoring | Documented | Open | Make the resale town selectable (about 1 hour, deferred) |
+| F10 | Results | The lease must-have uses the row's median remaining lease, not each flat's | Review | Documented | Open | Per-flat lease filter (future work) |
+| F11 | Data | The Bedok street names `BAYSHORE DR`, `BAYSHORE RD`, `UPPER EAST COAST RD` had no resale rows | Street check, stage 2 | Street step falls back to the widening ladder; user chose `BEDOK STH RD` plus `UPPER EAST COAST RD` | Controlled | Coordinate matching (OneMap) is future work |
+| F12 | Data | HDB BTO pages returned HTTP 503; no raw copies saved | Fetch attempt | Project rows rely on the user's verification; source URL and date recorded | Open | Re-fetch and register in PROVENANCE.md if HDB is reachable |
+| F13 | Data | Sparse comparables give weak price benchmarks | Design | Confidence flag (high, medium, low, insufficient); guardrail refuses when no option has a price; caveat when the top option is low confidence | Controlled | Refusal path only tested with a faked empty ranking |
+| F14 | App | Income showed $6,500 instead of $6,000 (likely a +500 click kept in the browser); could not reproduce | User report | Reset button; widget keys tied to persona id | Controlled | Cause not proven |
+| F15 | Process | A `sed -i` failure on macOS skipped a docs update and I reported it as done; noticed and corrected later | Later check | Verify command output before reporting | Fixed | Process lesson: confirm the file changed |
+| F16 | Process | Loading the whole CSV into chat hit the context limit in the first session | Session failure | Work from files, handover file, CLAUDE.md for resumption | Fixed | None |
+
+## Assumptions that are not failures but are unsourced
+| # | Assumption | Source | Control | Next measure |
+|---|---|---|---|---|
+| A1 | BTO price = lease-matched benchmark less 30% | User-provided, unsourced | Adjustable in the app; sensitivity sweep; labelled "assumed" everywhere | Task D: compare with HDB's published prices for an earlier launch |
+| A2 | BTO wait 42 months | User-provided average | Adjustable; waiting is a scored criterion | Check against past launch-to-completion data |
+| A3 | Grants, income ceilings and loan terms conflict across sources | `config/assumptions.yaml`, each with source and status | Single config file; never hard-coded | Verify against official HDB pages |
+| A4 | Floor areas for BTO rows (2-room 41, 3-room 65, 4-room 93, 5-room 110 sqm) | Assumed | Column named `floor_area_sqm_assumed` | Verify |
+| A5 | Personas P1 and P2 are illustrative | User-supplied | Stated in handover and proposal | Do not present as validation |
+
+## How failures are found (methods used so far)
+1. Live runs against both personas, reading the full answer against the tool output.
+2. Replaying saved answers through the checker (stage 9 tests use the real P2 failure text).
+3. The user spotting results that contradict common sense (BTO cheaper than resale).
+4. Sensitivity analysis showing where a recommendation flips.
+
+## Template for new entries
+| F# | Area | What went wrong | Found by | Control | Status | Residual risk / next measure |
