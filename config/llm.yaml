@@ -1,8 +1,8 @@
 # AI-generated 2026-10-21 (Claude Code). Stage 8 settings for src/llm.py and src/agent.py.
 # The API key is NOT here: it lives in the gitignored .env as OPENROUTER_API_KEY.
 base_url: https://openrouter.ai/api/v1/chat/completions
-model: anthropic/claude-haiku-4.5      # UNVERIFIED model id; check on openrouter.ai before the first live call
-price_per_million_tokens:               # UNVERIFIED: Haiku 4.5 listed at $1 / $5 in earlier research; cost is computed from these
+model: anthropic/claude-haiku-4.5      # id and prices verified 2026-11-09 against https://openrouter.ai/api/v1/models
+price_per_million_tokens:               # $ per million tokens, verified 2026-11-09; cost is computed from these
   input: 1.00
   output: 5.00
 budget:
