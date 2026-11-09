@@ -112,11 +112,11 @@ TOOLS = {
 }
 
 
-def run_agent(session: Session, question: str, client: LLMClient | None = None) -> dict:
+def run_agent(session: Session, question: str, client: LLMClient | None = None, system_prompt: str | None = None) -> dict:
     """Run the tool-calling loop. Returns answer, the tool calls made (name, args) and the refused ones."""
     client = client or LLMClient()
     cfg = client.cfg
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": question}]
+    messages = [{"role": "system", "content": system_prompt or SYSTEM_PROMPT}, {"role": "user", "content": question}]
     schemas = [t["schema"] for t in TOOLS.values()]
     calls, refused, answer = [], [], ""
     for _ in range(cfg["max_tool_rounds"] + 1):

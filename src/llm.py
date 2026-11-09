@@ -80,7 +80,8 @@ class LLMClient:
                    "max_tokens": self.cfg["max_output_tokens"]}
         if tools:
             payload["tools"] = tools
-        key = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        # cache_salt (evaluation only) lets repeated runs of an identical request be cached separately; it is not sent
+        key = hashlib.sha256(json.dumps({**payload, "_salt": self.cfg.get("cache_salt", "")}, sort_keys=True).encode()).hexdigest()
         path = self.cache_dir / f"{key}.json"
         if path.exists():
             self._log({"key": key, "model": self.cfg["model"], "cached": True, "prompt_tokens": 0,

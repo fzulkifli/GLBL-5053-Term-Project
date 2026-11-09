@@ -1,0 +1,11 @@
+# AI-generated 2026-11-09 (Claude Code). Stage 10 settings for src/evaluate.py.
+# Prices are $ per million tokens (input / output), verified 2026-11-09 against https://openrouter.ai/api/v1/models.
+models:
+  haiku-4.5:  {id: anthropic/claude-haiku-4.5,  input: 1.00, output: 5.00}    # the stage 8 and 9 model
+  haiku-5.5:  {id: anthropic/claude-haiku-5.5,  input: 0.10, output: 0.50}    # newer, cheaper
+  sonnet-5.5: {id: anthropic/claude-sonnet-5.5, input: 2.00, output: 10.00}   # stronger
+personas: [P1, P2]
+runs_per_cell: 5          # repeated runs of each (model, persona, condition); more runs = tighter rates, more spend
+temperature: 0.7          # above 0 so repeated runs can differ; stability is measured under this setting
+question: "Which option fits this household best, and why?"
+stability_weight_draws: 500   # random weight vectors for the deterministic ranking-stability check (free, no LLM)
