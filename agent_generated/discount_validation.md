@@ -27,7 +27,7 @@ CLAUDE.md's framing is "BTO prices assumed until HDB publishes them". HDB has no
 - The resale side agrees: the model's lease-matched resale benchmark for Sembawang 4-room is $650,000, close to HDB's comparables ($548k to $706k). For Bedok the model's lease-matched resale benchmark is $928,000, inside HDB's $905k to $1.1m comparables.
 
 ## Caveats
-- **One launch, two towns, six projects.** This shows consistency, not that 30% is right in general. Plus and Prime projects carry a subsidy clawback on resale, and prices vary with floor, block and view; the ranges are wide (about 35% to 40% of the low end for Bedok).
+- **One launch, two towns, six projects.** This shows consistency, not that 30% is right in general. Plus and Prime projects carry a subsidy clawback on resale, and prices vary with floor, block and view; the Bedok ranges are wide (the high end is 31% to 41% above the low end).
 - **Midpoint is not the mean price.** HDB gives ranges, not the distribution of units, so the midpoint can be off.
 - **HDB chooses its comparables** ("nearby", about 82 to 93 years remaining lease) and these are asking-style round prices (for example $588,888). They may be selected to show a large saving, so I treat the discount from HDB's comparables as an upper-leaning figure and the comparison with the model's own benchmark as the more independent one.
 - **Project mapping is inferred.** `bto_projects.csv` lists "Bedok" and "Sembawang" without project names. By unit counts, BDK01 matches Bayshore Oasis (2-room 350 vs 347, 4-room 510 vs 508) and SBW01 matches Sembawang Anchor (2-room 330 vs 333, 3-room 100 vs 96, 4-room 460 vs 464, 5-room 420 vs 417). The counts differ slightly, so the match is not exact. I have not changed the table. Please confirm.
