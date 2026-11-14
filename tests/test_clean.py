@@ -43,6 +43,19 @@ def test_window_is_36_months_ending_at_latest():
     assert stats["window_start"] == "2023-11" and stats["outside_window_rows"] == 2
 
 
+def test_window_months_parameter():
+    raw = frame({"month": "2026-10"}, {"month": "2025-11"}, {"month": "2025-10"}, {"month": "2017-01"})
+    out, _, stats = clean.clean_frame(raw, window_months=12)
+    assert sorted(out["month"]) == ["2025-11-01", "2026-10-01"] and stats["window_start"] == "2025-11"
+    out, _, _ = clean.clean_frame(raw, window_months=120)
+    assert len(out) == 4
+
+
+def test_non_default_window_requires_tag():
+    with pytest.raises(SystemExit):        # argparse error: would otherwise overwrite the frozen resales.csv
+        clean.main(["--window-months", "120"])
+
+
 def test_derived_columns():
     out, _, _ = clean.clean_frame(frame({}))
     r = out.iloc[0]

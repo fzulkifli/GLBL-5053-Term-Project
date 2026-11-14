@@ -53,7 +53,7 @@ Do NOT start the next stage until the current stage has been tested and the user
 - BTO project data is hand-entered (5 to 8 projects) with source URL and retrieval date.
 
 ## Commands
-- Clean data (stage 1): `.venv/bin/python -m src.clean` (reads the frozen raw CSV, writes `data/processed/`)
+- Clean data (stage 1): `.venv/bin/python -m src.clean` (reads the frozen raw CSV, writes `data/processed/`). Backtest history: `--window-months 120 --tag full` writes `resales_full.csv` beside it
 - Tests: `.venv/bin/python -m pytest tests -q`
 - Comparables (stage 2): `from src.comparables import load_resales, select_comparables` (parameters in `config/comparables.yaml`)
 - Evaluation (stage 10): `.venv/bin/python -m src.evaluate [--estimate | --rescore | --only baseline]` (calls live models, cached, $2 ceiling; writes `agent_generated/evaluation_report.md`)

@@ -10,6 +10,9 @@ Outputs:
   logs/provenance.jsonl            one appended line with row counts and SHA-256
 
 Usage: .venv/bin/python -m src.clean
+       .venv/bin/python -m src.clean --window-months 120 --tag full
+  (backtest history; writes resales_full.csv, exclusions_full.csv, cleaning_report_full.md and never
+   touches the default 36-month outputs)
 """
 import hashlib
 import json
@@ -54,7 +57,7 @@ def parse_storey_range(text: str) -> tuple[float, float]:
     return float(m.group(1)), float(m.group(2))
 
 
-def clean_frame(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def clean_frame(raw: pd.DataFrame, window_months: int = WINDOW_MONTHS) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     """Return (cleaned, exclusions, stats). `raw` must hold the 11 raw columns as strings."""
     df = raw[RAW_COLUMNS].copy()
     stats = {"raw_rows": len(df)}
@@ -74,7 +77,7 @@ def clean_frame(raw: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
 
     # Rows with an unparseable month cannot be placed in the window; they are excluded below.
     latest = df["month"].max()
-    window_start = latest - pd.DateOffset(months=WINDOW_MONTHS - 1)
+    window_start = latest - pd.DateOffset(months=window_months - 1)
     stats.update(latest_month=latest.strftime("%Y-%m"), window_start=window_start.strftime("%Y-%m"))
     in_window = df["month"] >= window_start
     stats["outside_window_rows"] = int((~in_window & df["month"].notna()).sum())
@@ -125,7 +128,9 @@ def sha256_of(path: Path) -> str:
     return h.hexdigest()
 
 
-def write_report(stats: dict, raw_sha: str, out_sha: str, cleaned: pd.DataFrame) -> None:
+def write_report(stats: dict, raw_sha: str, out_sha: str, cleaned: pd.DataFrame,
+                 window_months: int = WINDOW_MONTHS, out_name: str = "resales.csv",
+                 exclusions_name: str = "exclusions.csv", report_path: Path = REPORT_PATH) -> None:
     by_year = ", ".join(f"{y}: {n:,}" for y, n in sorted(stats["outside_window_by_year"].items()))
     models = ", ".join(sorted(cleaned["flat_model"].unique()))
     text = f"""# Cleaning report: HDB resale data
@@ -136,16 +141,16 @@ def write_report(stats: dict, raw_sha: str, out_sha: str, cleaned: pd.DataFrame)
 | Step | Rows |
 |------|------|
 | Raw file | {stats['raw_rows']:,} |
-| Outside the {WINDOW_MONTHS}-month window (before {stats['window_start']}) | {stats['outside_window_rows']:,} |
-| In window but failed validation (see `data/processed/exclusions.csv`) | {stats['invalid_rows_in_window']:,} |
-| **Kept in `data/processed/resales.csv`** | **{stats['window_rows_kept']:,}** |
+| Outside the {window_months}-month window (before {stats['window_start']}) | {stats['outside_window_rows']:,} |
+| In window but failed validation (see `data/processed/{exclusions_name}`) | {stats['invalid_rows_in_window']:,} |
+| **Kept in `data/processed/{out_name}`** | **{stats['window_rows_kept']:,}** |
 
 Check: {stats['raw_rows']:,} = {stats['outside_window_rows']:,} + {stats['invalid_rows_in_window']:,} + {stats['window_rows_kept']:,}.
 
 Rows outside the window, by year: {by_year}. They are excluded by a user decision (2026-10-20), not by a data problem, so they are counted here and not listed row by row.
 
 ## Assumptions
-- Window = the {WINDOW_MONTHS} months ending at the latest month in the file ({stats['latest_month']}), so {stats['window_start']} to {stats['latest_month']}.
+- Window = the {window_months} months ending at the latest month in the file ({stats['latest_month']}), so {stats['window_start']} to {stats['latest_month']}.
 - Exact duplicates are **flagged, not removed** (`is_exact_duplicate` is true for every copy). The data has no transaction ID, so identical rows may be genuine separate sales. In the kept data: {stats['duplicate_rows_flagged']:,} flagged rows, {stats['duplicate_extra_copies']:,} of them extra copies.
 - Text is trimmed and whitespace-collapsed; casing and labels are kept as in the source. `flat_model` values are not merged.
 - Validation limits: price > 0; floor area {AREA_RANGE_SQM[0]}-{AREA_RANGE_SQM[1]} sqm; lease start year not after sale year; remaining lease 0-{MAX_LEASE_MONTHS} months; storey range parseable.
@@ -155,27 +160,38 @@ Rows outside the window, by year: {by_year}. They are excluded by a user decisio
 {models}
 
 ## Output
-`data/processed/resales.csv` SHA-256 `{out_sha}`
+`data/processed/{out_name}` SHA-256 `{out_sha}`
 """
-    REPORT_PATH.write_text(text)
+    report_path.write_text(text)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description="Clean the frozen HDB resale CSV.")
+    ap.add_argument("--window-months", type=int, default=WINDOW_MONTHS, help=f"months kept (default {WINDOW_MONTHS})")
+    ap.add_argument("--tag", default="", help="suffix for output names, e.g. 'full' -> resales_full.csv")
+    args = ap.parse_args(argv)
+    if args.window_months != WINDOW_MONTHS and not args.tag:
+        ap.error("a non-default --window-months needs --tag, so the frozen 36-month outputs are never overwritten")
+    sfx = f"_{args.tag}" if args.tag else ""
+    out_name, exclusions_name = f"resales{sfx}.csv", f"exclusions{sfx}.csv"
+    report_path = REPORT_PATH.with_name(f"cleaning_report{sfx}.md")
+
     raw = pd.read_csv(RAW_PATH, dtype=str, keep_default_na=False)
-    cleaned, exclusions, stats = clean_frame(raw)
+    cleaned, exclusions, stats = clean_frame(raw, args.window_months)
     assert stats["raw_rows"] == stats["outside_window_rows"] + stats["invalid_rows_in_window"] + stats["window_rows_kept"], \
         "row accounting does not add up"
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUT_DIR / "resales.csv"
+    out_path = OUT_DIR / out_name
     cleaned.to_csv(out_path, index=False)
-    exclusions.to_csv(OUT_DIR / "exclusions.csv", index=False)
+    exclusions.to_csv(OUT_DIR / exclusions_name, index=False)
 
     raw_sha, out_sha = sha256_of(RAW_PATH), sha256_of(out_path)
-    write_report(stats, raw_sha, out_sha, cleaned)
+    write_report(stats, raw_sha, out_sha, cleaned, args.window_months, out_name, exclusions_name, report_path)
     record = {
         "event": "cleaned", "script": "src/clean.py", "input": f"raw_materials/{RAW_PATH.name}", "input_sha256": raw_sha,
-        "output": "data/processed/resales.csv", "output_sha256": out_sha,
+        "output": f"data/processed/{out_name}", "output_sha256": out_sha, "window_months": args.window_months,
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         **{k: v for k, v in stats.items() if k != "outside_window_by_year"},
     }
