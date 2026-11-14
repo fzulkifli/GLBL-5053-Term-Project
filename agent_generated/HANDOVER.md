@@ -1,23 +1,25 @@
 # Handover: current state
 
-> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-14 (session 5, after follow-up plan step 1). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
+> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-14 (session 5, after follow-up plan step 2). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
 
 ## START HERE: session 5 status (2026-11-14). Read this before anything below
 **The plan being executed is `agent_generated/planning/fable_followup.md`** (written by Claude Fable 5.1; it supersedes the step order in `fable_plan.md`). Do one step at a time and stop at every "STOP: ask the user".
 
-Done this session (all committed locally, 93 tests pass):
+Done this session (all committed locally, 102 tests pass):
 - `fable_plan.md` steps 0 to 3: `as_of` on `select_comparables`/`benchmark` with leakage tests; `data/processed/resales_full.csv` (all 243,176 sales 2017-01 to 2026-10, for the backtest only; the frozen 36-month file is unchanged and still the tool's dataset); seven launch annexes saved in `raw_materials/hdb_bto_annexes/` plus the Nov 2026 annex.
 - **User decision: `street_step.months` 36 -> 12.** Sembawang BTO estimate $395,500 -> $455,000 (town "tight" step, $650,000 benchmark); above HDB's Sembawang Anchor range; rankings unchanged; P1 discount flip now 19%-20% (F21). Figures elsewhere in this file and in `evaluation_findings.md` predate this.
 - HDB launch press-release pages (Oct 2024 to Jun 2026) saved by the user in `raw_materials/hdb_bto_launch_pages/`; Plus/Prime subsidy recovery rates in `curated_data/hdb_subsidy_recovery_rates.csv` (Plus 6-8%, Prime 9-14%). Per the Fable follow-up, rates are a displayed restriction and an explanatory check, never a price adjustment.
 - `agent_generated/` split into subfolders (planning, curated_data, analysis, records, outputs, diagrams, archive).
 - **Follow-up step 0 and step 1 done:** `curated_data/hdb_bto_launch_prices.csv`, 229 rows over 7 launches (2-room Flexi, 3-, 4-, 5-room and 3Gen; 58 four-room: 27 Standard, 16 Plus, 15 Prime), parsed by script (`scripts/annex/`); 220 of 229 price ranges cross-checked against HDB's comparables tables (the other 9 are 3Gen and a balcony variant, which HDB lists once). Deliberately not transcribed: HDB's illustrative 'price including grants', CCAs, short-lease Flexi tables. Nov 2026 re-transcribed: Toa Payoh Hillside (Prime) added; three town errors fixed (Plantation Dew = Tengah, Chencharu Acres = Yishun, Merpati Meadow = Geylang; F22). Check file: `analysis/backtest_transcription_check.md`.
 
-**User spot-checked the transcription on 2026-11-14: the three sample rows match the annex PDFs. Next action: follow-up step 2 (leave-one-launch-out backtest, `src/backtest.py`).**
+- **Follow-up step 2 done (backtest):** `src/backtest.py` (`python -m src.backtest`, 8 s, no LLM), 9 tests, outputs `outputs/backtest_results.csv` and `outputs/backtest_report.md`. User accepted leave-one-launch-out as primary and passed the transcription spot-check. Results (54 headline 4-room rows, 7 launches): Standard median d_mid **37.6%** (IQR 32.9% to 41.0%, n 26), Plus 35.3% (n 16), Prime 32.6% (n 12); 20 of 26 Standard rows above 30%. Leave-one-out per-class: 47 of 54 inside HDB's range, mean abs error 7.0%; one pooled number 48 of 54, 7.3%; fixed 30% (today) 38 of 54, 10.2%. Acceptance: Sembawang Anchor d_mid 0.4308 (exact). **Falsifiers:** Standard trend +1.0 pt per launch (town mix confounds it); Plus/Prime NOT larger than Standard, so Fable's planned sentence is unsupported (F23); 12-month variant untestable (53 of 54 rows already on the 12-month step); region spread (28% to 39%) larger than class spread (33% to 38%), confounded.
+
+**Now at follow-up step 3: STOP, waiting for the user's decision** on Tables B, F, H: single number plus band (recommended: per-class adds little, pooled and per-class score almost the same), per-class table, and whether to act on the trend or town split. Do not start step 4 until answered.
 
 Waiting on the user:
 1. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
 2. Confirm the project mapping BDK01 = Bayshore Oasis, SBW01 = Sembawang Anchor (needed in step 4, not for the backtest).
-3. Accept leave-one-launch-out as the primary test (Fable's recommendation), or say otherwise.
+3. Step 3 decision (above).
 4. Later decisions are listed in `fable_followup.md` section 7.
 
 Session practice: the user's credits are limited and Claude cannot see usage, so update this section and the progress log at the end of every step, not only at session end.
