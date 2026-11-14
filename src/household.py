@@ -146,7 +146,8 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
                                         + (f" [{p['project_id']}]" if len(per_town[(p['town'], p['flat_type'])]) > 1 else "")),
                                     remaining_lease_years=a["bto_lease_years"]["value"],
                                     bench_n=b.n, bench_step=b.step, bench_confidence=b.confidence,
-                                    bench_basis="lease-matched", classification=p.get("classification", "")))
+                                    bench_basis="lease-matched", classification=p.get("classification", ""),
+                                    hdb_project_name=p.get("hdb_project_name", "")))
         rows[-1]["price_band"] = None if price is None or not band else (b.median * (1 - band[1]), b.median * (1 - band[0]))
     area = area_by_type.get(persona["flat_type"])
     pair = bench_fn(resales, persona["preferred_town"], persona["flat_type"], area, cfg)
@@ -159,7 +160,39 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
                                     bench_confidence=b.confidence, bench_basis=basis,
                                     display_name=f"{persona['preferred_town'].title()} resale now, {tag} ({friendly_flat(persona['flat_type'])})",
                                     remaining_lease_years=b.median_remaining_lease_years))
+    alt = similar_price_elsewhere(persona, resales, a, cfg, area, rows, bench_fn)
+    if alt is not None:
+        rows.append(alt)
     return rows
+
+
+def similar_price_elsewhere(persona, resales, a, cfg, area, rows, bench_fn=benchmark) -> dict | None:
+    """Fifth option (user request 2026-11-14): buy resale now in ANOTHER town at a price similar to the BTO.
+
+    Reference price = the lowest estimated BTO price for the persona's flat type. Candidates: every other town with a
+    lease-matched (80+ years left) benchmark of high or medium confidence; the town whose median is closest to the
+    reference wins (ties: alphabetical). Lease-matched so the flat is closer to a new BTO than an old resale flat."""
+    bto_prices = [r["price"] for r in rows if r["kind"] == "bto" and r["price"] is not None]
+    if not bto_prices:
+        return None
+    ref = min(bto_prices)
+    best = None
+    for town in sorted(set(resales["town"].unique()) - {persona["preferred_town"]}):
+        b = bench_fn(resales, town, persona["flat_type"], area, cfg).lease_matched
+        if b.median is None or b.confidence not in ("high", "medium"):
+            continue
+        if best is None or abs(b.median - ref) < abs(best[1].median - ref):
+            best = (town, b)
+    if best is None:
+        return None
+    town, b = best
+    row = evaluate_option(persona, f"Buy resale now, closest price elsewhere ({town.title()} {persona['flat_type']})",
+                          "resale", b.median, a, a["resale_wait_months"]["value"], town=town, bench_n=b.n,
+                          bench_step=b.step, bench_confidence=b.confidence, bench_basis="lease-matched",
+                          display_name=f"{town.title()} resale now, closest price to the BTO ({friendly_flat(persona['flat_type'])})",
+                          remaining_lease_years=b.median_remaining_lease_years)
+    row["similar_to_price"] = ref
+    return row
 
 
 def breakeven_discount(persona: dict, benchmark_price: float, a: dict, wait_months: int = 0) -> float | None:

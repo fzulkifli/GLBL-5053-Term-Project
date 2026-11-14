@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794699306-Ty73e8Bynh9Kb8jlxyzp",
+ "object": "chat.completion",
+ "created": 1794699306,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang resale now, lease > 80 years (3-room)** ranks first and **meets your must-haves**.\n\nThis option scores 0.705 because it delivers on all three priorities: your preferred town (Sembawang), no waiting (you get it now), and strong affordability. The estimated price is 520,000 with high confidence, grants of 130,000 leave you needing zero cash upfront, and your monthly payment would be 1,769. The remaining lease of 92 years comfortably exceeds your 80-year minimum.\n\nThe second-ranked option (older Sembawang resale, all leases) scores identically and also passes your must-haves.\n\nThe Sembawang BTO ranks third and **does not pass**: it requires waiting 34 months, which exceeds your 12-month limit.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1784,
+  "completion_tokens": 199,
+  "total_tokens": 1983,
+  "cost": 0.002779,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.002779,
+   "upstream_inference_prompt_cost": 0.001784,
+   "upstream_inference_completions_cost": 0.000995
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

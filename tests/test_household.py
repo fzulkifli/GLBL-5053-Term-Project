@@ -98,3 +98,14 @@ def test_cpf_lease_warning_flags_short_leases_only():
     no_age = h.evaluate_option(P1, "z", "resale", 500000, A, 0, remaining_lease_years=59)
     assert short["cpf_lease_warning"] and not ok["cpf_lease_warning"] and not no_age["cpf_lease_warning"]
     assert short["upfront_required"] == no_age["upfront_required"]       # flag only
+
+
+def test_closest_price_elsewhere_option():
+    """AI-generated 2026-11-14 (user request): a fifth option, resale in another town priced closest to the cheapest BTO."""
+    p2 = next(p for p in h.load_yaml("personas.yaml")["personas"] if p["id"] == "P2")
+    rows = h.evaluate_persona(p2)
+    alt = [r for r in rows if r.get("similar_to_price") is not None]
+    assert len(alt) == 1 and len(rows) == 5
+    alt = alt[0]
+    assert alt["town"] != p2["preferred_town"] and alt["bench_confidence"] in ("high", "medium")
+    assert alt["similar_to_price"] == min(r["price"] for r in rows if r["kind"] == "bto")

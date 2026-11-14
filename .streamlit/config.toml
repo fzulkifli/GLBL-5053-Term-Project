@@ -1,0 +1,32 @@
+# AI-generated (Claude Code, Claude Opus 5.5), 2026-11-14, at the user's request ("add more texture: a theme").
+# Warm, neighbourhood-inspired palette; not HDB branding. Adapted from the skill's solarized-light template.
+[theme]
+base = "light"
+primaryColor = "#c2410c"            # terracotta (roof-tile orange)
+backgroundColor = "#fffaf3"         # warm off-white
+secondaryBackgroundColor = "#f6ecdf"
+codeBackgroundColor = "#f6ecdf"
+textColor = "#2f2a26"
+linkColor = "#0f766e"               # teal links
+borderColor = "#e3d5c3"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "999px"
+font = "'Nunito Sans':https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap"
+headingFont = "'Fraunces':https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap"
+baseFontSize = 15
+headingFontWeights = [700, 700, 600, 600, 600, 600]
+linkUnderline = false
+chartCategoricalColors = ["#c2410c", "#0f766e", "#ca8a04", "#7c3aed", "#be123c"]
+greenColor = "#15803d"
+orangeColor = "#c2410c"
+blueColor = "#0f766e"
+
+[theme.sidebar]
+backgroundColor = "#123c3a"         # deep teal sidebar for contrast
+secondaryBackgroundColor = "#1d4f4c"
+textColor = "#f5efe6"
+borderColor = "#2d6460"
+linkColor = "#fdba74"
+primaryColor = "#fb923c"

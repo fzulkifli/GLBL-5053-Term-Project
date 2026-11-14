@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794699328-w3ckN2V5mGNCRvAgl27w",
+ "object": "chat.completion",
+ "created": 1794699328,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Bedok resale now, older / all leases (4-room)** ranks first and meets your must-haves.\n\n**Why it fits best:**\n- **Immediate**: No wait\u2014you move in now, which matters most in your weighting (30% waiting time).\n- **Location**: Bedok is your preferred town (30% weight).\n- **Affordable**: Estimated price $575,944 (resale benchmark, high confidence). You need $49,179 cash after grants; your $80,000 savings covers this comfortably.\n- **Monthly payment**: $1,800 is manageable on your $6,000 income.\n\n**Trade-off**: The lease has 59 years remaining. HDB flags this as a CPF concern\u2014check your HFE letter for eligibility details. If lease length matters to you, **Sembawang BTO (4-room)** also passes must-haves: lower monthly payment ($1,371), 99-year lease, but requires 34 months' wait and is outside Bedok.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 1981,
+  "completion_tokens": 244,
+  "total_tokens": 2225,
+  "cost": 0.003201,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.003201,
+   "upstream_inference_prompt_cost": 0.001981,
+   "upstream_inference_completions_cost": 0.00122
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}
