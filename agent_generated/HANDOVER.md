@@ -1,11 +1,11 @@
 # Handover: current state
 
-> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-14 (session 5, after follow-up plan step 5). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
+> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-14 (session 5, after follow-up plan step 6). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
 
 ## START HERE: session 5 status (2026-11-14). Read this before anything below
 **The plan being executed is `agent_generated/planning/fable_followup.md`** (written by Claude Fable 5.1; it supersedes the step order in `fable_plan.md`). Do one step at a time and stop at every "STOP: ask the user".
 
-Done this session (all committed locally, 106 tests pass):
+Done this session (all committed locally, 107 tests pass):
 - `fable_plan.md` steps 0 to 3: `as_of` on `select_comparables`/`benchmark` with leakage tests; `data/processed/resales_full.csv` (all 243,176 sales 2017-01 to 2026-10, for the backtest only; the frozen 36-month file is unchanged and still the tool's dataset); seven launch annexes saved in `raw_materials/hdb_bto_annexes/` plus the Nov 2026 annex.
 - **User decision: `street_step.months` 36 -> 12.** Sembawang BTO estimate $395,500 -> $455,000 (town "tight" step, $650,000 benchmark); above HDB's Sembawang Anchor range; rankings unchanged; P1 discount flip now 19%-20% (F21). Figures elsewhere in this file and in `evaluation_findings.md` predate this.
 - HDB launch press-release pages (Oct 2024 to Jun 2026) saved by the user in `raw_materials/hdb_bto_launch_pages/`; Plus/Prime subsidy recovery rates in `curated_data/hdb_subsidy_recovery_rates.csv` (Plus 6-8%, Prime 9-14%). Per the Fable follow-up, rates are a displayed restriction and an explanatory check, never a price adjustment.
@@ -21,9 +21,10 @@ Done this session (all committed locally, 106 tests pass):
 - **User decision 2026-11-14: hold step 7 (presentation) for now.** Goal for the session end: an updated tool to test in the UI (`.venv/bin/streamlit run app.py`).
 
 - **Follow-up step 5 done (2026-11-14):** app sidebar: flat-size selectbox (2-room Flexi to 5-room; persona gives the default); income up to $25,000; wait and lease as plain choices with a "Custom" number; "What matters most?" presets (`config/scoring.yaml` `presets`, PROPOSED Fable weights, user has not confirmed them) with sliders under "Advanced: adjust weights"; citizen/first-timer assumption stated; plain-English renames in the app only ("including older flats", "80+ years of lease left", "typical recent resale price"; the agent still uses internal names). Model: new must-have `eligible_ok` (income above $16,000: BTO "not eligible for a new flat", resale "bank loan needed, not modelled"); 95% EHG rule for BTO (`assumptions.yaml` `min_own_payment_when_ehg_high`, verified, quoted from HDB launch pages 2024-10 to 2026-02): EHG > 95% of price means no loan and 5% from savings; upfront never negative. **Not done (STOP item):** applicant-age / CPF lease-coverage warning needs a sourced rule; asking the user.
-- **Pending for the logs (write when the user asks):** progress log for steps 5 and 6; failure-log entries from the stress test.
+- **Follow-up step 6 done (2026-11-14):** `scripts/stress_test.py` (`.venv/bin/python -m scripts.stress_test`) and `analysis/stress_test_2026-11.md`. 13 pass, 2 partial (S2 no CPF lease warning; S8 no note that the only passing option is in another town), 2 defects fixed (S7 Tengah missing from the app's town list; S14 price-band column label). Open cosmetic: "Cash needed" not labelled as break-even savings; the AI explainer uses internal option names, the app table plain ones.
+- **Pending for the logs (user said 2026-11-14: update progress and failure logs only when told):** progress log for steps 5 and 6; failure-log entries for S7, S14 (fixed), S2, S8 (open) and the name mismatch.
 
-**Next: follow-up step 6** (stress test S1 to S17, `agent_generated/analysis/stress_test_2026-11.md`). Step 7 on hold.
+**Next:** the user tests the UI (`.venv/bin/streamlit run app.py`). Open decisions: applicant-age/CPF lease warning (needs 20 min of user time on the CPF page) or state as a limitation; confirm the four weight presets; confirm the project mapping. Step 7 (presentation) on hold; step 8 (wrap-up, push) after it.
 
 Waiting on the user:
 1. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).

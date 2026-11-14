@@ -57,6 +57,7 @@ Do NOT start the next stage until the current stage has been tested and the user
 - Tests: `.venv/bin/python -m pytest tests -q`
 - Comparables (stage 2): `from src.comparables import load_resales, select_comparables` (parameters in `config/comparables.yaml`)
 - Discount backtest: `.venv/bin/python -m src.backtest` (leave-one-launch-out over seven HDB launches; writes `agent_generated/outputs/backtest_results.csv` and `backtest_report.md`; no LLM calls)
+- Stress test: `.venv/bin/python -m scripts.stress_test` (scenarios S1 to S17; verdicts in `agent_generated/analysis/stress_test_2026-11.md`)
 - Evaluation (stage 10): `.venv/bin/python -m src.evaluate [--estimate | --rescore | --only baseline]` (calls live models, cached, $2 ceiling; writes `agent_generated/outputs/evaluation_report.md`)
 - Guardrails (stage 9): `src/guardrails.py`, `guarded_run` wraps the agent (used by the CLI and app); checks every number in the answer against tool output
 - Agent (stage 8): `.venv/bin/python -m src.agent --persona P1 --question "..."` (needs `OPENROUTER_API_KEY` in `.env`; cached; $2 ceiling)

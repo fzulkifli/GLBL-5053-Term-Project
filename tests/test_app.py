@@ -64,6 +64,14 @@ def test_discount_default_is_calibrated_value_and_band_shown():
     at = run()
     assert at.slider(key="disc").value == d["value"]
     table = at.dataframe[0].value
-    assert "Price band" in table.columns and "$" in table.loc[0, "Price band"]
+    col = next(c for c in table.columns if c.startswith("Price band"))
+    assert "33%" in col and "$" in table.loc[0, col]
     assert "last 12 months" in table.loc[0, "Price basis"]
     assert "only option" in at.success[0].value          # P1: exactly one option passes
+
+
+def test_tengah_is_selectable():
+    at = run()
+    assert "TENGAH" in at.sidebar.selectbox(key="town_P1").options
+    at.sidebar.selectbox(key="town_P1").set_value("TENGAH").run()
+    assert not at.exception

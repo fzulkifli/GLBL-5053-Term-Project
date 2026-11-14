@@ -89,7 +89,7 @@ with st.sidebar:
                 del st.session_state[k]
     st.button("Reset to persona defaults", on_click=reset_inputs)
     st.caption(base["household"] + ". " + base["tests"])
-    towns = sorted(resales["town"].unique())
+    towns = sorted(set(resales["town"].unique()) | set(CFG["neighbours"]))   # includes TENGAH (no resale history; benchmarked from neighbours)
     persona = dict(base)
     flat_types = ["2 ROOM", "3 ROOM", "4 ROOM", "5 ROOM"]
     persona["flat_type"] = st.selectbox("Flat size you want", flat_types, flat_types.index(base["flat_type"]),
@@ -200,7 +200,7 @@ def table_rows(rs):
     return pd.DataFrame([{
         "Rank": r["rank"], "Option": label(r), "Score": round(r["score"], 3),
         "Estimated price": "n/a" if r["price"] is None else f"{money(r['price'])} ({r['bench_confidence']} confidence)",
-        "Price band": band_text(r) if r["kind"] == "bto" else "",
+        f"Price band ({lo:.0%} to {hi:.0%} discount)": band_text(r) if r["kind"] == "bto" else "",
         "Price basis": (f"typical recent resale price ({window(r)}) less {disc:.0%} BTO discount" if r["kind"] == "bto"
                         else f"typical recent resale price ({BASIS.get(r['bench_basis'], r['bench_basis'])}; {window(r)})"),
         "Grants": money(r["total_grants"]), "Cash needed": money(r.get("upfront_required")),
