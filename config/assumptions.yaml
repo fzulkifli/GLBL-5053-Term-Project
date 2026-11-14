@@ -163,8 +163,13 @@ loan_model:
   assumed_tenure_years: {value: 25, status: assumption, note: "The rule is min(25, 65 - average age, remaining lease - 20); applicant ages are not in the personas, so the 25-year cap is used." }
 
 bto_price_discount:
-  value: 0.30
-  status: user-provided     # set to 30% by the user on 2026-10-21 (was a provisional placeholder)
-  note: "BTO flats are priced below resale. HDB has not published prices for the Nov 2026 projects and no BTO price data is in the repo, so this is NOT sourced. BTO price = resale-equivalent benchmark x (1 - this). Varies in reality by town and by Standard/Plus/Prime class. Stage 6 should sweep it; src.household prints each option's break-even discount."
+  value: 0.38
+  status: backtest          # set 2026-11-14 from the discount backtest (user decision: one number plus a band, follow-up step 3)
+  previous: 0.30            # user-provided 2026-10-21, unsourced
+  band: [0.33, 0.41]        # interquartile range of the Standard 4-room discounts in the backtest
+  backtest_n: 26            # Standard 4-room project rows (headline: benchmark confidence high or medium)
+  launches: [2024-10, 2025-02, 2025-07, 2025-10, 2026-02, 2026-06, 2026-11]
+  source: agent_generated/outputs/backtest_report.md
+  note: "BTO price = resale benchmark (lease-matched, town ladder) x (1 - this). Calibrated on HDB's published prices for seven launches: Standard 4-room median 37.6%, IQR 32.9% to 41.0%. Leave-one-launch-out put the implied price inside HDB's range in 47 of 54 4-room rows (the old 30%: 38 of 54). Still an assumption for a project HDB has not priced. Limitations: one number for all classes (Plus and Prime were not discounted more than Standard); the Standard discount drifts about +1 point per launch, confounded with town mix; town effects not modelled. The tool's live rows may use a street step, not the town ladder the discount was measured on."
 
 bto_lease_years: {value: 99, status: assumption, note: "New BTO flats are on 99-year leases (the same assumption as the lease-matched benchmark in comparables.yaml). Used as a new BTO's remaining lease when checking a persona's minimum acceptable lease." }

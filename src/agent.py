@@ -74,12 +74,15 @@ def tool_rank_options(s: Session) -> dict:
             "options": [{"rank": r["rank"], "name": r["display_name"], "meets_must_haves": r["meets_musts"],
                          "why_it_fails": reasons(r, s.persona), "score": _round(r["score"], 3),
                          "criterion_scores": {k: _round(r[f"score_{k}"], 2) for k in ("affordability", "waiting", "region")},
-                         "estimated_price": _round(r["price"]), "price_confidence": r["bench_confidence"],
+                         "estimated_price": _round(r["price"]),
+                         "estimated_price_band": None if not r.get("price_band") else [_round(x) for x in r["price_band"]], "price_confidence": r["bench_confidence"],
                          "price_basis": "resale benchmark less BTO discount" if r["kind"] == "bto" else "resale benchmark",
                          "grants": _round(r["total_grants"]), "cash_needed": _round(r.get("upfront_required")),
                          "monthly_payment": _round(r.get("monthly_payment")), "wait_months": r["wait_months"],
                          "remaining_lease_years": _round(r.get("remaining_lease_years"))} for r in s.ranked()],
-            "bto_discount_assumed": s.bto_discount if s.bto_discount is not None else s.assumptions["bto_price_discount"]["value"]}
+            "bto_discount_assumed": s.bto_discount if s.bto_discount is not None else s.assumptions["bto_price_discount"]["value"],
+            "bto_discount_calibrated_band": s.assumptions["bto_price_discount"].get("band"),
+            "bto_discount_basis": "calibrated on HDB prices from seven past launches; still an assumption until HDB prices this project"}
 
 
 def tool_explain_option(s: Session, option: str) -> dict:

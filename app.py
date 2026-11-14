@@ -90,9 +90,16 @@ with st.sidebar:
     weights = {k: st.slider(k.capitalize(), 0.0, 1.0, float(v), 0.05, key=f"w_{k}") for k, v in SC["weights"].items()}
 
     st.header("Assumptions")
-    disc = st.slider("BTO price discount vs resale-equivalent", 0.0, 0.6, float(A0["bto_price_discount"]["value"]), 0.01, format="%.2f", key="disc")
-    build = st.number_input("BTO build time, launch to key collection (months)", 24, 72,
-                            int(A0["bto_waiting_time"]["months_launch_to_key_collection"]["value"]), key="build")
+    D0 = A0["bto_price_discount"]
+    lo, hi = D0["band"]
+    st.caption(f"BTO prices are assumed **{D0['value']:.0%} below the resale benchmark**, calibrated on HDB's published prices "
+               f"for {len(D0['launches'])} launches ({D0['backtest_n']} Standard 4-room projects; typical range {lo:.0%} to {hi:.0%}).")
+    with st.expander("Advanced: override assumptions"):
+        disc = st.slider("BTO price discount vs resale benchmark", 0.0, 0.6, float(D0["value"]), 0.01, format="%.2f", key="disc",
+                         help=f"Calibrated default {D0['value']:.2f}; backtest interquartile range {lo:.2f} to {hi:.2f}. "
+                              "Changing it is a what-if, not a better estimate.")
+        build = st.number_input("BTO build time, launch to key collection (months)", 24, 72,
+                                int(A0["bto_waiting_time"]["months_launch_to_key_collection"]["value"]), key="build")
 
 if sum(weights.values()) <= 0:
     st.error("Set at least one criterion weight above zero.")
@@ -105,8 +112,11 @@ ranked = score_options(rows, persona, weights, SC, A, CFG)
 w = normalised(weights)
 
 top = ranked[0]
-if top["meets_musts"]:
-    st.success(f"**Recommended: {top['display_name']}**  (score {top['score']:.2f})")
+n_pass = sum(r["meets_musts"] for r in ranked)
+if top["meets_musts"] and n_pass == 1:
+    st.success(f"**The only option that meets your must-haves: {top['display_name']}**  (score {top['score']:.2f})")
+elif top["meets_musts"]:
+    st.success(f"**Recommended: {top['display_name']}**  (score {top['score']:.2f}; {n_pass} options meet your must-haves)")
 else:
     st.warning("**No option meets all of this household's must-haves.** The ranking below is for information only.")
 
@@ -127,11 +137,30 @@ elif st.button("Explain this result"):
         st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
 
 
+def window(r) -> str:
+    """Ladder step and window behind an option's benchmark, e.g. 'town, last 12 months'."""
+    steps = {x["name"]: x for x in CFG["ladder"]}
+    if CFG.get("street_step"):
+        steps[CFG["street_step"]["name"]] = {**CFG["street_step"], "towns": "streets"}
+    st_ = steps.get(r["bench_step"])
+    if st_ is None:
+        return str(r["bench_step"])
+    where = {"same": "town", "neighbours": "town + neighbours", "streets": "nearby streets"}[st_["towns"]]
+    return f"{where}, last {st_['months']} months"
+
+
+def band_text(r) -> str:
+    b = r.get("price_band")
+    return "" if not b else f"{money(b[0])} to {money(b[1])}"
+
+
 def table_rows(rs):
     return pd.DataFrame([{
         "Rank": r["rank"], "Option": r["display_name"], "Score": round(r["score"], 3),
         "Estimated price": "n/a" if r["price"] is None else f"{money(r['price'])} ({r['bench_confidence']} confidence)",
-        "Price basis": (f"resale benchmark less {disc:.0%} BTO discount" if r["kind"] == "bto" else f"resale benchmark ({r['bench_basis']})"),
+        "Price band": band_text(r) if r["kind"] == "bto" else "",
+        "Price basis": (f"resale benchmark ({window(r)}) less {disc:.0%} BTO discount" if r["kind"] == "bto"
+                        else f"resale benchmark ({r['bench_basis']}; {window(r)})"),
         "Grants": money(r["total_grants"]), "Cash needed": money(r.get("upfront_required")),
         "Monthly payment": money(r.get("monthly_payment")), "Wait (months)": r["wait_months"],
         "Remaining lease (yrs)": None if r.get("remaining_lease_years") is None else round(r["remaining_lease_years"]),
@@ -167,8 +196,9 @@ for r in ranked:
         bad = reasons(r, persona)
         st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
         if r["kind"] == "bto":
-            st.write(f"Estimated price = resale-equivalent benchmark {money(r['benchmark_price'])} less a {disc:.0%} assumed BTO discount "
-                     f"(HDB has not published prices). Estimated completion {r['est_completion']}.")
+            st.write(f"Estimated price = resale benchmark {money(r['benchmark_price'])} ({window(r)}) less a {disc:.0%} BTO discount "
+                     f"(HDB has not published prices for this project). Price band at the calibrated {lo:.0%} to {hi:.0%} discount range: "
+                     f"{band_text(r)}. Estimated completion {r['est_completion']}.")
         st.write(f"Benchmark ({r['bench_basis']}): n = {r['bench_n']}, ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
         if r.get("loan") is not None:
             st.write(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}); "
@@ -178,6 +208,9 @@ for r in ranked:
 st.subheader("Limits to keep in mind")
 st.markdown(
     "- Prices are **resale-equivalent market benchmarks**, not predicted values. BTO prices are **assumed** (a discount off the benchmark) until HDB publishes them.\n"
+    "- The BTO discount was calibrated on seven past launches against a town-wide benchmark. It is one number for all project classes: "
+    "Plus and Prime projects were not discounted more than Standard ones, the discount has drifted up about 1 point per launch, "
+    "and it varies by town. The price band shows the typical range.\n"
     "- Not modelled: the flat's value at MOP (when it can first be resold) and the option to wait for the next launch.\n"
     "- The benchmark does not control for flat model; older towns may mix very different flat types.\n"
     "- Grant, ceiling and loan figures come from `config/assumptions.yaml`; some are still unverified (see the grant verification note).\n"

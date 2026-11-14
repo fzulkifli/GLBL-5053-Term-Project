@@ -4,8 +4,8 @@ For one persona it builds one row per option: each BTO project row of the person
 "Buy resale now" row. Price is a resale-equivalent benchmark (never a predicted BTO price; HDB has not published
 one). Grants, loan, upfront cash and the monthly-repayment check follow from it. No scoring here (stage 5).
 
-BTO price = resale-equivalent benchmark x (1 - bto_price_discount). The discount is a stated assumption (HDB has
-not published prices); `breakeven_discount` shows how large it must be for an option to become affordable.
+BTO price = resale-equivalent benchmark x (1 - bto_price_discount). The discount is calibrated on seven past
+launches (config `band` gives the price band) but remains an assumption for a project HDB has not priced; `breakeven_discount` shows how large it must be for an option to become affordable.
 
 Simplifications (see assumptions.yaml): grants count toward the down payment, so loan = min(LTV*price, price - grants)
 and the loan is also capped at what the monthly-repayment limit (MSR) allows; savings must cover the rest
@@ -122,6 +122,7 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
         est = p["est_completion"] or add_months(p["launch"], default_wait)
         wait = (pd.Period(est, "M") - pd.Period(p["launch"], "M")).n
         price = None if b.median is None else b.median * (1 - disc)
+        band = a["bto_price_discount"].get("band")
         rows.append(evaluate_option(persona, f"BTO {p['project_id']} {p['town'].title()} {p['flat_type']}", "bto",
                                     price, a, wait, town=p["town"], est_completion=est, benchmark_price=b.median,
                                     bto_discount=disc, display_name=(
@@ -130,6 +131,7 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
                                     remaining_lease_years=a["bto_lease_years"]["value"],
                                     bench_n=b.n, bench_step=b.step, bench_confidence=b.confidence,
                                     bench_basis="lease-matched"))
+        rows[-1]["price_band"] = None if price is None or not band else (b.median * (1 - band[1]), b.median * (1 - band[0]))
     area = area_by_type.get(persona["flat_type"])
     pair = bench_fn(resales, persona["preferred_town"], persona["flat_type"], area, cfg)
     min_years = pair.lease_matched.min_remaining_lease_years

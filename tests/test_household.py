@@ -55,3 +55,16 @@ def test_resale_gets_cpf_grant_and_wait_limit_applies():
     assert r["total_grants"] == 80000 and r["ehg"] == 0
     assert not h.evaluate_option(P2, "z", "bto", 500000, A, 48)["wait_ok"]
     assert h.evaluate_option(P2, "z", "resale", None, A, 0).get("loan") is None   # no benchmark: no invented numbers
+
+
+def test_bto_price_band_uses_calibrated_discount_band():
+    """AI-generated 2026-11-14: the band is benchmark x (1 - band_hi) to benchmark x (1 - band_lo); resale rows have none."""
+    a = h.load_yaml("assumptions.yaml")
+    lo, hi = a["bto_price_discount"]["band"]
+    p1 = next(p for p in h.load_yaml("personas.yaml")["personas"] if p["id"] == "P1")
+    for r in h.evaluate_persona(p1, a=a):
+        if r["kind"] == "bto" and r["price"] is not None:
+            assert r["price_band"] == pytest.approx((r["benchmark_price"] * (1 - hi), r["benchmark_price"] * (1 - lo)))
+            assert r["price_band"][0] <= r["price"] <= r["price_band"][1]
+        elif r["kind"] == "resale":
+            assert "price_band" not in r

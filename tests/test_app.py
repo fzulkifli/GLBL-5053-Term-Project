@@ -56,3 +56,14 @@ def test_impossible_musts_warns():
     at = run()
     at.sidebar.number_input[1].set_value(0).run()          # savings 0: nothing is affordable
     assert not at.exception and at.warning
+
+
+def test_discount_default_is_calibrated_value_and_band_shown():
+    import yaml
+    d = yaml.safe_load(open(Path(APP).parent / "config" / "assumptions.yaml"))["bto_price_discount"]
+    at = run()
+    assert at.slider(key="disc").value == d["value"]
+    table = at.dataframe[0].value
+    assert "Price band" in table.columns and "$" in table.loc[0, "Price band"]
+    assert "last 12 months" in table.loc[0, "Price basis"]
+    assert "only option" in at.success[0].value          # P1: exactly one option passes

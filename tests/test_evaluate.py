@@ -6,7 +6,7 @@ import pytest
 from src import agent, evaluate as ev, llm
 from tests.test_agent import final, tool_call
 
-P1_OK = "Sembawang BTO (4-room) ranks first. Estimated price $455,000, cash needed $63,750, 42 months wait."
+P1_OK = "Sembawang BTO (4-room) ranks first. Estimated price $403,000, cash needed $50,750, 42 months wait."
 P1_BAD = "Sembawang resale now, older / all leases (4-room) is best, leaving $30,821 in savings."
 
 
@@ -36,7 +36,7 @@ def test_first_named_uses_earliest_mention(p1):
 def test_baseline_prompt_has_facts_and_names_but_no_tool_numbers(p1):
     msgs = ev.baseline_prompt(p1[1], "Q?")
     user = msgs[1]["content"]
-    assert "6,000" in user and "Sembawang BTO (4-room)" in user and "455" not in user   # no benchmark price leaks in
+    assert "6,000" in user and "Sembawang BTO (4-room)" in user and "403" not in user   # no benchmark price leaks in
 
 
 def test_summarise_rates():
