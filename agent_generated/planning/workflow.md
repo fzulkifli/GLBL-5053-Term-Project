@@ -1,6 +1,6 @@
 # Prototype Workflow
 
-> **Provenance:** AI-generated (Claude Code, 2026-10-20). Derived from [proposal.md](proposal.md) and [../notes_human/interview_notes_raw.md](../notes_human/interview_notes_raw.md). Revised 2026-10-20 after the user's review comments; open decisions are listed in section 6.
+> **Provenance:** AI-generated (Claude Code, 2026-10-20). Derived from [proposal.md](proposal.md) and [../notes_human/interview_notes_raw.md](../../notes_human/interview_notes_raw.md). Revised 2026-10-20 after the user's review comments; open decisions are listed in section 6.
 
 One page describing how the prototype works end to end, so each stage can be built against a known interface.
 

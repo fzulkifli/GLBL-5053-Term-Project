@@ -16,7 +16,7 @@ from src.household import ROOT, evaluate_persona, load_yaml
 from src.scoring import normalised, score_options
 
 NO_PASS = "no option meets the must-haves"
-REPORT_PATH = ROOT / "agent_generated" / "sensitivity_report.md"
+REPORT_PATH = ROOT / "agent_generated" / "outputs" / "sensitivity_report.md"
 
 
 @dataclass

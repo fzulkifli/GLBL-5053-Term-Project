@@ -1,6 +1,6 @@
 # Proposal: BTO Decision Support (Prototype)
 
-> **Provenance:** AI-generated (Claude Code, 2026-10-20). Derived from [../notes_human/interview_notes_raw.md](../notes_human/interview_notes_raw.md) and [research_notes.md](research_notes.md). Not yet reviewed by the user.
+> **Provenance:** AI-generated (Claude Code, 2026-10-20). Derived from [../notes_human/interview_notes_raw.md](../../notes_human/interview_notes_raw.md) and [research_notes.md](research_notes.md). Not yet reviewed by the user.
 
 Solo project, under 4 weeks. Deliverables: working Streamlit demo and a presentation.
 

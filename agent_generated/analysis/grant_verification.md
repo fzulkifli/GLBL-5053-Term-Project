@@ -1,6 +1,6 @@
 # Grant, income-ceiling and loan verification
 
-> **Provenance:** AI-generated (Claude Code), 2026-10-21. Derives from official pages and PDFs saved unmodified in `raw_materials/official_grants_2026-10-21/` (hashes in [../PROVENANCE.md](../PROVENANCE.md)). The machine-readable values are in [../config/assumptions.yaml](../config/assumptions.yaml). PDF text was extracted with `pypdf`; web pages were read through a fetch tool that summarises, so figures from pages (not PDFs) are only as good as that reading. Please spot-check the ones that drive results.
+> **Provenance:** AI-generated (Claude Code), 2026-10-21. Derives from official pages and PDFs saved unmodified in `raw_materials/official_grants_2026-10-21/` (hashes in [../PROVENANCE.md](../../PROVENANCE.md)). The machine-readable values are in [../config/assumptions.yaml](../../config/assumptions.yaml). PDF text was extracted with `pypdf`; web pages were read through a fetch tool that summarises, so figures from pages (not PDFs) are only as good as that reading. Please spot-check the ones that drive results.
 
 ## The conflicts in the earlier notes are resolved
 | Earlier conflict | Answer | Why |

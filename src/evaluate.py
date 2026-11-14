@@ -24,8 +24,8 @@ from src.household import ROOT, evaluate_persona, load_yaml
 from src.llm import BudgetExceeded, LLMClient, load_config as load_llm_config
 from src.scoring import score_options
 
-RUNS_PATH = ROOT / "agent_generated" / "evaluation_runs.jsonl"
-REPORT_PATH = ROOT / "agent_generated" / "evaluation_report.md"
+RUNS_PATH = ROOT / "agent_generated" / "outputs" / "evaluation_runs.jsonl"
+REPORT_PATH = ROOT / "agent_generated" / "outputs" / "evaluation_report.md"
 
 # The stage 8 prompt, frozen here so the stage 9 prompt change can be measured against it.
 PROMPT_V8 = """You explain the output of a BTO decision-support tool for one Singapore household. You do not calculate.
@@ -174,7 +174,7 @@ def pct(x):
 
 def write_report(cfg: dict, summary: list[dict], stab: dict, spent: float, runs: int, path: Path = REPORT_PATH) -> None:
     L = ["# Stage 10 evaluation report", "",
-         f"AI-generated (Claude Code), {time.strftime('%Y-%m-%d')}. Produced by `python -m src.evaluate`; raw per-run results in `agent_generated/evaluation_runs.jsonl`. "
+         f"AI-generated (Claude Code), {time.strftime('%Y-%m-%d')}. Produced by `python -m src.evaluate`; raw per-run results in `agent_generated/outputs/evaluation_runs.jsonl`. "
          "Not reviewed by the user. Judged against deterministic tool output only; no LLM grades another LLM.", "",
          f"Setup: personas {', '.join(cfg['personas'])}, {runs} runs per (model, persona, condition), temperature {cfg['temperature']}, question \"{cfg['question']}\". "
          f"Total LLM spend in the usage log so far: ${spent:.4f} (ceiling $2.00).", "",

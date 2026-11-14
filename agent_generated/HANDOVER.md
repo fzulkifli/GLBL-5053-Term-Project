@@ -41,7 +41,7 @@ Recorded at the user's request; the reasons are the user's account. Session 1 (2
 - **"Buy resale now" is a benchmark, not a flat:** the preferred town, the persona's flat type, the BTO's assumed floor area, no street filter, shown twice (lease > 80 years; all leases). It always sits in the preferred town, so it always scores 1.0 on region (a tilt toward resale). The persona's minimum lease filters options but never changes which comparables are chosen.
 - Street-level matching: `bto_projects.csv` `nearby_streets`: BDK01 = BEDOK STH RD; UPPER EAST COAST RD (the latter has zero resale rows; Bayshore streets also zero), SBW01 = ADMIRALTY DR; ADMIRALTY LINK. Street step needs >= 30 sales else the town ladder runs.
 
-## Results at defaults (see `agent_generated/sensitivity_report.md`)
+## Results at defaults (see `agent_generated/outputs/sensitivity_report.md`)
 P1 recommends the Sembawang BTO (0.52), robust to build time, rate, lease threshold and weights; flips if the discount < ~8%, savings < ~$50K, or minimum lease <= 90. P2 recommends older Bedok resale (0.68); flips to the Sembawang BTO only if the loan rate > ~3.4% or the affordability weight > ~0.87.
 
 ## Session 5 (2026-11-14) changes, read before the sections above
@@ -51,7 +51,7 @@ P1 recommends the Sembawang BTO (0.52), robust to build time, rate, lease thresh
 - Next: plan step 3 (download past HDB launch annexes into `raw_materials/hdb_bto_annexes/`), then step 4 (transcribe) and step 5 (backtest).
 
 ## Open threads (what needs the user)
-1. **Fable planning session (next step, user's plan 2026-11-14).** The user has Claude Fable credits expiring around 2026-11-17. Prompt saved in `agent_generated/fable_prompt.md` (run in a fresh session). Fable is to write `agent_generated/fable_plan.md`: a backtest design to replace the 30% with an empirical discount from past launches, a critic review, and a slide storyline. Then a cheaper model carries out the plan step by step. If `fable_plan.md` exists, read it before doing anything else.
+1. **Fable planning session (next step, user's plan 2026-11-14).** The user has Claude Fable credits expiring around 2026-11-17. Prompt saved in `agent_generated/planning/fable_prompt.md` (run in a fresh session). Fable is to write `agent_generated/planning/fable_plan.md`: a backtest design to replace the 30% with an empirical discount from past launches, a critic review, and a slide storyline. Then a cheaper model carries out the plan step by step. If `fable_plan.md` exists, read it before doing anything else.
 2. **Decisions from the discount validation (unanswered):** (a) confirm the project mapping inferred from unit counts: BDK01 = Bayshore Oasis (Plus, 38 months), SBW01 = Sembawang Anchor (Standard, 34 months); if confirmed, fill `classification` and waiting time in `bto_projects.csv`; (b) whether to switch to HDB's published price ranges for these projects, which changes the framing; (c) whether to backtest earlier launches (now the planned Fable task).
 3. **Push to GitHub.** Claude commits locally only. `origin` (https://github.com/fzulkifli/GLBL-5053-Term-Project, private) is many commits behind. Run `git push`. Never commit `.env`.
 4. **Presentation:** not started; a deliverable. Use the failure log, evaluation findings and discount validation.
@@ -64,7 +64,7 @@ P1 recommends the Sembawang BTO (0.52), robust to build time, rate, lease thresh
 ## Next steps
 1. Run the Fable planning prompt; then carry out `fable_plan.md` one step at a time (backtest first).
 2. Presentation, with a limitations slide drawn from `failure_log.md` and `evaluation_findings.md`.
-3. Update `agent_generated/tool_overview.svg` and `.png` to show stages 9 and 10.
+3. Update `agent_generated/diagrams/tool_overview.svg` and `.png` to show stages 9 and 10.
 4. Update `progress_log.md` for the professor at each milestone.
 5. Keep adding to `failure_log.md` whenever something breaks or a limit is found.
 
@@ -92,7 +92,7 @@ Two more personas; more BTO projects (add rows to the CSV); coordinate-based mat
 - Code: `src/` (`clean.py`, `comparables.py`, `benchmark.py`, `household.py`, `scoring.py`, `sensitivity.py`, `llm.py`, `agent.py`, `guardrails.py`, `evaluate.py`; `ingest.py` unused), `app.py`, tests in `tests/`.
 - Config: `config/` (`comparables.yaml`, `assumptions.yaml`, `scoring.yaml`, `personas.yaml`, `llm.yaml`, `evaluation.yaml`).
 - Data: `raw_materials/` (frozen, read-only, hashes in PROVENANCE.md), `data/processed/resales.csv` (78,158 rows), `logs/provenance.jsonl`. `data/llm_cache/` and `logs/llm_usage.jsonl` hold all live LLM responses and spend. `raw_materials/hdb_nov2026_bto_annex_a.pdf` is HDB's Nov 2026 price annex.
-- Notes and outputs: `agent_generated/` (proposal, workflow, research, cleaning report, grant verification, `bto_projects.csv` and review notes, sensitivity report, overview diagram, progress log).
+- Notes and outputs: `agent_generated/`, split into subfolders on 2026-11-14: `planning/` (proposal, workflow, research notes, `fable_prompt.md`, `fable_plan.md`), `curated_data/` (`bto_projects.csv` and review notes, Nov 2026 price transcription; backtest CSVs go here), `analysis/` (discount validation, grant verification, evaluation findings), `records/` (failure log, progress log), `outputs/` (script-written reports: cleaning, sensitivity, evaluation), `diagrams/`, `archive/` (old dated handovers). This file stays at the top.
 - Commands: see CLAUDE.md. App: `.venv/bin/streamlit run app.py` (local only, http://localhost:8501).
 - `pypdf` is NOT in `.venv` (import fails). The HDB annex PDF was read with a throwaway venv in the session scratchpad. Install it in a scratch venv again if more annexes need reading, or ask the user before adding it to `.venv`.
 

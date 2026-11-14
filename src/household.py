@@ -21,7 +21,7 @@ from src.benchmark import benchmark
 from src.comparables import load_resales
 
 ROOT = Path(__file__).resolve().parent.parent
-PROJECTS_PATH = ROOT / "agent_generated" / "bto_projects.csv"
+PROJECTS_PATH = ROOT / "agent_generated" / "curated_data" / "bto_projects.csv"
 
 
 def load_yaml(name: str) -> dict:

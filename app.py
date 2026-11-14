@@ -184,5 +184,5 @@ st.markdown(
     "- Remaining lease is the median of each option's comparables, not a per-flat check."
 )
 with st.expander("Sensitivity: where the recommendation would change (default settings)"):
-    report = ROOT / "agent_generated" / "sensitivity_report.md"
+    report = ROOT / "agent_generated" / "outputs" / "sensitivity_report.md"
     st.markdown(report.read_text() if report.exists() else "Run `python -m src.sensitivity` to generate the report.")

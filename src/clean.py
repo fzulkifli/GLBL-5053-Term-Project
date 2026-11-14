@@ -6,7 +6,7 @@ and standardises fields, flags exact duplicates, and logs every excluded row.
 Outputs:
   data/processed/resales.csv       cleaned rows
   data/processed/exclusions.csv    rows that failed validation, with a reason
-  agent_generated/cleaning_report.md
+  agent_generated/outputs/cleaning_report.md
   logs/provenance.jsonl            one appended line with row counts and SHA-256
 
 Usage: .venv/bin/python -m src.clean
@@ -25,7 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 RAW_PATH = ROOT / "raw_materials" / "ResaleflatpricesbasedonregistrationdatefromJan2017onwards.csv"
 OUT_DIR = ROOT / "data" / "processed"
-REPORT_PATH = ROOT / "agent_generated" / "cleaning_report.md"
+REPORT_PATH = ROOT / "agent_generated" / "outputs" / "cleaning_report.md"
 LOG_PATH = ROOT / "logs" / "provenance.jsonl"
 
 WINDOW_MONTHS = 36  # decided by the user 2026-10-20: last 3 years, ending at the latest month in the file

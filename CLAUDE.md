@@ -8,7 +8,7 @@ Read [agent_generated/HANDOVER.md](agent_generated/HANDOVER.md) for current stat
 ## Provenance rules (see [PROVENANCE.md](PROVENANCE.md))
 - Never edit anything in `notes_human/`. Those are the user's notes. Append only if asked, and label what you added.
 - Save downloaded or copied source material in `raw_materials/` only, unmodified, and register it (URL, date, SHA-256) in PROVENANCE.md. Never overwrite a raw file.
-- Put everything you write (research, proposals, curated, augmented or synthetic data) in `agent_generated/`, with a header stating it is AI-generated, the date, and what it derives from. Keep synthetic data clearly separate from real data.
+- Put everything you write (research, proposals, curated, augmented or synthetic data) in `agent_generated/` (subfolders: `planning/`, `curated_data/`, `analysis/`, `records/`, `outputs/` for script-written reports, `diagrams/`, `archive/`; `HANDOVER.md` stays at the top), with a header stating it is AI-generated, the date, and what it derives from. Keep synthetic data clearly separate from real data.
 - To have your file reviewed in detail, the user copies it to `review/` and adds comments in [brackets]. Read the copy, then update the original in `agent_generated/` and log it in PROVENANCE.md.
 - Update PROVENANCE.md whenever a file is added, moved or derived.
 
@@ -41,7 +41,7 @@ Work in this order:
 Do NOT start the next stage until the current stage has been tested and the user has confirmed the checkpoint. Say which stage you are on and what verification passed.
 
 ## Decisions (from interview, see [notes_human/interview_notes_raw.md](notes_human/interview_notes_raw.md))
-- Solo, under 4 weeks. Deliverables: working demo + presentation. Plan: [agent_generated/proposal.md](agent_generated/proposal.md). Sources and caveats: [agent_generated/research_notes.md](agent_generated/research_notes.md).
+- Solo, under 4 weeks. Deliverables: working demo + presentation. Plan: [agent_generated/planning/proposal.md](agent_generated/planning/proposal.md). Sources and caveats: [agent_generated/planning/research_notes.md](agent_generated/planning/research_notes.md).
 - Stack: Python + Streamlit, pytest for tests.
 - LLM: via OpenRouter (OpenAI-compatible endpoint). Key lives in a gitignored `.env`; never write it into any tracked file or note.
 - Budget: keep total LLM spend between $1 and $3. Cache every LLM response, log token usage, and stop at a hard $2 ceiling in code.
@@ -56,11 +56,11 @@ Do NOT start the next stage until the current stage has been tested and the user
 - Clean data (stage 1): `.venv/bin/python -m src.clean` (reads the frozen raw CSV, writes `data/processed/`). Backtest history: `--window-months 120 --tag full` writes `resales_full.csv` beside it
 - Tests: `.venv/bin/python -m pytest tests -q`
 - Comparables (stage 2): `from src.comparables import load_resales, select_comparables` (parameters in `config/comparables.yaml`)
-- Evaluation (stage 10): `.venv/bin/python -m src.evaluate [--estimate | --rescore | --only baseline]` (calls live models, cached, $2 ceiling; writes `agent_generated/evaluation_report.md`)
+- Evaluation (stage 10): `.venv/bin/python -m src.evaluate [--estimate | --rescore | --only baseline]` (calls live models, cached, $2 ceiling; writes `agent_generated/outputs/evaluation_report.md`)
 - Guardrails (stage 9): `src/guardrails.py`, `guarded_run` wraps the agent (used by the CLI and app); checks every number in the answer against tool output
 - Agent (stage 8): `.venv/bin/python -m src.agent --persona P1 --question "..."` (needs `OPENROUTER_API_KEY` in `.env`; cached; $2 ceiling)
 - UI (stage 7): `.venv/bin/streamlit run app.py`
-- Sensitivity (stage 6): `.venv/bin/python -m src.sensitivity` (writes `agent_generated/sensitivity_report.md`)
+- Sensitivity (stage 6): `.venv/bin/python -m src.sensitivity` (writes `agent_generated/outputs/sensitivity_report.md`)
 - Scoring (stage 5): `.venv/bin/python -m src.scoring [--affordability W] [--waiting W] [--region W]` (default weights in `config/scoring.yaml`; unset ones keep the default, all are normalised)
 - Household economics (stage 4): `.venv/bin/python -m src.household` (personas in `config/personas.yaml`)
 - Benchmark (stage 3): `from src.benchmark import benchmark` returns the all-leases and lease-matched summaries side by side

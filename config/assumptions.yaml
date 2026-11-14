@@ -1,5 +1,5 @@
 # AI-generated 2026-10-21 (Claude Code), revised the same day after user review. Grant, income-ceiling and loan
-# figures for stage 4 (household economics). Narrative: agent_generated/grant_verification.md
+# figures for stage 4 (household economics). Narrative: agent_generated/analysis/grant_verification.md
 #
 # Rules: every figure names a source id from `sources` below (official HDB, CPF or MND pages only; no blogs and no
 # MAS or other pages). Logic must read these values and never hard-code them.

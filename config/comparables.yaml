@@ -1,5 +1,5 @@
 # AI-generated 2026-10-20 (Claude Code). Stage 2 parameters for src/comparables.py.
-# Derived from: agent_generated/research_notes.md (comparable method: same flat type,
+# Derived from: agent_generated/planning/research_notes.md (comparable method: same flat type,
 # same or nearby town, recent window, similar floor area; widen in explicit steps).
 # The numbers below are PROPOSED defaults, not sourced facts. Pending user review.
 
@@ -22,7 +22,7 @@ ladder:
   - {name: "any-area", months: 36, area_tolerance: null, towns: same,       confidence: medium}
   - {name: "nearby",   months: 36, area_tolerance: 0.15, towns: neighbours, confidence: low}
 
-# Street-level step, tried BEFORE the ladder only when a project lists nearby_streets (agent_generated/bto_projects.csv).
+# Street-level step, tried BEFORE the ladder only when a project lists nearby_streets (agent_generated/curated_data/bto_projects.csv).
 # Same town, resale sales on those exact street names only. PROPOSED defaults (added 2026-10-21); falls back to the ladder.
 # months changed 36 -> 12 by the user on 2026-11-14 (fable_plan.md critic point 2): with 36 months the BTO row was priced
 # from an older window than the 12-month "tight" step used for the resale-now row, which inflated the BTO's apparent saving.

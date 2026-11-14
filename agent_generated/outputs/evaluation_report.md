@@ -1,6 +1,6 @@
 # Stage 10 evaluation report
 
-AI-generated (Claude Code), 2026-11-09. Produced by `python -m src.evaluate`; raw per-run results in `agent_generated/evaluation_runs.jsonl`. Not reviewed by the user. Judged against deterministic tool output only; no LLM grades another LLM.
+AI-generated (Claude Code), 2026-11-09. Produced by `python -m src.evaluate`; raw per-run results in `agent_generated/outputs/evaluation_runs.jsonl`. Not reviewed by the user. Judged against deterministic tool output only; no LLM grades another LLM.
 
 Setup: personas P1, P2, 5 runs per (model, persona, condition), temperature 0.7, question "Which option fits this household best, and why?". Total LLM spend in the usage log so far: $0.5436 (ceiling $2.00).
 
