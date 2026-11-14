@@ -24,11 +24,11 @@ Done this session (all committed locally, 107 tests pass):
 - **Follow-up step 6 done (2026-11-14):** `scripts/stress_test.py` (`.venv/bin/python -m scripts.stress_test`) and `analysis/stress_test_2026-11.md`. 13 pass, 2 partial (S2 no CPF lease warning; S8 no note that the only passing option is in another town), 2 defects fixed (S7 Tengah missing from the app's town list; S14 price-band column label). Open cosmetic: "Cash needed" not labelled as break-even savings; the AI explainer uses internal option names, the app table plain ones.
 - **Pending for the logs (user said 2026-11-14: update progress and failure logs only when told):** progress log for steps 5 and 6; failure-log entries for S7, S14 (fixed), S2, S8 (open) and the name mismatch.
 
-**Next:** the user tests the UI (`.venv/bin/streamlit run app.py`). Open decisions: applicant-age/CPF lease warning (needs 20 min of user time on the CPF page) or state as a limitation; confirm the four weight presets; est_completion from the annex (38 and 34 months). Step 7 (presentation) on hold; step 8 (wrap-up, push) after it.
+**Next:** the user tests the UI (`.venv/bin/streamlit run app.py`). Open decisions: applicant-age/CPF lease warning (needs 20 min of user time on the CPF page) or state as a limitation; confirm the four weight presets. Step 7 (presentation) on hold; step 8 (wrap-up, push) after it.
 
 Waiting on the user:
 1. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
-2. ~~Project mapping~~ **confirmed by the user 2026-11-14** (BDK01 = Bayshore Oasis, Plus; SBW01 = Sembawang Anchor, Standard). `classification` filled in `bto_projects.csv`; Plus/Prime restriction note shows in the app's option details. Still open: set `est_completion` from the annex (launch + 38 / 34 months instead of the 42-month default); this changes waiting scores, so ask first.
+2. ~~Project mapping~~ **confirmed by the user 2026-11-14** (BDK01 = Bayshore Oasis, Plus; SBW01 = Sembawang Anchor, Standard). `classification` filled in `bto_projects.csv`; Plus/Prime restriction note shows in the app's option details. `est_completion` set 2026-11-14 with the user's OK: BDK01 2030-01 (38 months), SBW01 2029-09 (34 months), from the Nov 2026 annex. Rankings unchanged; P1 score 0.511 -> 0.551; P2's affordability-weight flip 0.88 -> 0.87. The 42-month build time (app input and sensitivity sweep) now applies only to projects without an HDB estimate, so the sensitivity build-time row no longer moves these two projects.
 4. Later decisions are listed in `fable_followup.md` section 7.
 
 Session practice: the user's credits are limited and Claude cannot see usage, so update this section and the progress log at the end of every step, not only at session end.
@@ -63,7 +63,7 @@ Recorded at the user's request; the reasons are the user's account. Session 1 (2
 
 ## Key decisions and assumptions (all in config files, each with a status)
 - **BTO price = lease-matched benchmark x (1 - 0.38)** since 2026-11-14 (backtest, band 0.33 to 0.41; see START HERE). Before that: 0.30, user-provided (`config/assumptions.yaml` `bto_price_discount`). P1's BTO recommendation holds down to about an 8% discount. **Checked 2026-11-09 against HDB's published Nov 2026 prices** (`discount_validation.md`): the model's 4-room estimates sit inside every published range for both towns; the real discount against the model's benchmark is about 31% to 36%, so 30% is slightly conservative. One launch only.
-- **BTO build time 42 months from launch** (user-provided), so est. completion 2030-05 for every row. `est_completion` is blank in the CSV (HDB has not published it).
+- **BTO build time 42 months from launch** (user-provided), used only when `est_completion` is blank; since 2026-11-14 both projects carry HDB's annex estimate (BDK01 2030-01, SBW01 2029-09).
 - **Loan model:** grants count toward the down payment; loan = least of 75% LTV, price minus grants, and the 30%-of-income repayment cap; savings cover the rest; 25-year tenure (personas have no ages).
 - **Floor areas (assumed, not HDB figures):** 2 ROOM 41, 3 ROOM 65, 4 ROOM 93, 5 ROOM 110 sqm.
 - **Scoring defaults (proposed, adjustable):** weights affordability 0.4, waiting 0.3, region 0.3 (normalised); waiting score 0 at 60 months; region 1 / 0.5 neighbour / 0. `config/scoring.yaml`.

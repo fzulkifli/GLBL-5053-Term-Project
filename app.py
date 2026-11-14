@@ -140,7 +140,7 @@ with st.sidebar:
         disc = st.slider("BTO price discount vs typical resale price", 0.0, 0.6, float(D0["value"]), 0.01, format="%.2f", key="disc",
                          help=f"Calibrated default {D0['value']:.2f}; backtest interquartile range {lo:.2f} to {hi:.2f}. "
                               "Changing it is a what-if, not a better estimate.")
-        build = st.number_input("BTO build time, launch to key collection (months)", 24, 72,
+        build = st.number_input("BTO build time for projects without an HDB estimate (months)", 24, 72,
                                 int(A0["bto_waiting_time"]["months_launch_to_key_collection"]["value"]), key="build")
 
 if sum(weights.values()) <= 0:

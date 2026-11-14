@@ -31,7 +31,7 @@ Default top option: **Resale: older / all leases (Bedok)**
 | HDB loan interest rate (p.a.) | 2.6% | no | 3.3% to 3.4%: Resale: older / all leases (Bedok) to BTO SBW01 Sembawang |
 | Lease-matched benchmark threshold (years) | 80 | yes, no flips | none |
 | Household savings ($) | $80,000 | no | $45,000 to $50,000: no option meets the must-haves to Resale: older / all leases (Bedok) |
-| Weight on affordability (others rescaled in proportion) | 0.40 | no | 0.88 to 0.89: Resale: older / all leases (Bedok) to BTO SBW01 Sembawang |
+| Weight on affordability (others rescaled in proportion) | 0.40 | no | 0.87 to 0.88: Resale: older / all leases (Bedok) to BTO SBW01 Sembawang |
 | Weight on waiting (others rescaled in proportion) | 0.30 | yes, no flips | none |
 | Weight on region (others rescaled in proportion) | 0.30 | yes, no flips | none |
 

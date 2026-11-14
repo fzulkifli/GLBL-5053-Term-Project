@@ -6,7 +6,7 @@ import pytest
 from src import agent, evaluate as ev, llm
 from tests.test_agent import final, tool_call
 
-P1_OK = "Sembawang BTO (4-room) ranks first. Estimated price $403,000, cash needed $50,750, 42 months wait."
+P1_OK = "Sembawang BTO (4-room) ranks first. Estimated price $403,000, cash needed $50,750, 34 months wait."
 P1_BAD = "Sembawang resale now, older / all leases (4-room) is best, leaving $30,821 in savings."
 
 
