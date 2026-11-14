@@ -15,10 +15,10 @@ Done this session (all committed locally, 93 tests pass):
 **User spot-checked the transcription on 2026-11-14: the three sample rows match the annex PDFs. Next action: follow-up step 2 (leave-one-launch-out backtest, `src/backtest.py`).**
 
 Waiting on the user:
-2. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
-3. Confirm the project mapping BDK01 = Bayshore Oasis, SBW01 = Sembawang Anchor (needed in step 4, not for the backtest).
-4. Accept leave-one-launch-out as the primary test (Fable's recommendation), or say otherwise.
-5. Later decisions are listed in `fable_followup.md` section 7.
+1. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
+2. Confirm the project mapping BDK01 = Bayshore Oasis, SBW01 = Sembawang Anchor (needed in step 4, not for the backtest).
+3. Accept leave-one-launch-out as the primary test (Fable's recommendation), or say otherwise.
+4. Later decisions are listed in `fable_followup.md` section 7.
 
 Session practice: the user's credits are limited and Claude cannot see usage, so update this section and the progress log at the end of every step, not only at session end.
 
