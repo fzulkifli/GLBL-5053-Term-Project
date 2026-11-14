@@ -75,10 +75,18 @@ LAUNCHES = {  # launch -> (text file, source pdf, [(project, distinctive token i
         ("Toa Payoh Hillside", "Hillside", "TOA PAYOH", "inferred: name; same town list")]),
 }
 
-FLAT = r"(3-room|4-room|5-room)"
+FLAT = r"(2-room\s*Flexi|3-room|4-room|5-room|3Gen)"
+COMP_FLAT = r"(2-room\s*Fl\s*exi|3-room|4-room|5-room)"
 AREA = r"(\d+(?:\s*-\s*\d+)?)"
 MONEY = r"\$([\d,]+)\s*-\s*\$([\d,]+)"
 num = lambda s: int(s.replace(",", ""))
+
+
+def flat_norm(s):
+    s = " ".join(s.split())
+    if s.startswith("2"):
+        return "2 ROOM"
+    return "3GEN" if s == "3Gen" else s.upper().replace("-", " ")
 
 
 def supply_section(text):
@@ -91,7 +99,8 @@ def join_split_rows(lines):
     out = []
     for l in lines:
         s = l.strip()
-        if out and s.startswith("(with balcony)"):
+        if out and (s.startswith("(with balcony)") or (s.startswith("Flexi") and out[-1].endswith("2-room"))
+                    or (re.fullmatch(r"\d.*\$[\d,]+\s*-\s*\$[\d,]+", s) and re.search(r"Flexi\s+\d+$", out[-1]))):
             out[-1] = out[-1] + " " + s
         else:
             out.append(s)
@@ -111,7 +120,8 @@ def parse_supply(text, projects):
         m = re.search(FLAT + r"\s*(\(with balcony\))?\s+" + AREA + r"\s+" + AREA + r"\s+(\d+)\s+" + MONEY, line)
         if m and cur:
             rows.append(dict(project=cur[0], town_in_data=cur[2], town_basis=cur[3], classification=cls,
-                             flat_type=m.group(1).upper().replace("-", " "), variant="balcony" if m.group(2) else "",
+                             flat_type=flat_norm(m.group(1)), variant=("balcony" if m.group(2) else
+                                 ("flexi_type1" if int(m.group(3).split("-")[0]) <= 42 else "flexi_type2") if m.group(1).startswith("2") else ""),
                              est_floor_area_sqm=m.group(3).replace(" ", ""), internal_floor_area_sqm=m.group(4).replace(" ", ""),
                              units=int(m.group(5)), bto_low=num(m.group(6)), bto_high=num(m.group(7))))
     missing = [p[0] for p in order[pos:]]
@@ -142,8 +152,8 @@ def parse_comparables(text):
         name = title.group(1).strip()
         lease = re.search(r"about (\d+)(?:\s*(?:to|-)\s*(\d+))?\s*years", part)
         lease_txt = "" if not lease else (lease.group(1) + ("-" + lease.group(2) if lease.group(2) else ""))
-        for m in re.finditer(FLAT + r"\s*(?:\(with balcony\))?\s*" + MONEY + r"\s*\^?\s*\(([\d\s\-–sqm]+)\)\s*(-(?!\s*\$)|" + MONEY + r")", part):
-            key = (name, m.group(1).upper().replace("-", " "), num(m.group(2)), num(m.group(3)))
+        for m in re.finditer(COMP_FLAT + r"\s*(?:\(with balcony\))?\s*" + MONEY + r"\s*\^?\s*\(([\d\s\-–sqm]+)\)\s*(-(?!\s*\$)|" + MONEY + r")", part):
+            key = (name, flat_norm(m.group(1).replace("Fl exi", "Flexi")), num(m.group(2)), num(m.group(3)))
             rl = (num(m.group(6)), num(m.group(7))) if m.group(6) else (None, None)
             out[key] = (*rl, " ".join(m.group(4).split()), lease_txt)
     return out
@@ -156,13 +166,21 @@ def main(text_dir, out_csv):
         rows, missing = parse_supply(text, projects)
         waits = waiting_times(text, projects)
         comps = parse_comparables(text)
+        flexi = {}
+        for r in rows:
+            if r["flat_type"] == "2 ROOM":
+                lo, hi = flexi.get(r["project"], (10**9, 0))
+                flexi[r["project"]] = (min(lo, r["bto_low"]), max(hi, r["bto_high"]))
         for r in rows:
             key = (r["project"], r["flat_type"], r["bto_low"], r["bto_high"])
+            if r["flat_type"] == "2 ROOM":   # HDB's comparables table gives one combined 2-room Flexi range per project
+                key = (r["project"], "2 ROOM", *flexi[r["project"]])
             c = next((v for k, v in comps.items() if k[1:] == key[1:] and (k[0].startswith(r["project"].split(" @")[0][:10]) or r["project"].startswith(k[0][:10]))), None)
             r.update(launch_month=launch, est_waiting_months_raw=waits.get(r["project"], ""), source_file=src,
                      resale_low=c[0] if c else "", resale_high=c[1] if c else "",
                      resale_area_sqm_text=c[2] if c else "", resale_remaining_lease_years=c[3] if c else "",
-                     crosscheck="matched" if c else "NO MATCH in comparables table")
+                     crosscheck=("matched" if c else "not in comparables table" if r["flat_type"] == "3GEN" or r["variant"] == "balcony"
+                                 else "NO MATCH in comparables table"))
         allrows += rows
         print(f"{launch}: {len(rows)} rows, {sum(r['crosscheck']=='matched' for r in rows)} cross-checked, missing projects {missing}")
     cols = ["launch_month", "project", "town_in_data", "classification", "flat_type", "variant", "units", "est_waiting_months_raw",
