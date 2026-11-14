@@ -94,6 +94,12 @@ needs_data = pytest.mark.skipif(
 )
 
 
+def last_clean_of_frozen_file() -> dict:
+    """Latest log entry for the 36-month resales.csv (the log also holds runs with --tag, e.g. resales_full.csv)."""
+    rows = [json.loads(l) for l in open(clean.LOG_PATH) if '"event": "cleaned"' in l]
+    return [r for r in rows if r["output"] == "data/processed/resales.csv"][-1]
+
+
 @needs_data
 def test_raw_file_matches_registered_hash():
     assert clean.sha256_of(clean.RAW_PATH) == "c10cc119d028f884a873eb945db23402f34c2c7bb263f5228834fb5567e6e72d"
@@ -104,7 +110,7 @@ def test_row_accounting_matches_raw():
     raw_rows = len(pd.read_csv(clean.RAW_PATH, dtype=str, keep_default_na=False))
     kept = len(pd.read_csv(clean.OUT_DIR / "resales.csv"))
     excluded = len(pd.read_csv(clean.OUT_DIR / "exclusions.csv"))
-    last = [json.loads(l) for l in open(clean.LOG_PATH) if '"event": "cleaned"' in l][-1]
+    last = last_clean_of_frozen_file()
     assert raw_rows == 243176
     assert kept == last["window_rows_kept"] and excluded == last["invalid_rows_in_window"]
     assert raw_rows == kept + excluded + last["outside_window_rows"]
@@ -124,5 +130,5 @@ def test_processed_output_quality():
 
 @needs_data
 def test_output_hash_recorded_in_log():
-    last = [json.loads(l) for l in open(clean.LOG_PATH) if '"event": "cleaned"' in l][-1]
+    last = last_clean_of_frozen_file()
     assert last["output_sha256"] == hashlib.sha256((clean.OUT_DIR / "resales.csv").read_bytes()).hexdigest()
