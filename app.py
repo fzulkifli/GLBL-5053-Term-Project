@@ -182,6 +182,9 @@ with st.container(border=True):
     st.markdown(f"HDB launched seven BTO projects in November 2026 and published indicative prices. This tool has "
                 f"**{len({r['hdb_project_name'] for r in btos})} of them** on file for a {friendly(persona['flat_type'])} and compares them with buying resale now. "
                 f"BTO prices here are the tool's estimates (a calibrated discount off resale prices), not HDB's published ranges.")
+    st.info("When this tool was designed (October 2026), HDB had not yet released official prices for these projects, so the "
+            "tool estimates them. HDB has since published indicative price ranges in the annex linked below; the tool keeps its own "
+            "estimate so the same method works for future launches before prices are out.", icon=":material/info:")
     lines = []
     for r in sorted(ranked, key=lambda x: (x["kind"] != "bto", x.get("similar_to_price") is not None, x["option"])):
         if r["kind"] == "bto":
@@ -208,23 +211,6 @@ elif top["meets_musts"]:
     st.success(f"**Recommended: {label(top)}**  (score {top['score']:.2f}; {n_pass} options meet your must-haves)")
 else:
     st.warning("**No option meets all of this household's must-haves.** The ranking below is for information only.")
-
-st.subheader(":material/smart_toy: Plain-English explanation")
-if not key_available():
-    st.info("Add OPENROUTER_API_KEY to a gitignored `.env` file to enable the AI explanation. "
-            "The ranking above does not depend on it: every number comes from the deterministic tools.")
-elif st.button("Explain this result"):
-    client = LLMClient()
-    try:
-        with st.spinner("Asking the explainer..."):
-            out = guarded_run(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
-        st.warning(out["answer"]) if out["status"] == "refused" else st.write(out["answer"])
-        st.caption(f"Tools called: {', '.join(n for n, _ in out['tool_calls']) or 'none'}. LLM spend so far: ${client.spent():.4f}.")
-    except BudgetExceeded as e:
-        st.error(f"Spend ceiling reached; no call made. {e}")
-    except Exception as e:                                   # network, HTTP or key errors: the ranking still stands
-        st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
-
 
 def window(r) -> str:
     """Ladder step and window behind an option's benchmark, e.g. 'town, last 12 months'."""
@@ -267,17 +253,6 @@ def table_rows(rs):
     } for r in rs])
 
 
-passing = [r for r in ranked if r["meets_musts"]]
-failing = [r for r in ranked if not r["meets_musts"]]
-st.subheader(":material/check_circle: Meets your must-haves")
-if passing:
-    st.dataframe(table_rows(passing), hide_index=True, width="stretch")
-else:
-    st.write("None of the options meets all of this household's must-haves.")
-if failing:
-    st.subheader(":material/cancel: Doesn't meet must-haves")
-    st.dataframe(table_rows(failing), hide_index=True, width="stretch")
-
 st.subheader(":material/bar_chart: Why each option scored as it did")
 st.caption("Bars are weighted criterion scores and add up to each option's total score. Options that fail a must-have are greyed out.")
 long = pd.DataFrame([{"Option": label(r), "Criterion": k.capitalize(), "Weighted score": w[k] * r[f"score_{k}"],
@@ -289,8 +264,39 @@ chart = alt.Chart(long).mark_bar(stroke="white", strokeWidth=1).encode(
     tooltip=["Option", "Criterion", alt.Tooltip("Weighted score:Q", format=".3f"), "Meets must-haves"],
 ).properties(height=60 * len(ranked) + 40)
 st.altair_chart(chart, width="stretch")
+st.subheader(":material/bolt: TLDR")
+st.caption("A plain-English summary written by an AI model from the tool's own numbers; every figure is checked against the tool output.")
+if not key_available():
+    st.info("Add OPENROUTER_API_KEY to a gitignored `.env` file to enable the AI explanation. "
+            "The ranking above does not depend on it: every number comes from the deterministic tools.")
+elif st.button("Explain this result"):
+    client = LLMClient()
+    try:
+        with st.spinner("Asking the explainer..."):
+            out = guarded_run(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
+        st.warning(out["answer"]) if out["status"] == "refused" else st.write(out["answer"])
+        st.caption(f"Tools called: {', '.join(n for n, _ in out['tool_calls']) or 'none'}. LLM spend so far: ${client.spent():.4f}.")
+    except BudgetExceeded as e:
+        st.error(f"Spend ceiling reached; no call made. {e}")
+    except Exception as e:                                   # network, HTTP or key errors: the ranking still stands
+        st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
+
+
+passing = [r for r in ranked if r["meets_musts"]]
+failing = [r for r in ranked if not r["meets_musts"]]
+st.subheader(":material/check_circle: Meets your must-haves")
+if passing:
+    st.dataframe(table_rows(passing), hide_index=True, width="stretch")
+else:
+    st.write("None of the options meets all of this household's must-haves.")
+if failing:
+    st.subheader(":material/cancel: Doesn't meet must-haves")
+    st.dataframe(table_rows(failing), hide_index=True, width="stretch")
+
+st.subheader(":material/list_alt: Option details")
+st.caption("Warnings, grants and loan breakdown for each option.")
 for r in ranked:
-    with st.expander(f"{r['rank']}. {label(r)}"):
+    with st.expander(f"{r['rank']}. {label(r)}", expanded=False):
         bad = reasons(r, persona)
         if r.get("cpf_lease_warning"):
             st.warning(f"**CPF lease warning.** The typical remaining lease (about {r['remaining_lease_years']:.0f} years) does not cover "
