@@ -190,7 +190,8 @@ with st.container(border=True):
         elif r.get("similar_to_price") is not None:
             gap = r["price"] - r["similar_to_price"]
             lines.append(f"- 🧭 **Resale in another town at the closest price:** {r['town'].title()}, {money(r['price'])} "
-                         f"({'+' if gap >= 0 else '−'}{money(abs(gap))} vs the cheapest BTO estimate)")
+                         f"({'+' if gap >= 0 else '−'}{money(abs(gap))} vs the cheapest BTO estimate). "
+                         "The tool does not search for flats within your budget; a property agent can help with that.")
         else:
             lines.append(f"- 🏠 **{label(r)}**")
     st.markdown("**Options compared**\n" + "\n".join(lines))
@@ -325,7 +326,9 @@ FAQ = [
      "discounted more than Standard ones, the discount has drifted up about 1 point per launch, and it varies by town."),
     ("Why does the resale-elsewhere option cost more than the BTO?",
      "It is the town whose typical resale price (80+ years of lease left) is closest to the cheapest BTO estimate. No town's "
-     "typical resale flat of this size sells near a BTO price, so the gap is shown. Smaller flats or older leases cost less."),
+     "typical resale flat of this size sells near a BTO price, so the gap is shown. Smaller flats or older leases cost less. "
+     "The tool does not search for resale flats within your budget; if you want to explore that, a property agent can "
+     "advise on specific listings."),
     ("What is the CPF lease warning?",
      f"When a flat's remaining lease does not cover the youngest buyer to age {COVER}, CPF use and the HDB loan are reduced. "
      "The tool flags this but does not reduce them, so the cash needed on flagged rows is understated."),
