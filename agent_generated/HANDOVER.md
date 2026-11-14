@@ -14,12 +14,11 @@ Done this session (all committed locally, 102 tests pass):
 
 - **Follow-up step 2 done (backtest):** `src/backtest.py` (`python -m src.backtest`, 8 s, no LLM), 9 tests, outputs `outputs/backtest_results.csv` and `outputs/backtest_report.md`. User accepted leave-one-launch-out as primary and passed the transcription spot-check. Results (54 headline 4-room rows, 7 launches): Standard median d_mid **37.6%** (IQR 32.9% to 41.0%, n 26), Plus 35.3% (n 16), Prime 32.6% (n 12); 20 of 26 Standard rows above 30%. Leave-one-out per-class: 47 of 54 inside HDB's range, mean abs error 7.0%; one pooled number 48 of 54, 7.3%; fixed 30% (today) 38 of 54, 10.2%. Acceptance: Sembawang Anchor d_mid 0.4308 (exact). **Falsifiers:** Standard trend +1.0 pt per launch (town mix confounds it); Plus/Prime NOT larger than Standard, so Fable's planned sentence is unsupported (F23); 12-month variant untestable (53 of 54 rows already on the 12-month step); region spread (28% to 39%) larger than class spread (33% to 38%), confounded.
 
-**Now at follow-up step 3: STOP, waiting for the user's decision** on Tables B, F, H: single number plus band (recommended: per-class adds little, pooled and per-class score almost the same), per-class table, and whether to act on the trend or town split. Do not start step 4 until answered.
+**Step 3 decided by the user (2026-11-14): one number plus a band** (Standard median 0.38, band 0.33 to 0.41 = Standard IQR). No per-class table, trend or town split; these are stated briefly as limitations in `outputs/backtest_report.md` (Decision section). **Next: follow-up step 4** (wire in: `assumptions.yaml` value/band/n, sensitivity band, app read-only text plus override). Skip the `by_classification` lookup in `household.py`, since the user chose no per-class discount.
 
 Waiting on the user:
 1. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
 2. Confirm the project mapping BDK01 = Bayshore Oasis, SBW01 = Sembawang Anchor (needed in step 4, not for the backtest).
-3. Step 3 decision (above).
 4. Later decisions are listed in `fable_followup.md` section 7.
 
 Session practice: the user's credits are limited and Claude cannot see usage, so update this section and the progress log at the end of every step, not only at session end.

@@ -213,6 +213,13 @@ The tool's live rows use the street step (12 months, named streets); the backtes
 | 2026-11 | Sembawang Anchor | SEMBAWANG | Standard | 93 | $370,000 | $650,000 | 236 | tight | 91.6 | 43.1% | 43.1% | 39.5% |
 | 2026-11 | Chencharu Acres | YISHUN | Standard | 93 | $390,500 | $600,000 | 336 | tight | 89.1 | 34.9% | 34.9% | 35.3% |
 
+## Decision (user, 2026-11-14, follow-up step 3)
+One number plus a band: the Standard 4-room median (37.6%, rounded) with the Standard IQR (32.9% to 41.0%) as the band. No per-class table, time trend or town split. These are stated as limitations:
+- **Class:** Plus and Prime discounts are not larger than Standard (falsifier section), so a per-class discount is not used.
+- **Time:** the Standard discount drifts about +1.0 points per launch, confounded with town mix; a constant discount may understate recent launches.
+- **Town:** region medians vary more than class medians; the tool has too few launches per town to set a discount by town.
+- **Window:** the 12-month variant could not be tested (almost every row already uses the 12-month step).
+
 ## Caveats
 - **Lease is not matched to 99 years.** The lease-matched comparables have a median remaining lease shown per row above (mostly high 80s to low 90s); part of any measured discount pays for the extra years of a new 99-year lease.
 - **Plus and Prime prices include extra subsidies** recovered on resale, so their discount is not comparable to Standard; classes are kept separate.

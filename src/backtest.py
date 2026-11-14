@@ -447,6 +447,13 @@ The tool's live rows use the street step (12 months, named streets); the backtes
 ## All 4-room headline rows
 {_md_table(["Launch", "Project", "Town", "Class", "Area", "HDB mid", "Benchmark", "n", "Step", "Comparables' median lease (y)", "d_mid", "d_mid_12m", "d_hdb"], detail)}
 
+## Decision (user, 2026-11-14, follow-up step 3)
+One number plus a band: the Standard 4-room median ({_pct(std.d_mid.median())}, rounded) with the Standard IQR ({_pct(std.d_mid.quantile(.25))} to {_pct(std.d_mid.quantile(.75))}) as the band. No per-class table, time trend or town split. These are stated as limitations:
+- **Class:** Plus and Prime discounts are not larger than Standard (falsifier section), so a per-class discount is not used.
+- **Time:** the Standard discount drifts about {100 * slope:+.1f} points per launch, confounded with town mix; a constant discount may understate recent launches.
+- **Town:** region medians vary more than class medians; the tool has too few launches per town to set a discount by town.
+- **Window:** the 12-month variant could not be tested (almost every row already uses the 12-month step).
+
 ## Caveats
 - **Lease is not matched to 99 years.** The lease-matched comparables have a median remaining lease shown per row above (mostly high 80s to low 90s); part of any measured discount pays for the extra years of a new 99-year lease.
 - **Plus and Prime prices include extra subsidies** recovered on resale, so their discount is not comparable to Standard; classes are kept separate.
