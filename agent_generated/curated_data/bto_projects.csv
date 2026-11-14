@@ -1,7 +1,7 @@
 project_id,project_name,town,launch,location_note,nearby_streets,nearest_mrt,flat_type,flexi,units,classification,est_completion,source_url,retrieved_on,floor_area_sqm_assumed
-BDK01,Bedok,BEDOK,2026-11,"Beside Bayshore MRT, along Bayshore Drive",BEDOK STH RD;UPPER EAST COAST RD,Bayshore (TEL),2 ROOM,yes,350,,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_QkRfTjEwQzNBXzE3ODA2MjAyNDMyNDI,2026-10-21,41
-BDK01,Bedok,BEDOK,2026-11,"Beside Bayshore MRT, along Bayshore Drive",BEDOK STH RD;UPPER EAST COAST RD,Bayshore (TEL),4 ROOM,no,510,,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_QkRfTjEwQzNBXzE3ODA2MjAyNDMyNDI,2026-10-21,93
-SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,2 ROOM,yes,330,,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,41
-SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,3 ROOM,no,100,,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,65
-SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,4 ROOM,no,460,,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,93
-SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,5 ROOM,no,420,,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,110
+BDK01,Bedok,BEDOK,2026-11,"Beside Bayshore MRT, along Bayshore Drive",BEDOK STH RD;UPPER EAST COAST RD,Bayshore (TEL),2 ROOM,yes,350,Plus,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_QkRfTjEwQzNBXzE3ODA2MjAyNDMyNDI,2026-10-21,41
+BDK01,Bedok,BEDOK,2026-11,"Beside Bayshore MRT, along Bayshore Drive",BEDOK STH RD;UPPER EAST COAST RD,Bayshore (TEL),4 ROOM,no,510,Plus,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_QkRfTjEwQzNBXzE3ODA2MjAyNDMyNDI,2026-10-21,93
+SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,2 ROOM,yes,330,Standard,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,41
+SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,3 ROOM,no,100,Standard,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,65
+SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,4 ROOM,no,460,Standard,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,93
+SBW01,Sembawang,SEMBAWANG,2026-11,Along Admiralty Lane,ADMIRALTY DR;ADMIRALTY LINK,,5 ROOM,no,420,Standard,,https://homes.hdb.gov.sg/home/bto/details/2026-06_UPB_U0JfTjRDMTFfMTc4MDYyMDIyNTAzMg,2026-10-21,110

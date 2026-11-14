@@ -237,6 +237,10 @@ for r in ranked:
     with st.expander(f"{r['rank']}. {label(r)}"):
         bad = reasons(r, persona)
         st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
+        if r["kind"] == "bto" and r.get("classification") in ("Plus", "Prime"):
+            st.info(f"**{r['classification']} project.** On resale after the 10-year minimum occupation period, a share of the resale "
+                    "or valuation price (whichever is higher) is paid back to HDB (rate for this launch not yet recorded; "
+                    "past Plus projects 6% to 8%, Prime 9% to 14%). The whole flat cannot be rented out. Source: HDB launch pages.")
         if r["kind"] == "bto":
             st.write(f"Estimated price = typical recent resale price of similar flats with 80+ years of lease left, {money(r['benchmark_price'])} ({window(r)}), less a {disc:.0%} BTO discount "
                      f"(HDB has not published prices for this project). Price band at the calibrated {lo:.0%} to {hi:.0%} discount range: "

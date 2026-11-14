@@ -144,7 +144,7 @@ def evaluate_persona(persona: dict, resales: pd.DataFrame | None = None, a: dict
                                         + (f" [{p['project_id']}]" if len(per_town[(p['town'], p['flat_type'])]) > 1 else "")),
                                     remaining_lease_years=a["bto_lease_years"]["value"],
                                     bench_n=b.n, bench_step=b.step, bench_confidence=b.confidence,
-                                    bench_basis="lease-matched"))
+                                    bench_basis="lease-matched", classification=p.get("classification", "")))
         rows[-1]["price_band"] = None if price is None or not band else (b.median * (1 - band[1]), b.median * (1 - band[0]))
     area = area_by_type.get(persona["flat_type"])
     pair = bench_fn(resales, persona["preferred_town"], persona["flat_type"], area, cfg)

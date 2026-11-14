@@ -24,11 +24,11 @@ Done this session (all committed locally, 107 tests pass):
 - **Follow-up step 6 done (2026-11-14):** `scripts/stress_test.py` (`.venv/bin/python -m scripts.stress_test`) and `analysis/stress_test_2026-11.md`. 13 pass, 2 partial (S2 no CPF lease warning; S8 no note that the only passing option is in another town), 2 defects fixed (S7 Tengah missing from the app's town list; S14 price-band column label). Open cosmetic: "Cash needed" not labelled as break-even savings; the AI explainer uses internal option names, the app table plain ones.
 - **Pending for the logs (user said 2026-11-14: update progress and failure logs only when told):** progress log for steps 5 and 6; failure-log entries for S7, S14 (fixed), S2, S8 (open) and the name mismatch.
 
-**Next:** the user tests the UI (`.venv/bin/streamlit run app.py`). Open decisions: applicant-age/CPF lease warning (needs 20 min of user time on the CPF page) or state as a limitation; confirm the four weight presets; confirm the project mapping. Step 7 (presentation) on hold; step 8 (wrap-up, push) after it.
+**Next:** the user tests the UI (`.venv/bin/streamlit run app.py`). Open decisions: applicant-age/CPF lease warning (needs 20 min of user time on the CPF page) or state as a limitation; confirm the four weight presets; est_completion from the annex (38 and 34 months). Step 7 (presentation) on hold; step 8 (wrap-up, push) after it.
 
 Waiting on the user:
 1. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
-2. Confirm the project mapping BDK01 = Bayshore Oasis, SBW01 = Sembawang Anchor (needed in step 4, not for the backtest).
+2. ~~Project mapping~~ **confirmed by the user 2026-11-14** (BDK01 = Bayshore Oasis, Plus; SBW01 = Sembawang Anchor, Standard). `classification` filled in `bto_projects.csv`; Plus/Prime restriction note shows in the app's option details. Still open: set `est_completion` from the annex (launch + 38 / 34 months instead of the 42-month default); this changes waiting scores, so ask first.
 4. Later decisions are listed in `fable_followup.md` section 7.
 
 Session practice: the user's credits are limited and Claude cannot see usage, so update this section and the progress log at the end of every step, not only at session end.
