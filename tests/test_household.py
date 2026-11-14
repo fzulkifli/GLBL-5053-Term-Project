@@ -68,3 +68,23 @@ def test_bto_price_band_uses_calibrated_discount_band():
             assert r["price_band"][0] <= r["price"] <= r["price_band"][1]
         elif r["kind"] == "resale":
             assert "price_band" not in r
+
+
+def test_income_above_ceiling_fails_eligibility():
+    """AI-generated 2026-11-14 (follow-up step 5): $16,000 ceiling for new flats and for the HDB loan."""
+    rich = {**P1, "income_monthly": 17000, "savings": 500000}
+    bto = h.evaluate_option(rich, "x", "bto", 400000, A, 42)
+    res = h.evaluate_option(rich, "y", "resale", 600000, A, 0)
+    assert not bto["eligible_ok"] and "new flat" in bto["eligibility_note"]
+    assert not res["eligible_ok"] and "bank loan" in res["eligibility_note"]
+    assert h.evaluate_option({**P1, "income_monthly": 16000}, "z", "bto", 400000, A, 42)["eligible_ok"]
+
+
+def test_ehg_above_95_percent_of_price_needs_5_percent_from_savings():
+    poor = {**P1, "income_monthly": 1500, "savings": 20000}      # EHG $120,000
+    r = h.evaluate_option(poor, "x", "bto", 120000, A, 42)       # EHG = 100% of price
+    assert r["grant_capped"] and r["loan"] == 0 and r["upfront_required"] == pytest.approx(6000)
+    r2 = h.evaluate_option(poor, "y", "bto", 200000, A, 42)      # EHG = 60%: normal rule
+    assert not r2["grant_capped"] and r2["upfront_required"] >= 0
+    r3 = h.evaluate_option(poor, "z", "resale", 100000, A, 0)    # resale: no clamp, never negative
+    assert not r3["grant_capped"] and r3["upfront_required"] == 0

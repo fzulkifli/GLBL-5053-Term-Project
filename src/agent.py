@@ -56,6 +56,8 @@ def reasons(r: dict, persona: dict) -> list[str]:
     out = []
     if r.get("price") is None:
         return ["no benchmark available (too few comparables)"]
+    if not r.get("eligible_ok", True):
+        out.append(r["eligibility_note"])
     if not r["affordable"]:
         out.append(f"cash needed ${r['upfront_required']:,.0f} exceeds savings ${persona['savings']:,.0f}")
     if not r["wait_ok"]:

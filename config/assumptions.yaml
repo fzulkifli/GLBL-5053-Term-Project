@@ -60,6 +60,14 @@ income_ceilings_monthly_household:        # SGD
   new_ec_from_developer:           {value: 18000, previous: 16000, status: verified, source: hdb_annex_a,
     note: "Tender closing on or after 24 Aug 2026. Executive Condominiums are out of scope for this project." }
 
+min_own_payment_when_ehg_high:     # new flats only
+  share_of_price: 0.05
+  ehg_threshold_share: 0.95
+  status: verified
+  source: "raw_materials/hdb_bto_launch_pages/ (HDB launch press releases 2024-10 to 2026-02, footnote under the price tables)"
+  quote: "Buyers need to pay 5% of the published price using their CPF and/or cash savings when their EHG amount exceeds 95% of the published price."
+  note: "Added 2026-11-14 (follow-up step 5). Applied to BTO rows: when EHG > 95% of price, the grant counts for 95%, no loan, 5% paid from savings."
+
 ehg_enhanced_cpf_housing_grant:
   # For first-timers; applies to new BTO flats and to resale flats (resale also needs the CPF Housing Grant first).
   family_first_timer:

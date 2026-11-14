@@ -74,6 +74,15 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     ehg = ehg_amount(income, a)
     cpf = cpf_housing_grant_resale(income, flat_type, a) if kind == "resale" else 0
     row.update(ehg=ehg, cpf_housing_grant=cpf, total_grants=ehg + cpf)
+    ceilings = a["income_ceilings_monthly_household"]
+    if kind == "bto" and income > ceilings["family_new_flat"]["value"]:
+        row.update(eligible_ok=False, eligibility_note=f"not eligible for a new flat at this income "
+                                                        f"(ceiling ${ceilings['family_new_flat']['value']:,.0f}/month)")
+    elif kind == "resale" and income > ceilings["family_hdb_housing_loan"]["value"]:
+        row.update(eligible_ok=False, eligibility_note=f"income above the HDB loan ceiling "
+                                                        f"(${ceilings['family_hdb_housing_loan']['value']:,.0f}/month): bank loan needed, not modelled")
+    else:
+        row.update(eligible_ok=True, eligibility_note="")
     limit = persona["wait_limit_months"]
     row["wait_ok"] = limit is None or wait_months <= limit
     min_lease, lease = persona.get("min_remaining_lease_years"), extra.get("remaining_lease_years")
@@ -85,10 +94,15 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     years = a["loan_model"]["assumed_tenure_years"]["value"]
     msr = a["hdb_housing_loan"]["msr_max_share_of_gross_income"]["value"]
     loan_cap_msr = max_loan(msr * income, rate, years)
-    loan = min(ltv * price, max(0.0, price - row["total_grants"]), loan_cap_msr)
-    upfront = price - row["total_grants"] - loan      # cash/CPF savings needed after grants and loan
+    own = a["min_own_payment_when_ehg_high"]
+    row["grant_capped"] = kind == "bto" and ehg > own["ehg_threshold_share"] * price
+    if row["grant_capped"]:       # HDB: pay 5% of the price from CPF/cash when EHG exceeds 95% of it
+        loan, upfront = 0.0, own["share_of_price"] * price
+    else:
+        loan = min(ltv * price, max(0.0, price - row["total_grants"]), loan_cap_msr)
+        upfront = max(0.0, price - row["total_grants"] - loan)      # cash/CPF savings needed after grants and loan
     pay = monthly_payment(loan, rate, years)
-    row.update(effective_cost=price - row["total_grants"], loan=loan, upfront_required=upfront,
+    row.update(effective_cost=max(price - row["total_grants"], upfront), loan=loan, upfront_required=upfront,
                monthly_payment=pay, msr_share=pay / income, loan_limited_by_msr=loan >= loan_cap_msr - 1e-6,
                upfront_ok=persona["savings"] >= upfront)
     row["affordable"] = row["upfront_ok"]

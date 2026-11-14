@@ -26,7 +26,7 @@ def test_default_persona_recommends_bto():
 def test_p2_recommends_older_resale():
     at = run("P2")
     assert not at.exception
-    assert "older / all leases" in at.success[0].value
+    assert "including older flats" in at.success[0].value
 
 
 def test_all_zero_weights_shows_error_not_crash():

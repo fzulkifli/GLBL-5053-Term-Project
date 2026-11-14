@@ -37,6 +37,18 @@ def bench_fn(resales, town, flat_type, area, cfg, streets=None):
     return cache[key]
 
 
+RENAMES = [("lease > 80 yrs", "80+ years of lease left"), ("older / all leases", "including older flats")]
+BASIS = {"lease-matched": "flats with 80+ years of lease left", "all-leases": "including older flats"}
+
+
+def label(r) -> str:
+    """Plain-English option name for display; internal names (used by the agent and tests) are unchanged."""
+    name = r["display_name"]
+    for old, new in RENAMES:
+        name = name.replace(old, new)
+    return name
+
+
 def money(x) -> str:
     return "n/a" if x is None or pd.isna(x) else f"${x:,.0f}"
 
@@ -45,6 +57,8 @@ def reasons(r: dict, persona: dict) -> list[str]:
     out = []
     if r.get("price") is None:
         return ["no benchmark available (too few comparables)"]
+    if not r.get("eligible_ok", True):
+        out.append(r["eligibility_note"])
     if not r["affordable"]:
         out.append(f"cash needed {money(r['upfront_required'])} exceeds savings {money(persona['savings'])}")
     if not r["wait_ok"]:
@@ -71,31 +85,59 @@ with st.sidebar:
 
     def reset_inputs():
         for k in list(st.session_state):
-            if k.startswith(("income_", "savings_", "town_", "lease_", "wait_", "w_")) or k in ("disc", "build"):
+            if k.startswith(("income_", "savings_", "town_", "lease_", "wait_", "w_", "flat_", "preset_")) or k in ("disc", "build"):
                 del st.session_state[k]
     st.button("Reset to persona defaults", on_click=reset_inputs)
     st.caption(base["household"] + ". " + base["tests"])
     towns = sorted(resales["town"].unique())
     persona = dict(base)
-    persona["income_monthly"] = st.number_input("Gross household income / month ($)", 1000, 16000, int(base["income_monthly"]), 500, key=f"income_{pid}")
-    persona["savings"] = st.number_input("Savings, cash + CPF OA ($)", 0, 1_000_000, int(base["savings"]), 5000, key=f"savings_{pid}")
-    persona["preferred_town"] = st.selectbox("Preferred town", towns, towns.index(base["preferred_town"]), key=f"town_{pid}")
-    lease = st.number_input("Minimum remaining lease (years, 0 = no minimum)", 0, 99, int(base["min_remaining_lease_years"] or 0), key=f"lease_{pid}")
-    persona["min_remaining_lease_years"] = lease or None
-    wait = st.number_input("Must move within (months, 0 = no limit)", 0, 120, int(base["wait_limit_months"] or 0), 6, key=f"wait_{pid}")
-    persona["wait_limit_months"] = wait or None
+    flat_types = ["2 ROOM", "3 ROOM", "4 ROOM", "5 ROOM"]
+    persona["flat_type"] = st.selectbox("Flat size you want", flat_types, flat_types.index(base["flat_type"]),
+                                        format_func=lambda f: "2-room Flexi" if f == "2 ROOM" else f.replace(" ROOM", "-room"),
+                                        key=f"flat_{pid}")
+    persona["income_monthly"] = st.number_input("Household income per month, before CPF, all buyers ($)", 0, 25000,
+                                                int(base["income_monthly"]), 100, key=f"income_{pid}",
+                                                help="Above $16,000 a household cannot buy a new flat or take an HDB loan.")
+    persona["savings"] = st.number_input("Savings you can put toward the flat, cash and CPF OA together ($)", 0, 1_000_000,
+                                         int(base["savings"]), 5000, key=f"savings_{pid}")
+    persona["preferred_town"] = st.selectbox("Town you want to live in", towns, towns.index(base["preferred_town"]), key=f"town_{pid}")
 
-    st.header("Criterion weights")
-    st.caption("Normalised to sum to 1.")
-    weights = {k: st.slider(k.capitalize(), 0.0, 1.0, float(v), 0.05, key=f"w_{k}") for k, v in SC["weights"].items()}
+    def choice(label, options, current, key, unit, max_, step):
+        """Plain-language choice with a 'Custom' fallback for any other value."""
+        labels = list(options) + ["Custom"]
+        default = next((i for i, v in enumerate(options.values()) if v == current), len(labels) - 1)
+        pick = st.selectbox(label, labels, default, key=key)
+        if pick != "Custom":
+            return options[pick]
+        v = st.number_input(f"{label} ({unit}, 0 = none)", 0, max_, int(current or 0), step, key=key + "_n")
+        return v or None
+    persona["wait_limit_months"] = choice("When do you need to move in?",
+                                          {"No rush": None, "Within 1 year": 12, "Within 2 years": 24,
+                                           "Within 3 years": 36, "Within 4 years": 48},
+                                          base["wait_limit_months"], f"wait_{pid}", "months", 120, 6)
+    persona["min_remaining_lease_years"] = choice("How much lease must be left?",
+                                                  {"No minimum": None, "At least 60 years": 60, "At least 80 years": 80,
+                                                   "Nearly new (95+ years)": 95},
+                                                  base["min_remaining_lease_years"], f"lease_{pid}", "years", 99, 1)
+    st.caption("The lease check uses the typical (median) remaining lease of each option's comparable sales, not each flat.")
+    st.caption("Assumes all buyers are Singapore citizens, first-timer family or couple.")
+
+    st.header("What matters most to you?")
+    presets = SC["presets"]
+    preset = st.selectbox("Priority", list(presets), key=f"preset_{pid}", label_visibility="collapsed")
+    st.caption("Weights only order the options that already meet your must-haves.")
+    with st.expander("Advanced: adjust weights"):
+        st.caption("Normalised to sum to 1.")
+        weights = {k: st.slider(k.capitalize(), 0.0, 1.0, float(v), 0.05, key=f"w_{k}_{preset}")
+                   for k, v in presets[preset].items()}
 
     st.header("Assumptions")
     D0 = A0["bto_price_discount"]
     lo, hi = D0["band"]
-    st.caption(f"BTO prices are assumed **{D0['value']:.0%} below the resale benchmark**, calibrated on HDB's published prices "
+    st.caption(f"BTO prices are assumed **{D0['value']:.0%} below the typical recent resale price** of similar flats, calibrated on HDB's published prices "
                f"for {len(D0['launches'])} launches ({D0['backtest_n']} Standard 4-room projects; typical range {lo:.0%} to {hi:.0%}).")
     with st.expander("Advanced: override assumptions"):
-        disc = st.slider("BTO price discount vs resale benchmark", 0.0, 0.6, float(D0["value"]), 0.01, format="%.2f", key="disc",
+        disc = st.slider("BTO price discount vs typical resale price", 0.0, 0.6, float(D0["value"]), 0.01, format="%.2f", key="disc",
                          help=f"Calibrated default {D0['value']:.2f}; backtest interquartile range {lo:.2f} to {hi:.2f}. "
                               "Changing it is a what-if, not a better estimate.")
         build = st.number_input("BTO build time, launch to key collection (months)", 24, 72,
@@ -114,9 +156,9 @@ w = normalised(weights)
 top = ranked[0]
 n_pass = sum(r["meets_musts"] for r in ranked)
 if top["meets_musts"] and n_pass == 1:
-    st.success(f"**The only option that meets your must-haves: {top['display_name']}**  (score {top['score']:.2f})")
+    st.success(f"**The only option that meets your must-haves: {label(top)}**  (score {top['score']:.2f})")
 elif top["meets_musts"]:
-    st.success(f"**Recommended: {top['display_name']}**  (score {top['score']:.2f}; {n_pass} options meet your must-haves)")
+    st.success(f"**Recommended: {label(top)}**  (score {top['score']:.2f}; {n_pass} options meet your must-haves)")
 else:
     st.warning("**No option meets all of this household's must-haves.** The ranking below is for information only.")
 
@@ -156,11 +198,11 @@ def band_text(r) -> str:
 
 def table_rows(rs):
     return pd.DataFrame([{
-        "Rank": r["rank"], "Option": r["display_name"], "Score": round(r["score"], 3),
+        "Rank": r["rank"], "Option": label(r), "Score": round(r["score"], 3),
         "Estimated price": "n/a" if r["price"] is None else f"{money(r['price'])} ({r['bench_confidence']} confidence)",
         "Price band": band_text(r) if r["kind"] == "bto" else "",
-        "Price basis": (f"resale benchmark ({window(r)}) less {disc:.0%} BTO discount" if r["kind"] == "bto"
-                        else f"resale benchmark ({r['bench_basis']}; {window(r)})"),
+        "Price basis": (f"typical recent resale price ({window(r)}) less {disc:.0%} BTO discount" if r["kind"] == "bto"
+                        else f"typical recent resale price ({BASIS.get(r['bench_basis'], r['bench_basis'])}; {window(r)})"),
         "Grants": money(r["total_grants"]), "Cash needed": money(r.get("upfront_required")),
         "Monthly payment": money(r.get("monthly_payment")), "Wait (months)": r["wait_months"],
         "Remaining lease (yrs)": None if r.get("remaining_lease_years") is None else round(r["remaining_lease_years"]),
@@ -182,33 +224,35 @@ if failing:
 
 st.subheader("Why each option scored as it did")
 st.caption("Bars are weighted criterion scores and add up to each option's total score. Options that fail a must-have are greyed out.")
-long = pd.DataFrame([{"Option": r["display_name"], "Criterion": k.capitalize(), "Weighted score": w[k] * r[f"score_{k}"],
+long = pd.DataFrame([{"Option": label(r), "Criterion": k.capitalize(), "Weighted score": w[k] * r[f"score_{k}"],
                       "Meets must-haves": r["meets_musts"]} for r in ranked for k in w])
 chart = alt.Chart(long).mark_bar(stroke="white", strokeWidth=1).encode(
-    y=alt.Y("Option:N", sort=[r["display_name"] for r in ranked], axis=alt.Axis(labelLimit=500, title=None)),
+    y=alt.Y("Option:N", sort=[label(r) for r in ranked], axis=alt.Axis(labelLimit=500, title=None)),
     x=alt.X("Weighted score:Q", title="Weighted score (sums to the option's total)"),
     color=alt.condition(alt.datum["Meets must-haves"], alt.Color("Criterion:N", legend=alt.Legend(title="Criterion")), alt.value("#c9c9c9")),
     tooltip=["Option", "Criterion", alt.Tooltip("Weighted score:Q", format=".3f"), "Meets must-haves"],
 ).properties(height=60 * len(ranked) + 40)
 st.altair_chart(chart, width="stretch")
 for r in ranked:
-    with st.expander(f"{r['rank']}. {r['display_name']}"):
+    with st.expander(f"{r['rank']}. {label(r)}"):
         bad = reasons(r, persona)
         st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
         if r["kind"] == "bto":
-            st.write(f"Estimated price = resale benchmark {money(r['benchmark_price'])} ({window(r)}) less a {disc:.0%} BTO discount "
+            st.write(f"Estimated price = typical recent resale price of similar flats with 80+ years of lease left, {money(r['benchmark_price'])} ({window(r)}), less a {disc:.0%} BTO discount "
                      f"(HDB has not published prices for this project). Price band at the calibrated {lo:.0%} to {hi:.0%} discount range: "
                      f"{band_text(r)}. Estimated completion {r['est_completion']}.")
-        st.write(f"Benchmark ({r['bench_basis']}): n = {r['bench_n']}, ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
+        st.write(f"Typical resale price from {r['bench_n']} sales ({BASIS.get(r['bench_basis'], r['bench_basis'])}), ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
         if r.get("loan") is not None:
             st.write(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}); "
                      f"loan {money(r['loan'])}; monthly payment {money(r['monthly_payment'])} "
                      f"({r['msr_share']:.0%} of income, cap {A['hdb_housing_loan']['msr_max_share_of_gross_income']['value']:.0%}).")
+        if r.get("grant_capped"):
+            st.write("The grant exceeds 95% of the price, so HDB requires 5% of the price from CPF or cash; no loan is needed.")
 
 st.subheader("Limits to keep in mind")
 st.markdown(
-    "- Prices are **resale-equivalent market benchmarks**, not predicted values. BTO prices are **assumed** (a discount off the benchmark) until HDB publishes them.\n"
-    "- The BTO discount was calibrated on seven past launches against a town-wide benchmark. It is one number for all project classes: "
+    "- Prices are **what similar resale flats sold for recently** (a market benchmark), not predicted values. BTO prices are **assumed** (a discount off the benchmark) until HDB publishes them.\n"
+    "- The BTO discount was calibrated on seven past launches against town-wide resale prices. It is one number for all project classes: "
     "Plus and Prime projects were not discounted more than Standard ones, the discount has drifted up about 1 point per launch, "
     "and it varies by town. The price band shows the typical range.\n"
     "- Not modelled: the flat's value at MOP (when it can first be resold) and the option to wait for the next launch.\n"

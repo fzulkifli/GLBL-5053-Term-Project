@@ -4,6 +4,13 @@ weights:                  # normalised to sum to 1 before use
   affordability: 0.4
   waiting: 0.3
   region: 0.3
+# "What matters most?" presets for the app (added 2026-11-14, follow-up step 5). PROPOSED by fable_followup.md section 4.2,
+# not yet confirmed by the user (open question 7). The sliders under "Advanced" start from the chosen preset.
+presets:
+  Balanced:          {affordability: 0.4, waiting: 0.3, region: 0.3}
+  Keep costs down:   {affordability: 0.6, waiting: 0.2, region: 0.2}
+  Move in soon:      {affordability: 0.2, waiting: 0.6, region: 0.2}
+  Stay in my area:   {affordability: 0.2, waiting: 0.2, region: 0.6}
 waiting:
   max_months: 60          # waiting time at or beyond this scores 0; 0 months scores 1 (linear)
 region:                   # town-level only, no geocoding
