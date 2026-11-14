@@ -37,3 +37,12 @@
 - **Fixed the framing:** "market benchmark plus household fit, with BTO prices assumed until HDB publishes them"; value at MOP and "wait for the next launch" moved to future work.
 - **Asked for supporting material:** an overview diagram, a comparison with HDB's existing tools, a record of the three-session build, and this log.
 - **Tested their own understanding:** asked how the weighting formula works, how the resale option is chosen, whether weights of different units can be combined, and what a reviewer would make of the project.
+
+
+## Session 4 (2026-11-07 to 2026-11-14), added by Claude Code
+- **Stage 8 (AI explainer) run live** on both personas for under one cent. It found one invented figure ("$30,821 remaining savings") and one wrong reason.
+- **Stage 9 (guardrails):** a deterministic check flags any number in the AI's answer that no tool returned, and the prompt was tightened. A live re-run produced no invented figure.
+- **Stage 10 (evaluation):** 90 live answers across three models. A plain chatbot named an option the household could not use in 30% to 100% of runs. The tool-constrained agent named the tool's top option in all 60 of its runs, with every figure grounded. The guardrail never fired in this sample, which is reported as a limitation.
+- **Failure log:** a living record of 20 failures and 5 assumptions, with how each was found and managed.
+- **Discount validation:** HDB published November 2026 prices during the project. The model's estimates fall inside every published 4-room range, and the real discount is about 31% to 36% against the 30% assumed.
+- **User's direction this session:** asked how to judge stage completion, chose the models to compare (Haiku 4.5, Haiku 5.5, Sonnet 5.5), deferred the DCF and the free-text question box, asked for the failure log, proposed validating the discount against past launches, and planned to use a stronger model (Claude Fable) to plan the remaining work for a cheaper model to carry out.
