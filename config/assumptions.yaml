@@ -60,6 +60,13 @@ income_ceilings_monthly_household:        # SGD
   new_ec_from_developer:           {value: 18000, previous: 16000, status: verified, source: hdb_annex_a,
     note: "Tender closing on or after 24 Aug 2026. Executive Condominiums are out of scope for this project." }
 
+cpf_lease_coverage:                # warning flag only; the economics are NOT changed
+  cover_to_age: 95
+  status: user-confirmed
+  source: "Rule stated by Claude from general knowledge and confirmed by the user on 2026-11-14 (CPF/HDB rule on using CPF for flats with shorter leases). No official page saved in raw_materials/ yet."
+  rule: "CPF savings can be used in full only if the flat's remaining lease covers the youngest buyer to age 95; otherwise CPF use (and the HDB loan) is pro-rated down."
+  note: "Added 2026-11-14 (follow-up step 5 item, user chose a warning flag). The tool flags options with remaining lease < 95 - youngest buyer's age; it does not pro-rate CPF or the loan, so cash needed is understated on flagged rows."
+
 min_own_payment_when_ehg_high:     # new flats only
   share_of_price: 0.05
   ehg_threshold_share: 0.95

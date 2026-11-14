@@ -87,6 +87,8 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     row["wait_ok"] = limit is None or wait_months <= limit
     min_lease, lease = persona.get("min_remaining_lease_years"), extra.get("remaining_lease_years")
     row["lease_ok"] = min_lease is None or (lease is not None and lease >= min_lease)
+    age, cover = persona.get("youngest_buyer_age"), a["cpf_lease_coverage"]["cover_to_age"]
+    row["cpf_lease_warning"] = bool(age is not None and lease is not None and lease < cover - age)
     if price is None:
         return row
     ltv = a["hdb_housing_loan"]["ltv_max"]["value"]

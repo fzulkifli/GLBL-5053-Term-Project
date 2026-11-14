@@ -88,3 +88,13 @@ def test_ehg_above_95_percent_of_price_needs_5_percent_from_savings():
     assert not r2["grant_capped"] and r2["upfront_required"] >= 0
     r3 = h.evaluate_option(poor, "z", "resale", 100000, A, 0)    # resale: no clamp, never negative
     assert not r3["grant_capped"] and r3["upfront_required"] == 0
+
+
+def test_cpf_lease_warning_flags_short_leases_only():
+    """AI-generated 2026-11-14: warn when remaining lease < 95 - youngest buyer's age; never changes the economics."""
+    young = {**P1, "youngest_buyer_age": 30}
+    short = h.evaluate_option(young, "x", "resale", 500000, A, 0, remaining_lease_years=59)
+    ok = h.evaluate_option(young, "y", "resale", 500000, A, 0, remaining_lease_years=66)
+    no_age = h.evaluate_option(P1, "z", "resale", 500000, A, 0, remaining_lease_years=59)
+    assert short["cpf_lease_warning"] and not ok["cpf_lease_warning"] and not no_age["cpf_lease_warning"]
+    assert short["upfront_required"] == no_age["upfront_required"]       # flag only

@@ -75,3 +75,10 @@ def test_tengah_is_selectable():
     assert "TENGAH" in at.sidebar.selectbox(key="town_P1").options
     at.sidebar.selectbox(key="town_P1").set_value("TENGAH").run()
     assert not at.exception
+
+
+def test_p2_older_resale_shows_cpf_lease_warning():
+    at = run("P2")                                        # default youngest age 30; older Bedok lease ~59 years < 65
+    table = at.dataframe[0].value
+    assert "CPF use reduced" in table.loc[0, "CPF warning"]
+    assert any("CPF lease warning" in w.value for w in at.warning)

@@ -70,6 +70,7 @@ def reasons(r: dict, persona: dict) -> list[str]:
 
 resales, A0, SC, PERSONAS = load_all()
 CFG = load_comparables_config()
+COVER = A0["cpf_lease_coverage"]["cover_to_age"]
 
 st.title("BTO Decision Support")
 st.markdown("**Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.**")
@@ -85,7 +86,7 @@ with st.sidebar:
 
     def reset_inputs():
         for k in list(st.session_state):
-            if k.startswith(("income_", "savings_", "town_", "lease_", "wait_", "w_", "flat_", "preset_")) or k in ("disc", "build"):
+            if k.startswith(("income_", "savings_", "town_", "lease_", "wait_", "w_", "flat_", "preset_", "age_")) or k in ("disc", "build"):
                 del st.session_state[k]
     st.button("Reset to persona defaults", on_click=reset_inputs)
     st.caption(base["household"] + ". " + base["tests"])
@@ -120,6 +121,9 @@ with st.sidebar:
                                                    "Nearly new (95+ years)": 95},
                                                   base["min_remaining_lease_years"], f"lease_{pid}", "years", 99, 1)
     st.caption("The lease check uses the typical (median) remaining lease of each option's comparable sales, not each flat.")
+    persona["youngest_buyer_age"] = st.number_input("Age of the youngest buyer", 21, 70,
+                                                    int(base.get("youngest_buyer_age") or 30), 1, key=f"age_{pid}",
+                                                    help="Used only for the CPF lease warning. Default 30 is an assumption.")
     st.caption("Assumes all buyers are Singapore citizens, first-timer family or couple.")
 
     st.header("What matters most to you?")
@@ -191,6 +195,12 @@ def window(r) -> str:
     return f"{where}, last {st_['months']} months"
 
 
+def cpf_warning_short(r, persona) -> str:
+    if not r.get("cpf_lease_warning"):
+        return ""
+    return f"lease ~{r['remaining_lease_years']:.0f} yrs < {COVER - persona['youngest_buyer_age']}: CPF use reduced"
+
+
 def band_text(r) -> str:
     b = r.get("price_band")
     return "" if not b else f"{money(b[0])} to {money(b[1])}"
@@ -207,6 +217,7 @@ def table_rows(rs):
         "Monthly payment": money(r.get("monthly_payment")), "Wait (months)": r["wait_months"],
         "Remaining lease (yrs)": None if r.get("remaining_lease_years") is None else round(r["remaining_lease_years"]),
         "Affordability": round(r["score_affordability"], 2), "Waiting": round(r["score_waiting"], 2), "Region": round(r["score_region"], 2),
+        "CPF warning": cpf_warning_short(r, persona),
         **({"Why it fails": "; ".join(reasons(r, persona))} if not r["meets_musts"] else {}),
     } for r in rs])
 
@@ -236,6 +247,10 @@ st.altair_chart(chart, width="stretch")
 for r in ranked:
     with st.expander(f"{r['rank']}. {label(r)}"):
         bad = reasons(r, persona)
+        if r.get("cpf_lease_warning"):
+            st.warning(f"**CPF lease warning.** The typical remaining lease (about {r['remaining_lease_years']:.0f} years) does not cover "
+                       f"the youngest buyer (age {persona['youngest_buyer_age']}) to age {COVER}. CPF use and the HDB loan would be "
+                       "pro-rated down, so the cash needed is likely **higher** than shown. The tool does not model this reduction.")
         st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
         if r["kind"] == "bto" and r.get("classification") in ("Plus", "Prime"):
             st.info(f"**{r['classification']} project.** On resale after the 10-year minimum occupation period, a share of the resale "
@@ -262,7 +277,9 @@ st.markdown(
     "- Not modelled: the flat's value at MOP (when it can first be resold) and the option to wait for the next launch.\n"
     "- The benchmark does not control for flat model; older towns may mix very different flat types.\n"
     "- Grant, ceiling and loan figures come from `config/assumptions.yaml`; some are still unverified (see the grant verification note).\n"
-    "- Remaining lease is the median of each option's comparables, not a per-flat check."
+    "- Remaining lease is the median of each option's comparables, not a per-flat check.\n"
+    "- CPF lease rule: when the lease does not cover the youngest buyer to age 95, CPF use and the loan are reduced. "
+    "The tool flags this but does not reduce them, so cash needed is understated on flagged rows."
 )
 with st.expander("Sensitivity: where the recommendation would change (default settings)"):
     report = ROOT / "agent_generated" / "outputs" / "sensitivity_report.md"
