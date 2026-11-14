@@ -24,7 +24,7 @@ Done this session (all committed locally, 107 tests pass):
 - **Follow-up step 6 done (2026-11-14):** `scripts/stress_test.py` (`.venv/bin/python -m scripts.stress_test`) and `analysis/stress_test_2026-11.md`. 13 pass, 2 partial (S2 no CPF lease warning; S8 no note that the only passing option is in another town), 2 defects fixed (S7 Tengah missing from the app's town list; S14 price-band column label). Open cosmetic: "Cash needed" not labelled as break-even savings; the AI explainer uses internal option names, the app table plain ones.
 - **Pending for the logs (user said 2026-11-14: update progress and failure logs only when told):** progress log for steps 5 and 6; failure-log entries for S7, S14 (fixed), S2, S8 (open) and the name mismatch.
 
-**Next:** the user tests the UI (`.venv/bin/streamlit run app.py`). Open decisions: applicant-age/CPF lease warning (needs 20 min of user time on the CPF page) or state as a limitation; confirm the four weight presets. Step 7 (presentation) on hold; step 8 (wrap-up, push) after it.
+**Next:** the user tests the UI (`.venv/bin/streamlit run app.py`). Open decisions: applicant-age/CPF lease warning (needs 20 min of user time on the CPF page) or state as a limitation; (presets confirmed by the user 2026-11-14 "for now"). Step 7 (presentation) on hold; step 8 (wrap-up, push) after it.
 
 Waiting on the user:
 1. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
