@@ -1,0 +1,32 @@
+# AI-generated transcription (Claude Code, Claude Opus 5.5), 2026-11-14. Read from the PDF text (pypdf) and the page images; not typed from memory.
+# Derives from: raw_materials/hdb_bto_launch_pages/<launch>_launch_page.pdf (HDB launch press releases, printed to PDF by the user 2026-11-14).
+# subsidy_recovery_pct = share of the resale or valuation price (whichever is higher) that Plus/Prime owners pay HDB when they sell after the 10-year MOP.
+# basis: "stated" = the rate appears next to the project name or in the page text; "shared_cell" = HDB's table gives one rate for a merged cell covering several projects.
+# Nov 2026 rates (Bayshore Sails, Bayshore Oasis, Merpati Meadow, all Plus) are not in the repo yet. Standard projects have no subsidy recovery.
+launch_month,project,classification,subsidy_recovery_pct,basis,source_file,source_page
+2024-10,Central Trio @ AMK,Plus,6,stated,2024-10_launch_page.pdf,10
+2024-10,Kembangan Wave,Plus,6,stated,2024-10_launch_page.pdf,11
+2024-10,Bayshore Vista,Plus,7,stated,2024-10_launch_page.pdf,10
+2024-10,Bayshore Palms,Plus,7,stated,2024-10_launch_page.pdf,11
+2024-10,Merpati Alcove,Plus,8,stated,2024-10_launch_page.pdf,10
+2024-10,Kallang View,Plus,8,shared_cell,2024-10_launch_page.pdf,10
+2024-10,Towner Breeze,Plus,8,shared_cell,2024-10_launch_page.pdf,10
+2024-10,Crawford Heights,Prime,9,stated,2024-10_launch_page.pdf,10
+2025-02,Stirling Horizon,Plus,8,stated,2025-02_launch_page.pdf,6
+2025-02,Tanjong Rhu Parc Front,Prime,9,stated,2025-02_launch_page.pdf,6
+2025-07,Alexandra Peaks,Prime,11,stated,2025-07_launch_page.pdf,7
+2025-07,Alexandra Vista,Prime,11,stated,2025-07_launch_page.pdf,7
+2025-07,Toa Payoh Ascent,Prime,11,stated,2025-07_launch_page.pdf,7
+2025-07,Clementi Emerald,Prime,12,stated,2025-07_launch_page.pdf,7
+2025-10,Oak Ville @ AMK,Plus,7,stated,2025-10_launch_page.pdf,3
+2025-10,Bishan Terraces,Prime,10,stated,2025-10_launch_page.pdf,3
+2025-10,Redhill Peaks,Prime,12,stated,2025-10_launch_page.pdf,4
+2025-10,Mount Pleasant Crest,Prime,12,shared_cell,2025-10_launch_page.pdf,4
+2025-10,Berlayar Residences,Prime,14,stated,2025-10_launch_page.pdf,4
+2026-02,Tampines Nova,Plus,6,stated,2026-02_launch_page.pdf,3
+2026-02,Kim Keat Crest,Plus,6,shared_cell,2026-02_launch_page.pdf,3
+2026-02,Redhill Peaks,Prime,12,stated,2026-02_launch_page.pdf,3
+2026-06,Kebun Baru Ridge,Plus,8,stated,2026-06_launch_page.pdf,3
+2026-06,Kebun Baru Breeze,Plus,8,shared_cell,2026-06_launch_page.pdf,3
+2026-06,Lakeview Cascadia,Prime,10,stated,2026-06_launch_page.pdf,3
+2026-06,Berlayar Rise,Prime,14,stated,2026-06_launch_page.pdf,3
