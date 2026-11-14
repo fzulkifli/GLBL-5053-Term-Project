@@ -12,10 +12,9 @@ Done this session (all committed locally, 93 tests pass):
 - `agent_generated/` split into subfolders (planning, curated_data, analysis, records, outputs, diagrams, archive).
 - **Follow-up step 0 and step 1 done:** `curated_data/hdb_bto_launch_prices.csv`, 229 rows over 7 launches (2-room Flexi, 3-, 4-, 5-room and 3Gen; 58 four-room: 27 Standard, 16 Plus, 15 Prime), parsed by script (`scripts/annex/`); 220 of 229 price ranges cross-checked against HDB's comparables tables (the other 9 are 3Gen and a balcony variant, which HDB lists once). Deliberately not transcribed: HDB's illustrative 'price including grants', CCAs, short-lease Flexi tables. Nov 2026 re-transcribed: Toa Payoh Hillside (Prime) added; three town errors fixed (Plantation Dew = Tengah, Chencharu Acres = Yishun, Merpati Meadow = Geylang; F22). Check file: `analysis/backtest_transcription_check.md`.
 
-**Next action: wait for the user's spot-check of one launch in `backtest_transcription_check.md`, then follow-up step 2 (leave-one-launch-out backtest, `src/backtest.py`).**
+**User spot-checked the transcription on 2026-11-14: the three sample rows match the annex PDFs. Next action: follow-up step 2 (leave-one-launch-out backtest, `src/backtest.py`).**
 
 Waiting on the user:
-1. Spot-check of the transcription (blocks step 2).
 2. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
 3. Confirm the project mapping BDK01 = Bayshore Oasis, SBW01 = Sembawang Anchor (needed in step 4, not for the backtest).
 4. Accept leave-one-launch-out as the primary test (Fable's recommendation), or say otherwise.
