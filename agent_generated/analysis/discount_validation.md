@@ -4,6 +4,8 @@ AI-generated (Claude Code), 2026-11-09. Derives from `raw_materials/hdb_nov2026_
 
 > **Superseded in part, 2026-11-14.** The Sembawang figures below used a 36-month street window ($565,000). The street step now uses 12 months (user decision; failure log F21), so Sembawang falls back to the 12-month town benchmark of $650,000. The model's Sembawang estimate becomes $455,000, which is **above** every published Sembawang 4-room range. Against that benchmark the HDB midpoints imply a 40% to 43% discount. Bedok is unchanged. "The 30% assumption holds up" no longer holds for Sembawang; the backtest in `fable_plan.md` will test it across launches.
 
+> **Town correction, 2026-11-14 (failure log F22).** Three of the six projects below were in the wrong town. Plantation Dew is in Tengah and Chencharu Acres in Yishun, not Sembawang. Merpati Meadow is in Geylang, not Bedok. The basis for each is in `curated_data/hdb_bto_launch_prices.csv` (`town_basis`). So the "Sembawang" comparison rests on one Sembawang project (Sembawang Anchor) and the "Bedok" comparison on two (Bayshore Sails, Bayshore Oasis). The prices themselves were transcribed correctly. The backtest replaces this one-launch check.
+
 ## Why this matters
 CLAUDE.md's framing is "BTO prices assumed until HDB publishes them". HDB has now published indicative prices for the Nov 2026 projects, so for the first time the assumed price (benchmark x (1 - 0.30)) can be tested against real figures. This is a check on one launch, not a backtest over earlier launches (see "Not done").
 

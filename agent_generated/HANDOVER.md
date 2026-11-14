@@ -1,6 +1,27 @@
 # Handover: current state
 
-> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-14 (end of session 4). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
+> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-14 (session 5, after follow-up plan step 1). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; `handover_2026-10-20.md` and `handover_2026-10-21.md` are older snapshots kept for history. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
+
+## START HERE: session 5 status (2026-11-14). Read this before anything below
+**The plan being executed is `agent_generated/planning/fable_followup.md`** (written by Claude Fable 5.1; it supersedes the step order in `fable_plan.md`). Do one step at a time and stop at every "STOP: ask the user".
+
+Done this session (all committed locally, 93 tests pass):
+- `fable_plan.md` steps 0 to 3: `as_of` on `select_comparables`/`benchmark` with leakage tests; `data/processed/resales_full.csv` (all 243,176 sales 2017-01 to 2026-10, for the backtest only; the frozen 36-month file is unchanged and still the tool's dataset); seven launch annexes saved in `raw_materials/hdb_bto_annexes/` plus the Nov 2026 annex.
+- **User decision: `street_step.months` 36 -> 12.** Sembawang BTO estimate $395,500 -> $455,000 (town "tight" step, $650,000 benchmark); above HDB's Sembawang Anchor range; rankings unchanged; P1 discount flip now 19%-20% (F21). Figures elsewhere in this file and in `evaluation_findings.md` predate this.
+- HDB launch press-release pages (Oct 2024 to Jun 2026) saved by the user in `raw_materials/hdb_bto_launch_pages/`; Plus/Prime subsidy recovery rates in `curated_data/hdb_subsidy_recovery_rates.csv` (Plus 6-8%, Prime 9-14%). Per the Fable follow-up, rates are a displayed restriction and an explanatory check, never a price adjustment.
+- `agent_generated/` split into subfolders (planning, curated_data, analysis, records, outputs, diagrams, archive).
+- **Follow-up step 0 and step 1 done:** `curated_data/hdb_bto_launch_prices.csv`, 121 rows (58 four-room: 27 Standard, 16 Plus, 15 Prime) over 7 launches, parsed by script (`scripts/annex/`), 120 of 121 price ranges cross-checked against HDB's comparables tables. Nov 2026 re-transcribed: Toa Payoh Hillside (Prime) added; three town errors fixed (Plantation Dew = Tengah, Chencharu Acres = Yishun, Merpati Meadow = Geylang; F22). Check file: `analysis/backtest_transcription_check.md`.
+
+**Next action: wait for the user's spot-check of one launch in `backtest_transcription_check.md`, then follow-up step 2 (leave-one-launch-out backtest, `src/backtest.py`).**
+
+Waiting on the user:
+1. Spot-check of the transcription (blocks step 2).
+2. Save the Nov 2026 launch page (rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside are blank).
+3. Confirm the project mapping BDK01 = Bayshore Oasis, SBW01 = Sembawang Anchor (needed in step 4, not for the backtest).
+4. Accept leave-one-launch-out as the primary test (Fable's recommendation), or say otherwise.
+5. Later decisions are listed in `fable_followup.md` section 7.
+
+Session practice: the user's credits are limited and Claude cannot see usage, so update this section and the progress log at the end of every step, not only at session end.
 
 ## What the tool claims (framing, agreed with the user 2026-10-22)
 **Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.** Use this wording in the app, diagram and write-ups.
@@ -44,15 +65,8 @@ Recorded at the user's request; the reasons are the user's account. Session 1 (2
 ## Results at defaults (see `agent_generated/outputs/sensitivity_report.md`)
 P1 recommends the Sembawang BTO (0.52), robust to build time, rate, lease threshold and weights; flips if the discount < ~8%, savings < ~$50K, or minimum lease <= 90. P2 recommends older Bedok resale (0.68); flips to the Sembawang BTO only if the loan rate > ~3.4% or the affordability weight > ~0.87.
 
-## Session 5 (2026-11-14) changes, read before the sections above
-- Fable plan written (`fable_plan.md`). Executing it step by step. Step 0 (register) and step 1 (`as_of` on `select_comparables` and `benchmark`, 4 leakage tests) done.
-- **User decision 2026-11-14: `street_step.months` 36 -> 12.** Sembawang BTO now uses the town "tight" step: benchmark $650,000, estimate $455,000 (was $395,500), confidence high. Bedok unchanged. Rankings unchanged for P1 and P2. New flip points: P1 discount 19% to 20% (was 7% to 8%), P1 savings $60K to $65K, rate 4.4% to 4.5%; P2's affordability-weight flip is gone. The 30% now sits above HDB's Sembawang ranges (failure log F21; `discount_validation.md` banner). Figures elsewhere in this file and in `evaluation_findings.md` predate this change. Four test fixtures were updated to the new figures.
-- Plan step 2 done: `src/clean.py` takes `--window-months` and `--tag`; `data/processed/resales_full.csv` holds all 243,176 sales (2017-01 to 2026-10) for the backtest. The frozen `resales.csv` is unchanged (hash re-checked) and is still what the tool uses. 93 tests pass.
-- Plan step 3 done: price annexes for five past launches saved unmodified in `raw_materials/hdb_bto_annexes/` and registered (Oct 2024 [prices in Annex B], Feb 2025, Jul 2025, Oct 2025, Jun 2026). Feb 2026 failed by script (HTTP 404); the user downloaded it by hand and it is saved and registered too. With Nov 2026 that is seven launches. The user saved HDB's launch press-release pages for Oct 2024 to Jun 2026 (`raw_materials/hdb_bto_launch_pages/`); Plus/Prime subsidy recovery rates transcribed to `agent_generated/curated_data/hdb_subsidy_recovery_rates.csv` (Plus 6% to 8%, Prime 9% to 14%). Nov 2026 page not saved yet, so the Bayshore and Merpati rates are missing. `pypdf` is in a scratch venv only, not `.venv`.
-- Next: plan step 4 (transcribe the annexes to `agent_generated/curated_data/hdb_bto_launch_prices.csv`, with a transcription check and a user spot-check), then step 5 (backtest).
-
 ## Open threads (what needs the user)
-1. **Fable planning session (next step, user's plan 2026-11-14).** The user has Claude Fable credits expiring around 2026-11-17. Prompt saved in `agent_generated/planning/fable_prompt.md` (run in a fresh session). Fable is to write `agent_generated/planning/fable_plan.md`: a backtest design to replace the 30% with an empirical discount from past launches, a critic review, and a slide storyline. Then a cheaper model carries out the plan step by step. If `fable_plan.md` exists, read it before doing anything else.
+1. **Fable follow-up plan:** being executed; see START HERE.
 2. **Decisions from the discount validation (unanswered):** (a) confirm the project mapping inferred from unit counts: BDK01 = Bayshore Oasis (Plus, 38 months), SBW01 = Sembawang Anchor (Standard, 34 months); if confirmed, fill `classification` and waiting time in `bto_projects.csv`; (b) whether to switch to HDB's published price ranges for these projects, which changes the framing; (c) whether to backtest earlier launches (now the planned Fable task).
 3. **Push to GitHub.** Claude commits locally only. `origin` (https://github.com/fzulkifli/GLBL-5053-Term-Project, private) is many commits behind. Run `git push`. Never commit `.env`.
 4. **Presentation:** not started; a deliverable. Use the failure log, evaluation findings and discount validation.
