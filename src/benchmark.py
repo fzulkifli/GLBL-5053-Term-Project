@@ -73,11 +73,14 @@ def benchmark(
     area_sqm: float | None = None,
     config: dict | None = None,
     streets: list[str] | None = None,
+    as_of: str | None = None,
 ) -> BenchmarkPair:
+    """`as_of` (YYYY-MM): use only sales up to that month (see `select_comparables`)."""
     cfg = config or load_config()
     min_years = cfg["lease_matched_min_years"]
-    everything = select_comparables(resales, town, flat_type, area_sqm, cfg, streets=streets)
-    matched = select_comparables(resales, town, flat_type, area_sqm, cfg, min_remaining_lease_years=min_years, streets=streets)
+    everything = select_comparables(resales, town, flat_type, area_sqm, cfg, streets=streets, as_of=as_of)
+    matched = select_comparables(resales, town, flat_type, area_sqm, cfg, min_remaining_lease_years=min_years,
+                                 streets=streets, as_of=as_of)
     a = summarise(everything, LEASE_UNADJUSTED_LABEL, None)
     m = summarise(matched, f"resale-equivalent, remaining lease > {min_years:g} years", min_years)
     gap = None if a.median is None or m.median is None else m.median - a.median

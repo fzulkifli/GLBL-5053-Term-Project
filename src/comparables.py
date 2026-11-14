@@ -43,6 +43,7 @@ def select_comparables(
     config: dict | None = None,
     min_remaining_lease_years: float | None = None,
     streets: list[str] | None = None,
+    as_of: str | None = None,
 ) -> ComparablesResult:
     """Return comparables for `flat_type` in `town` (and, if needed, its neighbours).
 
@@ -52,11 +53,15 @@ def select_comparables(
     to the latest month of the unfiltered data.
     `streets`, when given, are tried first (config `street_step`, same town only); if that step
     has fewer than `min_comparables` rows the normal town ladder runs as before.
+    `as_of` (YYYY-MM), when set, drops every sale after that month and anchors the recency window
+    to it, so a benchmark can be computed as it would have been known at that date (backtesting).
     """
     cfg = config or load_config()
     town, flat_type = town.strip().upper(), flat_type.strip().upper()
-    latest = resales["month"].max()
+    latest = resales["month"].max() if as_of is None else pd.Timestamp(as_of)
     base = resales[resales["flat_type"] == flat_type]
+    if as_of is not None:
+        base = base[base["month"] <= latest]
     if min_remaining_lease_years is not None:
         base = base[base["remaining_lease_months"] > min_remaining_lease_years * 12]
 

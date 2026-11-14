@@ -130,3 +130,35 @@ def test_street_step_first_then_falls_back():
     r = comp.select_comparables(df, "A", "4 ROOM", 90, cfg, streets=["Z"])          # no sales on Z
     assert r.step == "tight" and r.steps_tried[0] == ("street", 0)
     assert comp.select_comparables(df, "A", "4 ROOM", 90, cfg).steps_tried[0][0] == "tight"   # no streets: unchanged
+
+
+# --- as_of: point-in-time selection for backtesting (fable_plan.md step 1) ---
+def priced(town, n, month, price):
+    return [dict(month=pd.Timestamp(month), town=town, flat_type="4 ROOM", floor_area_sqm=90, resale_price=price)] * n
+
+
+AS_OF_CFG = {"min_comparables": 3, "ladder": [CFG["ladder"][0]], "neighbours": {}}
+
+
+def test_as_of_drops_later_sales_and_anchors_window():
+    df = frame(priced("A", 30, "2024-06-01", 400000), priced("A", 30, "2024-12-01", 450000),
+               priced("A", 30, "2025-06-01", 600000))
+    r = comp.select_comparables(df, "A", "4 ROOM", 90, AS_OF_CFG, as_of="2024-12")
+    assert r.as_of == "2024-12"
+    assert r.comparables["month"].max() <= pd.Timestamp("2024-12-01")
+    assert r.n == 60                                   # 2024-06 and 2024-12 inside the 12-month window ending 2024-12
+
+
+def test_as_of_leakage():
+    # Later rows exist and would raise n and the price; none may be used.
+    df = frame(priced("A", 30, "2024-06-01", 400000), priced("A", 30, "2024-12-01", 450000),
+               priced("A", 30, "2025-06-01", 600000))
+    r = comp.select_comparables(df, "A", "4 ROOM", 90, AS_OF_CFG, as_of="2024-06")
+    assert r.comparables["month"].max() <= pd.Timestamp("2024-06-01")
+    assert r.n == 30 and r.comparables["resale_price"].median() == 400000
+
+
+def test_as_of_none_keeps_latest_month_anchor():
+    df = frame(priced("A", 30, "2024-06-01", 400000), priced("A", 30, "2025-06-01", 600000))
+    r = comp.select_comparables(df, "A", "4 ROOM", 90, AS_OF_CFG)
+    assert r.as_of == "2025-06" and r.n == 30          # 12-month window ending 2025-06 excludes 2024-06

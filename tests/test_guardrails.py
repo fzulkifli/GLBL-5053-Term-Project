@@ -4,8 +4,8 @@ import json
 from src import agent, guardrails as g
 from tests.test_agent import Script, client, final, tool_call
 
-P1_ANSWER = ("Sembawang BTO (4-room) ranks first. Estimated price $395,500 (30% discount), cash needed $48,875, "
-             "$1,346 monthly, 42 months wait, 99 years lease, score 0.518.")
+P1_ANSWER = ("Sembawang BTO (4-room) ranks first. Estimated price $455,000 (30% discount), cash needed $63,750, "
+             "$1,548 monthly, 42 months wait, 99 years lease, score 0.459.")   # figures updated 2026-11-14 (street step 12 months)
 P2_BAD = "Bedok resale ranks first. Cash needed $49,179 against $80,000 savings. The household will have $30,821 remaining savings."
 
 

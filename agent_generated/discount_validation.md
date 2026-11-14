@@ -2,6 +2,8 @@
 
 AI-generated (Claude Code), 2026-11-09. Derives from `raw_materials/hdb_nov2026_bto_annex_a.pdf` (HDB Annex A, Nov 2026 BTO), transcribed in `hdb_nov2026_4room_prices.csv`, and from the model's current outputs (`python -m src.agent`, benchmark in `src/benchmark.py`). Not reviewed by the user. Arithmetic done in code, shown here rounded.
 
+> **Superseded in part, 2026-11-14.** The Sembawang figures below used a 36-month street window ($565,000). The street step now uses 12 months (user decision; failure log F21), so Sembawang falls back to the 12-month town benchmark of $650,000. The model's Sembawang estimate becomes $455,000, which is **above** every published Sembawang 4-room range. Against that benchmark the HDB midpoints imply a 40% to 43% discount. Bedok is unchanged. "The 30% assumption holds up" no longer holds for Sembawang; the backtest in `fable_plan.md` will test it across launches.
+
 ## Why this matters
 CLAUDE.md's framing is "BTO prices assumed until HDB publishes them". HDB has now published indicative prices for the Nov 2026 projects, so for the first time the assumed price (benchmark x (1 - 0.30)) can be tested against real figures. This is a check on one launch, not a backtest over earlier launches (see "Not done").
 

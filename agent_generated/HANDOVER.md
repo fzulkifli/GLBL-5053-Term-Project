@@ -44,6 +44,11 @@ Recorded at the user's request; the reasons are the user's account. Session 1 (2
 ## Results at defaults (see `agent_generated/sensitivity_report.md`)
 P1 recommends the Sembawang BTO (0.52), robust to build time, rate, lease threshold and weights; flips if the discount < ~8%, savings < ~$50K, or minimum lease <= 90. P2 recommends older Bedok resale (0.68); flips to the Sembawang BTO only if the loan rate > ~3.4% or the affordability weight > ~0.87.
 
+## Session 5 (2026-11-14) changes, read before the sections above
+- Fable plan written (`fable_plan.md`). Executing it step by step. Step 0 (register) and step 1 (`as_of` on `select_comparables` and `benchmark`, 4 leakage tests) done.
+- **User decision 2026-11-14: `street_step.months` 36 -> 12.** Sembawang BTO now uses the town "tight" step: benchmark $650,000, estimate $455,000 (was $395,500), confidence high. Bedok unchanged. Rankings unchanged for P1 and P2. New flip points: P1 discount 19% to 20% (was 7% to 8%), P1 savings $60K to $65K, rate 4.4% to 4.5%; P2's affordability-weight flip is gone. The 30% now sits above HDB's Sembawang ranges (failure log F21; `discount_validation.md` banner). Figures elsewhere in this file and in `evaluation_findings.md` predate this change. Four test fixtures were updated to the new figures.
+- Next: plan step 2 (120-month cleaned file), then annexes and the backtest.
+
 ## Open threads (what needs the user)
 1. **Fable planning session (next step, user's plan 2026-11-14).** The user has Claude Fable credits expiring around 2026-11-17. Prompt saved in `agent_generated/fable_prompt.md` (run in a fresh session). Fable is to write `agent_generated/fable_plan.md`: a backtest design to replace the 30% with an empirical discount from past launches, a critic review, and a slide storyline. Then a cheaper model carries out the plan step by step. If `fable_plan.md` exists, read it before doing anything else.
 2. **Decisions from the discount validation (unanswered):** (a) confirm the project mapping inferred from unit counts: BDK01 = Bayshore Oasis (Plus, 38 months), SBW01 = Sembawang Anchor (Standard, 34 months); if confirmed, fill `classification` and waiting time in `bto_projects.csv`; (b) whether to switch to HDB's published price ranges for these projects, which changes the framing; (c) whether to backtest earlier launches (now the planned Fable task).

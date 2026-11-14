@@ -95,5 +95,5 @@ def test_sensitivity_tool_reports_flips():
 
 def test_explain_option_and_unknown_name():
     s = agent.make_session("P1")
-    assert agent.tool_explain_option(s, "sembawang bto (4-room)")["benchmark_confidence"] == "medium"
+    assert agent.tool_explain_option(s, "sembawang bto (4-room)")["benchmark_confidence"] == "high"   # town 'tight' step since 2026-11-14
     assert "error" in agent.tool_explain_option(s, "Nowhere BTO")

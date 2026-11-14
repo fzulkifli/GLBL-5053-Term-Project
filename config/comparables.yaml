@@ -24,7 +24,9 @@ ladder:
 
 # Street-level step, tried BEFORE the ladder only when a project lists nearby_streets (agent_generated/bto_projects.csv).
 # Same town, resale sales on those exact street names only. PROPOSED defaults (added 2026-10-21); falls back to the ladder.
-street_step: {name: "street", months: 36, area_tolerance: 0.15, confidence: medium}
+# months changed 36 -> 12 by the user on 2026-11-14 (fable_plan.md critic point 2): with 36 months the BTO row was priced
+# from an older window than the 12-month "tight" step used for the resale-now row, which inflated the BTO's apparent saving.
+street_step: {name: "street", months: 12, area_tolerance: 0.15, confidence: medium}
 
 # If no step reaches min_comparables, the widest step's rows are returned with confidence "insufficient".
 

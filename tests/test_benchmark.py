@@ -92,3 +92,13 @@ def test_real_data_quartiles_are_ordered_and_confidence_present():
             assert b.confidence in {"high", "medium", "low", "insufficient"}
             if b.n:
                 assert b.q1 <= b.median <= b.q3
+
+
+def test_benchmark_as_of_uses_only_earlier_sales():
+    early = sales([100, 200, 300], lease_years=[70, 90, 90]).assign(month=pd.Timestamp("2024-12-01"))
+    late = sales([900, 900, 900], lease_years=90)                          # 2026-10, after the cut
+    pair = bm.benchmark(pd.concat([early, late]), "A", "4 ROOM", 90,
+                        {**CFG, "min_comparables": 1}, as_of="2024-12")
+    assert pair.as_of == "2024-12"
+    assert (pair.all_leases.median, pair.all_leases.n) == (200, 3)
+    assert (pair.lease_matched.median, pair.lease_matched.n) == (250, 2)

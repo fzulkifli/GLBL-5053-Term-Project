@@ -10,11 +10,11 @@ Default top option: **BTO SBW01 Sembawang**
 
 | Assumption | Default | Top option holds across the grid? | Rank-flip points |
 |---|---|---|---|
-| BTO price discount vs resale-equivalent | 30% | no | 7% to 8%: no option meets the must-haves to BTO SBW01 Sembawang |
+| BTO price discount vs resale-equivalent | 30% | no | 19% to 20%: no option meets the must-haves to BTO SBW01 Sembawang |
 | BTO build time, launch to key collection (months) | 42 | yes, no flips | none |
-| HDB loan interest rate (p.a.) | 2.6% | yes, no flips | none |
+| HDB loan interest rate (p.a.) | 2.6% | no | 4.4% to 4.5%: BTO SBW01 Sembawang to no option meets the must-haves |
 | Lease-matched benchmark threshold (years) | 80 | yes, no flips | none |
-| Household savings ($) | $80,000 | no | $45,000 to $50,000: no option meets the must-haves to BTO SBW01 Sembawang |
+| Household savings ($) | $80,000 | no | $60,000 to $65,000: no option meets the must-haves to BTO SBW01 Sembawang |
 | Persona minimum remaining lease (years) | 95 | no | 90 to 91: Resale: older / all leases (Sembawang) to BTO SBW01 Sembawang |
 | Weight on affordability (others rescaled in proportion) | 0.40 | yes, no flips | none |
 | Weight on waiting (others rescaled in proportion) | 0.30 | yes, no flips | none |
@@ -28,10 +28,10 @@ Default top option: **Resale: older / all leases (Bedok)**
 |---|---|---|---|
 | BTO price discount vs resale-equivalent | 30% | yes, no flips | none |
 | BTO build time, launch to key collection (months) | 42 | yes, no flips | none |
-| HDB loan interest rate (p.a.) | 2.6% | no | 3.3% to 3.4%: Resale: older / all leases (Bedok) to BTO SBW01 Sembawang |
+| HDB loan interest rate (p.a.) | 2.6% | no | 3.3% to 3.4%: Resale: older / all leases (Bedok) to BTO SBW01 Sembawang; 4.4% to 4.5%: BTO SBW01 Sembawang to no option meets the must-haves |
 | Lease-matched benchmark threshold (years) | 80 | yes, no flips | none |
 | Household savings ($) | $80,000 | no | $45,000 to $50,000: no option meets the must-haves to Resale: older / all leases (Bedok) |
-| Weight on affordability (others rescaled in proportion) | 0.40 | no | 0.86 to 0.87: Resale: older / all leases (Bedok) to BTO SBW01 Sembawang |
+| Weight on affordability (others rescaled in proportion) | 0.40 | yes, no flips | none |
 | Weight on waiting (others rescaled in proportion) | 0.30 | yes, no flips | none |
 | Weight on region (others rescaled in proportion) | 0.30 | yes, no flips | none |
 
