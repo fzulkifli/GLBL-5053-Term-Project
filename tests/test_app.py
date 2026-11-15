@@ -90,4 +90,4 @@ def test_recommendation_card_and_tabs():
     labels = [m.label for m in at.metric]
     assert labels[:4] == ["Estimated price", "Cash needed", "Monthly payment", "Move in"]
     assert at.metric[0].value == "$403,000" and at.metric[3].value == "34 months"
-    assert len(at.tabs) == 3
+    assert len(at.tabs) == 2

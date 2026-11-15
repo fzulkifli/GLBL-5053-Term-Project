@@ -242,6 +242,74 @@ def compact_fail(rs):
 
 
 
+# ---------- how it works (separate, near the top; user request 2026-11-14) ----------
+st.header(":material/help: How it works")
+with st.container(horizontal=True):
+    for icon, title, text in (
+        (":material/edit_note:", "1. Tell us about your household", "Income, savings, flat size, town and your must-haves, in the sidebar."),
+        (":material/price_check:", "2. We estimate prices",
+         f"From recent resale prices of similar flats. BTO prices are {A0['bto_price_discount']['value']:.0%} below them, calibrated on seven past launches."),
+        (":material/fact_check:", "3. We check your must-haves", "Eligibility, cash needed after grants and loan, move-in time, lease left."),
+        (":material/leaderboard:", "4. We rank the options", "Options that pass come first, ordered by what matters most to you."),
+    ):
+        with st.container(border=True):
+            st.markdown(f"**{icon} {title}**")
+            st.caption(text)
+with st.expander("More: about this launch, FAQ, and where the recommendation would change", icon=":material/menu_book:"):
+    st.markdown("**About the November 2026 launch**")
+    btos = [r for r in ranked if r["kind"] == "bto"]
+    st.markdown(f"HDB launched seven BTO projects in November 2026. This tool has **{len({r['hdb_project_name'] for r in btos})} of them** "
+                f"on file for a {friendly(persona['flat_type'])} and compares them with buying resale now.")
+    st.info("When this tool was designed (October 2026), HDB had not yet released official prices for these projects, so the "
+            "tool estimates them. HDB has since published indicative price ranges in the annex linked at the top of the page; the tool keeps "
+            "its own estimate so the same method works for future launches before prices are out.", icon=":material/info:")
+    lines = []
+    for r in sorted(ranked, key=lambda x: (x["kind"] != "bto", x.get("similar_to_price") is not None, x["option"])):
+        if r["kind"] == "bto":
+            lines.append(f"- 🏗️ **{r['hdb_project_name'] or label(r)}** ({r['town'].title()}, {r.get('classification') or 'class n/a'}), "
+                         f"est. completion {r['est_completion']}")
+        elif r.get("similar_to_price") is not None:
+            gap = r["price"] - r["similar_to_price"]
+            lines.append(f"- 🧭 **Resale in another town at the closest price:** {r['town'].title()}, {money(r['price'])} "
+                         f"({'+' if gap >= 0 else '−'}{money(abs(gap))} vs the cheapest BTO estimate). "
+                         "The tool does not search for flats within your budget; a property agent can help with that.")
+        else:
+            lines.append(f"- 🏠 **{label(r)}**")
+    st.markdown("**Options compared**\n" + "\n".join(lines))
+    st.markdown("**FAQ**")
+    FAQ = [
+        ("How is the BTO price estimated?",
+         f"From what similar resale flats with 80+ years of lease left sold for recently (the typical recent resale price), less a "
+         f"{A0['bto_price_discount']['value']:.0%} discount. The discount was calibrated on HDB's published prices for seven launches "
+         f"(Oct 2024 to Nov 2026). The price band shows the typical range ({lo:.0%} to {hi:.0%}). It is still an estimate: HDB's own "
+         "ranges for these projects are in the price annex linked above."),
+        ("How reliable is the discount?",
+         "Held out one launch at a time, the calibrated discount put the estimate inside HDB's published range for 47 of 54 4-room "
+         "projects (the old 30% assumption: 38 of 54). It is one number for all project classes: Plus and Prime projects were not "
+         "discounted more than Standard ones, the discount has drifted up about 1 point per launch, and it varies by town."),
+        ("Why does the resale-elsewhere option cost more than the BTO?",
+         "It is the town whose typical resale price (80+ years of lease left) is closest to the cheapest BTO estimate. No town's "
+         "typical resale flat of this size sells near a BTO price, so the gap is shown. Smaller flats or older leases cost less. "
+         "The tool does not search for resale flats within your budget; if you want to explore that, a property agent can "
+         "advise on specific listings."),
+        ("What is the CPF lease warning?",
+         f"When a flat's remaining lease does not cover the youngest buyer to age {COVER}, CPF use and the HDB loan are reduced. "
+         "The tool flags this but does not reduce them, so the cash needed on flagged rows is understated."),
+        ("What does the tool not model?",
+         "The flat's value at MOP (when it can first be resold), waiting for the next launch, commute, amenities, "
+         "whether you are really within 4 km of your parents (you declare it), bank loans, singles and second-timers. The benchmark does not control for flat model, and the "
+         "lease check uses each option's typical (median) lease, not each flat."),
+        ("Where do the grant and loan figures come from?",
+         "From official HDB and CPF pages, kept in one configuration file with the source and date of each figure. Some details are "
+         "still unverified. For your own figures, apply for an HFE letter on the HDB Flat Portal."),
+    ]
+    for q, ans in FAQ:
+        with st.expander(q, icon=":material/help_outline:"):
+            st.markdown(ans)
+    with st.expander("Where would the recommendation change? (sensitivity, default settings)", icon=":material/insights:"):
+        report = ROOT / "agent_generated" / "outputs" / "sensitivity_report.md"
+        st.markdown(report.read_text() if report.exists() else "Run `python -m src.sensitivity` to generate the report.")
+
 # ---------- recommendation card ----------
 with st.container(border=True):
     if top["meets_musts"] and n_pass == 1:
@@ -283,8 +351,7 @@ st.html("""<style>            /* user request 2026-11-14: larger main tabs; scop
 .st-key-main_tabs [role="tab"] { padding: 0.7rem 1.4rem; }
 .st-key-main_tabs [role="tab"] p { font-size: 1.25rem; font-weight: 700; }
 </style>""")
-tab_compare, tab_details, tab_how = st.tabs([":material/compare_arrows: Compare options", ":material/list_alt: Details",
-                                              ":material/help: How it works"], key="main_tabs")
+tab_compare, tab_details = st.tabs([":material/compare_arrows: Compare options", ":material/list_alt: Details"], key="main_tabs")
 
 with tab_compare:
     st.subheader("Why each option scored as it did")
@@ -345,57 +412,3 @@ with tab_details:
     with st.expander("All figures (grants, price basis, criterion scores)", icon=":material/table_view:"):
         st.dataframe(table_rows(ranked), hide_index=True, width="stretch")
 
-with tab_how:
-    st.subheader("About the November 2026 launch")
-    btos = [r for r in ranked if r["kind"] == "bto"]
-    st.markdown(f"HDB launched seven BTO projects in November 2026. This tool has **{len({r['hdb_project_name'] for r in btos})} of them** "
-                f"on file for a {friendly(persona['flat_type'])} and compares them with buying resale now.")
-    st.info("When this tool was designed (October 2026), HDB had not yet released official prices for these projects, so the "
-            "tool estimates them. HDB has since published indicative price ranges in the annex linked at the top; the tool keeps "
-            "its own estimate so the same method works for future launches before prices are out.", icon=":material/info:")
-    lines = []
-    for r in sorted(ranked, key=lambda x: (x["kind"] != "bto", x.get("similar_to_price") is not None, x["option"])):
-        if r["kind"] == "bto":
-            lines.append(f"- 🏗️ **{r['hdb_project_name'] or label(r)}** ({r['town'].title()}, {r.get('classification') or 'class n/a'}), "
-                         f"est. completion {r['est_completion']}")
-        elif r.get("similar_to_price") is not None:
-            gap = r["price"] - r["similar_to_price"]
-            lines.append(f"- 🧭 **Resale in another town at the closest price:** {r['town'].title()}, {money(r['price'])} "
-                         f"({'+' if gap >= 0 else '−'}{money(abs(gap))} vs the cheapest BTO estimate). "
-                         "The tool does not search for flats within your budget; a property agent can help with that.")
-        else:
-            lines.append(f"- 🏠 **{label(r)}**")
-    st.markdown("**Options compared**\n" + "\n".join(lines))
-    st.subheader("FAQ")
-    FAQ = [
-        ("How is the BTO price estimated?",
-         f"From what similar resale flats with 80+ years of lease left sold for recently (the typical recent resale price), less a "
-         f"{A0['bto_price_discount']['value']:.0%} discount. The discount was calibrated on HDB's published prices for seven launches "
-         f"(Oct 2024 to Nov 2026). The price band shows the typical range ({lo:.0%} to {hi:.0%}). It is still an estimate: HDB's own "
-         "ranges for these projects are in the price annex linked above."),
-        ("How reliable is the discount?",
-         "Held out one launch at a time, the calibrated discount put the estimate inside HDB's published range for 47 of 54 4-room "
-         "projects (the old 30% assumption: 38 of 54). It is one number for all project classes: Plus and Prime projects were not "
-         "discounted more than Standard ones, the discount has drifted up about 1 point per launch, and it varies by town."),
-        ("Why does the resale-elsewhere option cost more than the BTO?",
-         "It is the town whose typical resale price (80+ years of lease left) is closest to the cheapest BTO estimate. No town's "
-         "typical resale flat of this size sells near a BTO price, so the gap is shown. Smaller flats or older leases cost less. "
-         "The tool does not search for resale flats within your budget; if you want to explore that, a property agent can "
-         "advise on specific listings."),
-        ("What is the CPF lease warning?",
-         f"When a flat's remaining lease does not cover the youngest buyer to age {COVER}, CPF use and the HDB loan are reduced. "
-         "The tool flags this but does not reduce them, so the cash needed on flagged rows is understated."),
-        ("What does the tool not model?",
-         "The flat's value at MOP (when it can first be resold), waiting for the next launch, commute, amenities, "
-         "whether you are really within 4 km of your parents (you declare it), bank loans, singles and second-timers. The benchmark does not control for flat model, and the "
-         "lease check uses each option's typical (median) lease, not each flat."),
-        ("Where do the grant and loan figures come from?",
-         "From official HDB and CPF pages, kept in one configuration file with the source and date of each figure. Some details are "
-         "still unverified. For your own figures, apply for an HFE letter on the HDB Flat Portal."),
-    ]
-    for q, ans in FAQ:
-        with st.expander(q, icon=":material/help_outline:"):
-            st.markdown(ans)
-    with st.expander("Where would the recommendation change? (sensitivity, default settings)", icon=":material/insights:"):
-        report = ROOT / "agent_generated" / "outputs" / "sensitivity_report.md"
-        st.markdown(report.read_text() if report.exists() else "Run `python -m src.sensitivity` to generate the report.")
