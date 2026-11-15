@@ -10,7 +10,7 @@ import json
 from dataclasses import dataclass, field
 
 from src.comparables import load_config as load_comparables_config, load_resales
-from src.household import evaluate_persona, load_yaml
+from src.household import evaluate_persona, load_yaml, plain_name
 from src.llm import LLMClient
 from src.scoring import score_options
 
@@ -73,7 +73,7 @@ def tool_rank_options(s: Session) -> dict:
                           "min_remaining_lease_years": s.persona.get("min_remaining_lease_years"),
                           "wait_limit_months": s.persona.get("wait_limit_months")},
             "weights_used": {k: round(v, 3) for k, v in (lambda t: {k: v / t for k, v in s.weights.items()})(sum(s.weights.values())).items()},
-            "options": [{"rank": r["rank"], "name": r["display_name"], "meets_must_haves": r["meets_musts"],
+            "options": [{"rank": r["rank"], "name": plain_name(r["display_name"]), "alias": r["display_name"], "meets_must_haves": r["meets_musts"],
                          "why_it_fails": reasons(r, s.persona), "score": _round(r["score"], 3),
                          "criterion_scores": {k: _round(r[f"score_{k}"], 2) for k in ("affordability", "waiting", "region")},
                          "estimated_price": _round(r["price"]),
@@ -89,11 +89,11 @@ def tool_rank_options(s: Session) -> dict:
 
 
 def tool_explain_option(s: Session, option: str) -> dict:
-    match = [r for r in s.ranked() if r["display_name"].lower() == option.strip().lower()]
+    match = [r for r in s.ranked() if option.strip().lower() in (r["display_name"].lower(), plain_name(r["display_name"]).lower())]
     if not match:
-        return {"error": f"unknown option; choose one of {[r['display_name'] for r in s.ranked()]}"}
+        return {"error": f"unknown option; choose one of {[plain_name(r['display_name']) for r in s.ranked()]}"}
     r = match[0]
-    return {"name": r["display_name"], "benchmark_n": r["bench_n"], "benchmark_step": r["bench_step"],
+    return {"name": plain_name(r["display_name"]), "benchmark_n": r["bench_n"], "benchmark_step": r["bench_step"],
             "benchmark_confidence": r["bench_confidence"], "benchmark_basis": r["bench_basis"],
             "ehg": _round(r["ehg"]), "cpf_housing_grant": _round(r["cpf_housing_grant"]), "loan": _round(r.get("loan")),
             "share_of_income_on_repayment": _round(r.get("msr_share"), 3), "estimated_completion": r.get("est_completion")}

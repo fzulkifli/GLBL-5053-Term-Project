@@ -83,3 +83,11 @@ def test_p2_older_resale_shows_cpf_lease_warning():
     table = at.dataframe[0].value
     assert "CPF use reduced" in table.loc[0, "CPF warning"]
     assert any("CPF lease warning" in w.value for w in at.warning)
+
+
+def test_recommendation_card_and_tabs():
+    at = run()
+    labels = [m.label for m in at.metric]
+    assert labels[:4] == ["Estimated price", "Cash needed", "Monthly payment", "Move in"]
+    assert at.metric[0].value == "$403,000" and at.metric[3].value == "34 months"
+    assert len(at.tabs) == 3

@@ -1,4 +1,6 @@
-"""Stage 7: Streamlit UI over the deterministic stages 3 to 6. No LLM yet (stage 8).
+"""Stage 7: Streamlit UI over the deterministic stages 3 to 6, with the guarded AI explainer (stages 8 and 9).
+
+Layout (2026-11-14, user request): recommendation card first, then tabs (compare, details, how it works).
 
 Run: .venv/bin/streamlit run app.py
 """
@@ -12,7 +14,7 @@ from src.benchmark import benchmark
 from src.comparables import load_config as load_comparables_config, load_resales
 from src.agent import Session
 from src.guardrails import guarded_run
-from src.household import ROOT, evaluate_persona, load_yaml
+from src.household import ROOT, evaluate_persona, load_yaml, plain_name
 from src.llm import BudgetExceeded, LLMClient, key_available
 from src.scoring import normalised, score_options
 
@@ -37,16 +39,12 @@ def bench_fn(resales, town, flat_type, area, cfg, streets=None):
     return cache[key]
 
 
-RENAMES = [("lease > 80 yrs", "80+ years of lease left"), ("older / all leases", "including older flats")]
 BASIS = {"lease-matched": "flats with 80+ years of lease left", "all-leases": "including older flats"}
 
 
 def label(r) -> str:
-    """Plain-English option name for display; internal names (used by the agent and tests) are unchanged."""
-    name = r["display_name"]
-    for old, new in RENAMES:
-        name = name.replace(old, new)
-    return name
+    """Plain-English option name (same function the AI explainer gets)."""
+    return plain_name(r["display_name"])
 
 
 def friendly(flat_type: str) -> str:
@@ -88,12 +86,13 @@ TOOLS = [   # official pages; URLs checked 2026-11-14 (HDB Flat Portal blocks sc
 ]
 
 st.title("🏠 BTO decision support")
-st.markdown("**Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.**")
-st.caption("Compares new BTO projects with buying resale now, for one household. Estimates for comparison only: "
-           "for official eligibility, grants and loan, use your HDB Flat Eligibility (HFE) letter.")
+with st.container(horizontal=True, vertical_alignment="center"):
+    st.markdown("**November 2026 BTO launch** · market benchmark plus household fit · BTO prices are the tool's estimates")
+    st.link_button("HDB price annex", ANNEX_URL, icon=":material/description:")
+    st.link_button("HDB Flat Portal", "https://homes.hdb.gov.sg/", icon=":material/apartment:")
 
 with st.sidebar:
-    st.header(":material/family_restroom: Household")
+    st.header(":material/family_restroom: Your household")
     names = {p["id"]: f"{p['id']}: {p['name']}" for p in PERSONAS}
     chosen = st.selectbox("Persona", list(names), key="persona", format_func=names.get)
     base = next(p for p in PERSONAS if p["id"] == chosen)
@@ -108,16 +107,8 @@ with st.sidebar:
     towns = sorted(set(resales["town"].unique()) | set(CFG["neighbours"]))   # includes TENGAH (no resale history; benchmarked from neighbours)
     persona = dict(base)
     flat_types = ["2 ROOM", "3 ROOM", "4 ROOM", "5 ROOM"]
-    persona["flat_type"] = st.selectbox("Flat size you want", flat_types, flat_types.index(base["flat_type"]),
-                                        format_func=lambda f: "2-room Flexi" if f == "2 ROOM" else f.replace(" ROOM", "-room"),
-                                        key=f"flat_{pid}")
-    persona["income_monthly"] = st.number_input("Household income per month, before CPF, all buyers ($)", 0, 25000,
-                                                int(base["income_monthly"]), 100, key=f"income_{pid}",
-                                                help="Above $16,000 a household cannot buy a new flat or take an HDB loan.")
-    persona["savings"] = st.number_input("Savings you can put toward the flat, cash and CPF OA together ($)", 0, 1_000_000,
-                                         int(base["savings"]), 5000, key=f"savings_{pid}")
-    persona["preferred_town"] = st.selectbox("Town you want to live in", towns, towns.index(base["preferred_town"]), key=f"town_{pid}")
-
+    about = st.expander("About you", icon=":material/person:", expanded=True)
+    where = st.expander("Where and when", icon=":material/location_on:", expanded=True)
     def choice(label, options, current, key, unit, max_, step):
         """Plain-language choice with a 'Custom' fallback for any other value."""
         labels = list(options) + ["Custom"]
@@ -127,27 +118,39 @@ with st.sidebar:
             return options[pick]
         v = st.number_input(f"{label} ({unit}, 0 = none)", 0, max_, int(current or 0), step, key=key + "_n")
         return v or None
-    persona["wait_limit_months"] = choice("When do you need to move in?",
-                                          {"No rush": None, "Within 1 year": 12, "Within 2 years": 24,
-                                           "Within 3 years": 36, "Within 4 years": 48},
-                                          base["wait_limit_months"], f"wait_{pid}", "months", 120, 6)
-    persona["min_remaining_lease_years"] = choice("How much lease must be left?",
-                                                  {"No minimum": None, "At least 60 years": 60, "At least 80 years": 80,
-                                                   "Nearly new (95+ years)": 95},
-                                                  base["min_remaining_lease_years"], f"lease_{pid}", "years", 99, 1)
-    st.caption("The lease check uses the typical (median) remaining lease of each option's comparable sales, not each flat.")
-    prox = {"No": None, "Yes, live with them": "with", "Yes, within 4 km of them": "near"}
-    persona["parents_proximity"] = prox[st.selectbox("Will you live with or near your parents (within 4 km)?", list(prox),
-                                                     key=f"prox_{pid}",
-                                                     help="Proximity Housing Grant for resale flats: $30,000 living together, "
-                                                          "$20,000 within 4 km. Applied to resale in your chosen town only. You declare this; "
-                                                          "the tool does not check distances.")]
-    persona["youngest_buyer_age"] = st.number_input("Age of the youngest buyer", 21, 70,
-                                                    int(base.get("youngest_buyer_age") or 30), 1, key=f"age_{pid}",
-                                                    help="Used only for the CPF lease warning. Default 30 is an assumption.")
-    st.caption("Assumes all buyers are Singapore citizens, first-timer family or couple.")
+    with about:
+        persona["flat_type"] = st.selectbox("Flat size you want", flat_types, flat_types.index(base["flat_type"]),
+                                            format_func=lambda f: "2-room Flexi" if f == "2 ROOM" else f.replace(" ROOM", "-room"),
+                                            key=f"flat_{pid}")
+        persona["income_monthly"] = st.number_input("Household income per month, before CPF, all buyers ($)", 0, 25000,
+                                                    int(base["income_monthly"]), 100, key=f"income_{pid}",
+                                                    help="Above $16,000 a household cannot buy a new flat or take an HDB loan.")
+        persona["savings"] = st.number_input("Savings you can put toward the flat, cash and CPF OA together ($)", 0, 1_000_000,
+                                             int(base["savings"]), 5000, key=f"savings_{pid}")
+        persona["youngest_buyer_age"] = st.number_input("Age of the youngest buyer", 21, 70,
+                                                        int(base.get("youngest_buyer_age") or 30), 1, key=f"age_{pid}",
+                                                        help="Used only for the CPF lease warning. Default 30 is an assumption.")
+        st.caption("Assumes all buyers are Singapore citizens, first-timer family or couple.")
 
-    st.header(":material/tune: What matters most?")
+    with where:
+        persona["preferred_town"] = st.selectbox("Town you want to live in", towns, towns.index(base["preferred_town"]), key=f"town_{pid}")
+
+        persona["wait_limit_months"] = choice("When do you need to move in?",
+                                              {"No rush": None, "Within 1 year": 12, "Within 2 years": 24,
+                                               "Within 3 years": 36, "Within 4 years": 48},
+                                              base["wait_limit_months"], f"wait_{pid}", "months", 120, 6)
+        persona["min_remaining_lease_years"] = choice("How much lease must be left?",
+                                                      {"No minimum": None, "At least 60 years": 60, "At least 80 years": 80,
+                                                       "Nearly new (95+ years)": 95},
+                                                      base["min_remaining_lease_years"], f"lease_{pid}", "years", 99, 1)
+        st.caption("The lease check uses the typical (median) remaining lease of each option's comparable sales, not each flat.")
+        prox = {"No": None, "Yes, live with them": "with", "Yes, within 4 km of them": "near"}
+        persona["parents_proximity"] = prox[st.selectbox("Will you live with or near your parents (within 4 km)?", list(prox),
+                                                         key=f"prox_{pid}",
+                                                         help="Proximity Housing Grant for resale flats: $30,000 living together, "
+                                                              "$20,000 within 4 km. Applied to resale in your chosen town only. You declare this; "
+                                                              "the tool does not check distances.")]
+    st.subheader(":material/tune: What matters most?")
     presets = SC["presets"]
     preset = st.selectbox("Priority", list(presets), key=f"preset_{pid}", label_visibility="collapsed")
     st.caption("Weights only order the options that already meet your must-haves.")
@@ -156,21 +159,21 @@ with st.sidebar:
         weights = {k: st.slider(k.capitalize(), 0.0, 1.0, float(v), 0.05, key=f"w_{k}_{preset}")
                    for k, v in presets[preset].items()}
 
-    st.header(":material/calculate: Assumptions")
     D0 = A0["bto_price_discount"]
     lo, hi = D0["band"]
-    st.caption(f"BTO prices are assumed **{D0['value']:.0%} below the typical recent resale price** of similar flats, calibrated on HDB's published prices "
+    adv = st.expander("Advanced", icon=":material/settings:")
+    adv.caption(f"BTO prices are assumed **{D0['value']:.0%} below the typical recent resale price** of similar flats, calibrated on HDB's published prices "
                f"for {len(D0['launches'])} launches ({D0['backtest_n']} Standard 4-room projects; typical range {lo:.0%} to {hi:.0%}).")
-    with st.expander("Advanced: override assumptions"):
+    with adv:
         disc = st.slider("BTO price discount vs typical resale price", 0.0, 0.6, float(D0["value"]), 0.01, format="%.2f", key="disc",
                          help=f"Calibrated default {D0['value']:.2f}; backtest interquartile range {lo:.2f} to {hi:.2f}. "
                               "Changing it is a what-if, not a better estimate.")
         build = st.number_input("BTO build time for projects without an HDB estimate (months)", 24, 72,
                                 int(A0["bto_waiting_time"]["months_launch_to_key_collection"]["value"]), key="build")
 
-    st.header(":material/link: Useful HDB and CPF tools")
-    for icon, name, url, what in TOOLS:
-        st.markdown(f"{icon} [{name}]({url})  \n<small>{what}</small>", unsafe_allow_html=True)
+    with st.expander("Useful HDB and CPF tools", icon=":material/link:"):
+        for icon, name, url, what in TOOLS:
+            st.markdown(f"{icon} [{name}]({url})  \n<small>{what}</small>", unsafe_allow_html=True)
 
 if sum(weights.values()) <= 0:
     st.error("Set at least one criterion weight above zero.")
@@ -181,42 +184,8 @@ A["bto_waiting_time"]["months_launch_to_key_collection"]["value"] = build
 rows = evaluate_persona(persona, resales, A, cfg=CFG, bto_discount=disc, bench_fn=bench_fn)
 ranked = score_options(rows, persona, weights, SC, A, CFG)
 w = normalised(weights)
-
-st.header(":material/event: November 2026 BTO launch")
-with st.container(border=True):
-    btos = [r for r in ranked if r["kind"] == "bto"]
-    st.markdown(f"HDB launched seven BTO projects in November 2026 and published indicative prices. This tool has "
-                f"**{len({r['hdb_project_name'] for r in btos})} of them** on file for a {friendly(persona['flat_type'])} and compares them with buying resale now. "
-                f"BTO prices here are the tool's estimates (a calibrated discount off resale prices), not HDB's published ranges.")
-    st.info("When this tool was designed (October 2026), HDB had not yet released official prices for these projects, so the "
-            "tool estimates them. HDB has since published indicative price ranges in the annex linked below; the tool keeps its own "
-            "estimate so the same method works for future launches before prices are out.", icon=":material/info:")
-    lines = []
-    for r in sorted(ranked, key=lambda x: (x["kind"] != "bto", x.get("similar_to_price") is not None, x["option"])):
-        if r["kind"] == "bto":
-            lines.append(f"- 🏗️ **{r['hdb_project_name'] or label(r)}** ({r['town'].title()}, {r.get('classification') or 'class n/a'}), "
-                         f"est. completion {r['est_completion']}")
-        elif r.get("similar_to_price") is not None:
-            gap = r["price"] - r["similar_to_price"]
-            lines.append(f"- 🧭 **Resale in another town at the closest price:** {r['town'].title()}, {money(r['price'])} "
-                         f"({'+' if gap >= 0 else '−'}{money(abs(gap))} vs the cheapest BTO estimate). "
-                         "The tool does not search for flats within your budget; a property agent can help with that.")
-        else:
-            lines.append(f"- 🏠 **{label(r)}**")
-    st.markdown("**Options compared**\n" + "\n".join(lines))
-    with st.container(horizontal=True):
-        st.link_button("HDB's November 2026 price annex (PDF)", ANNEX_URL, icon=":material/description:")
-        st.link_button("HDB Flat Portal", "https://homes.hdb.gov.sg/", icon=":material/apartment:")
-
-st.header(":material/recommend: Result")
 top = ranked[0]
 n_pass = sum(r["meets_musts"] for r in ranked)
-if top["meets_musts"] and n_pass == 1:
-    st.success(f"**The only option that meets your must-haves: {label(top)}**  (score {top['score']:.2f})")
-elif top["meets_musts"]:
-    st.success(f"**Recommended: {label(top)}**  (score {top['score']:.2f}; {n_pass} options meet your must-haves)")
-else:
-    st.warning("**No option meets all of this household's must-haves.** The ranking below is for information only.")
 
 def window(r) -> str:
     """Ladder step and window behind an option's benchmark, e.g. 'town, last 12 months'."""
@@ -259,39 +228,6 @@ def table_rows(rs):
     } for r in rs])
 
 
-st.subheader(":material/bar_chart: Why each option scored as it did")
-st.caption("Bars are weighted criterion scores and add up to each option's total score. Options that fail a must-have are greyed out.")
-long = pd.DataFrame([{"Option": label(r), "Criterion": k.capitalize(), "Weighted score": w[k] * r[f"score_{k}"],
-                      "Meets must-haves": r["meets_musts"]} for r in ranked for k in w])
-chart = alt.Chart(long).mark_bar(stroke="white", strokeWidth=1).encode(
-    y=alt.Y("Option:N", sort=[label(r) for r in ranked], axis=alt.Axis(labelLimit=500, title=None)),
-    x=alt.X("Weighted score:Q", title="Weighted score (sums to the option's total)"),
-    color=alt.condition(alt.datum["Meets must-haves"], alt.Color("Criterion:N", legend=alt.Legend(title="Criterion")), alt.value("#c9c9c9")),
-    tooltip=["Option", "Criterion", alt.Tooltip("Weighted score:Q", format=".3f"), "Meets must-haves"],
-).properties(height=60 * len(ranked) + 40)
-st.altair_chart(chart, width="stretch")
-st.subheader(":material/bolt: TLDR")
-st.caption("A plain-English summary written by an AI model from the tool's own numbers; every figure is checked against the tool output.")
-if not key_available():
-    st.info("Add OPENROUTER_API_KEY to a gitignored `.env` file to enable the AI explanation. "
-            "The ranking above does not depend on it: every number comes from the deterministic tools.")
-elif st.button("Explain this result"):
-    client = LLMClient()
-    try:
-        with st.spinner("Asking the explainer..."):
-            out = guarded_run(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
-        answer = out["answer"].replace("$", "\\$")          # stop Markdown reading $...$ as LaTeX maths
-        if out["status"] == "refused":
-            st.warning(answer)
-        else:
-            st.markdown(answer)
-        st.caption(f"Tools called: {', '.join(n for n, _ in out['tool_calls']) or 'none'}. LLM spend so far: ${client.spent():.4f}.")
-    except BudgetExceeded as e:
-        st.error(f"Spend ceiling reached; no call made. {e}")
-    except Exception as e:                                   # network, HTTP or key errors: the ranking still stands
-        st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
-
-
 def compact_pass(rs):
     df = pd.DataFrame([{
         "Option": label(r),
@@ -308,77 +244,152 @@ def compact_fail(rs):
     return pd.DataFrame([{"Option": label(r), "Why it fails": "; ".join(reasons(r, persona))} for r in rs])
 
 
-passing = [r for r in ranked if r["meets_musts"]]
-failing = [r for r in ranked if not r["meets_musts"]]
-st.subheader(":material/check_circle: Meets your must-haves")
-if passing:
-    st.dataframe(compact_pass(passing), hide_index=True, width="stretch")
-    st.caption("BTO prices show the estimate and, in brackets, the typical range.")
-else:
-    st.write("None of the options meets all of this household's must-haves. The cash needed for each is in \"Why it fails\".")
-if failing:
-    st.subheader(":material/cancel: Doesn't meet must-haves")
-    st.dataframe(compact_fail(failing), hide_index=True, width="stretch")
-with st.expander("Show all figures (grants, price basis, criterion scores)", icon=":material/table_view:"):
-    st.dataframe(table_rows(ranked), hide_index=True, width="stretch")
 
-st.subheader(":material/list_alt: Option details")
-st.caption("Warnings, grants and loan breakdown for each option.")
-for r in ranked:
-    with st.expander(f"{r['rank']}. {label(r)}", expanded=False):
-        bad = reasons(r, persona)
-        if r.get("cpf_lease_warning"):
-            st.warning(f"**CPF lease warning.** The typical remaining lease (about {r['remaining_lease_years']:.0f} years) does not cover "
-                       f"the youngest buyer (age {persona['youngest_buyer_age']}) to age {COVER}. CPF use and the HDB loan would be "
-                       "pro-rated down, so the cash needed is likely **higher** than shown. The tool does not model this reduction.")
-        st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
-        if r["kind"] == "bto" and r.get("classification") in ("Plus", "Prime"):
-            st.info(f"**{r['classification']} project.** On resale after the 10-year minimum occupation period, a share of the resale "
-                    "or valuation price (whichever is higher) is paid back to HDB (rate for this launch not yet recorded; "
-                    "past Plus projects 6% to 8%, Prime 9% to 14%). The whole flat cannot be rented out. Source: HDB launch pages.")
+# ---------- recommendation card ----------
+with st.container(border=True):
+    if top["meets_musts"] and n_pass == 1:
+        st.success(f"**The only option that meets your must-haves: {label(top)}**", icon=":material/verified:")
+    elif top["meets_musts"]:
+        st.success(f"**Recommended: {label(top)}** ({n_pass} options meet your must-haves)", icon=":material/verified:")
+    else:
+        st.warning("**No option meets all of your must-haves.** The comparison below is for information only.")
+    if top["meets_musts"]:
+        with st.container(horizontal=True):
+            st.metric("Estimated price", money(top["price"]), border=True,
+                      help=f"Typical range {band_text(top)}" if top.get("price_band") else None)
+            st.metric("Cash needed", money(top.get("upfront_required")), border=True, help="After grants and the loan")
+            st.metric("Monthly payment", money(top.get("monthly_payment")), border=True)
+            st.metric("Move in", "now" if top["wait_months"] == 0 else f"{top['wait_months']} months", border=True)
+        if top.get("cpf_lease_warning"):
+            st.warning(cpf_warning_short(top, persona) + ". See Details.", icon=":material/warning:")
+    st.markdown("**:material/bolt: TLDR**")
+    if not key_available():
+        st.info("Add OPENROUTER_API_KEY to a gitignored `.env` file to enable the AI explanation. "
+                "The ranking above does not depend on it: every number comes from the deterministic tools.")
+    elif st.button("Explain this result"):
+        client = LLMClient()
+        try:
+            with st.spinner("Asking the explainer..."):
+                out = guarded_run(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
+            answer = out["answer"].replace("$", "\\$")          # stop Markdown reading $...$ as LaTeX maths
+            if out["status"] == "refused":
+                st.warning(answer)
+            else:
+                st.markdown(answer)
+            st.caption(f"Tools called: {', '.join(n for n, _ in out['tool_calls']) or 'none'}. LLM spend so far: ${client.spent():.4f}.")
+        except BudgetExceeded as e:
+            st.error(f"Spend ceiling reached; no call made. {e}")
+        except Exception as e:                                   # network, HTTP or key errors: the ranking still stands
+            st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
+
+tab_compare, tab_details, tab_how = st.tabs([":material/compare_arrows: Compare options", ":material/list_alt: Details",
+                                              ":material/help: How it works"])
+
+with tab_compare:
+    st.subheader("Why each option scored as it did")
+    st.caption("Bars are weighted criterion scores and add up to each option's total. Options that fail a must-have are greyed out.")
+    long = pd.DataFrame([{"Option": label(r), "Criterion": k.capitalize(), "Weighted score": w[k] * r[f"score_{k}"],
+                          "Meets must-haves": r["meets_musts"]} for r in ranked for k in w])
+    chart = alt.Chart(long).mark_bar(stroke="white", strokeWidth=1).encode(
+        y=alt.Y("Option:N", sort=[label(r) for r in ranked], axis=alt.Axis(labelLimit=500, title=None)),
+        x=alt.X("Weighted score:Q", title="Weighted score (sums to the option's total)"),
+        color=alt.condition(alt.datum["Meets must-haves"], alt.Color("Criterion:N", legend=alt.Legend(title="Criterion")), alt.value("#c9c9c9")),
+        tooltip=["Option", "Criterion", alt.Tooltip("Weighted score:Q", format=".3f"), "Meets must-haves"],
+    ).properties(height=60 * len(ranked) + 40)
+    st.altair_chart(chart, width="stretch")
+    passing = [r for r in ranked if r["meets_musts"]]
+    failing = [r for r in ranked if not r["meets_musts"]]
+    st.subheader(":material/check_circle: Meets your must-haves")
+    if passing:
+        st.dataframe(compact_pass(passing), hide_index=True, width="stretch")
+        st.caption("BTO prices show the estimate and, in brackets, the typical range.")
+    else:
+        st.write("None of the options meets all of your must-haves. The cash needed for each is in \"Why it fails\".")
+    if failing:
+        st.subheader(":material/cancel: Doesn't meet must-haves")
+        st.dataframe(compact_fail(failing), hide_index=True, width="stretch")
+
+with tab_details:
+    st.caption("Warnings, grants and loan breakdown for each option.")
+    for r in ranked:
+        with st.expander(f"{r['rank']}. {label(r)}", expanded=False):
+            bad = reasons(r, persona)
+            if r.get("cpf_lease_warning"):
+                st.warning(f"**CPF lease warning.** The typical remaining lease (about {r['remaining_lease_years']:.0f} years) does not cover "
+                           f"the youngest buyer (age {persona['youngest_buyer_age']}) to age {COVER}. CPF use and the HDB loan would be "
+                           "pro-rated down, so the cash needed is likely **higher** than shown. The tool does not model this reduction.")
+            st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
+            if r["kind"] == "bto" and r.get("classification") in ("Plus", "Prime"):
+                st.info(f"**{r['classification']} project.** On resale after the 10-year minimum occupation period, a share of the resale "
+                        "or valuation price (whichever is higher) is paid back to HDB (rate for this launch not yet recorded; "
+                        "past Plus projects 6% to 8%, Prime 9% to 14%). The whole flat cannot be rented out. Source: HDB launch pages.")
+            if r["kind"] == "bto":
+                st.write(f"Estimated price = typical recent resale price of similar flats with 80+ years of lease left, {money(r['benchmark_price'])} ({window(r)}), less a {disc:.0%} BTO discount "
+                         f"(HDB has not published prices for this project). Price band at the calibrated {lo:.0%} to {hi:.0%} discount range: "
+                         f"{band_text(r)}. Estimated completion {r['est_completion']}.")
+            st.write(f"Typical resale price from {r['bench_n']} sales ({BASIS.get(r['bench_basis'], r['bench_basis'])}), ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
+            if r.get("loan") is not None:
+                st.write(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}, "
+                         f"Proximity Housing Grant {money(r.get('proximity_grant', 0))}); "
+                         f"loan {money(r['loan'])}; monthly payment {money(r['monthly_payment'])} "
+                         f"({r['msr_share']:.0%} of income, cap {A['hdb_housing_loan']['msr_max_share_of_gross_income']['value']:.0%}).")
+            if r.get("grant_capped"):
+                st.write("The grant exceeds 95% of the price, so HDB requires 5% of the price from CPF or cash; no loan is needed.")
+
+    with st.expander("All figures (grants, price basis, criterion scores)", icon=":material/table_view:"):
+        st.dataframe(table_rows(ranked), hide_index=True, width="stretch")
+
+with tab_how:
+    st.subheader("About the November 2026 launch")
+    btos = [r for r in ranked if r["kind"] == "bto"]
+    st.markdown(f"HDB launched seven BTO projects in November 2026. This tool has **{len({r['hdb_project_name'] for r in btos})} of them** "
+                f"on file for a {friendly(persona['flat_type'])} and compares them with buying resale now.")
+    st.info("When this tool was designed (October 2026), HDB had not yet released official prices for these projects, so the "
+            "tool estimates them. HDB has since published indicative price ranges in the annex linked at the top; the tool keeps "
+            "its own estimate so the same method works for future launches before prices are out.", icon=":material/info:")
+    lines = []
+    for r in sorted(ranked, key=lambda x: (x["kind"] != "bto", x.get("similar_to_price") is not None, x["option"])):
         if r["kind"] == "bto":
-            st.write(f"Estimated price = typical recent resale price of similar flats with 80+ years of lease left, {money(r['benchmark_price'])} ({window(r)}), less a {disc:.0%} BTO discount "
-                     f"(HDB has not published prices for this project). Price band at the calibrated {lo:.0%} to {hi:.0%} discount range: "
-                     f"{band_text(r)}. Estimated completion {r['est_completion']}.")
-        st.write(f"Typical resale price from {r['bench_n']} sales ({BASIS.get(r['bench_basis'], r['bench_basis'])}), ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
-        if r.get("loan") is not None:
-            st.write(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}, "
-                     f"Proximity Housing Grant {money(r.get('proximity_grant', 0))}); "
-                     f"loan {money(r['loan'])}; monthly payment {money(r['monthly_payment'])} "
-                     f"({r['msr_share']:.0%} of income, cap {A['hdb_housing_loan']['msr_max_share_of_gross_income']['value']:.0%}).")
-        if r.get("grant_capped"):
-            st.write("The grant exceeds 95% of the price, so HDB requires 5% of the price from CPF or cash; no loan is needed.")
-
-st.header(":material/help: FAQ")
-FAQ = [
-    ("How is the BTO price estimated?",
-     f"From what similar resale flats with 80+ years of lease left sold for recently (the typical recent resale price), less a "
-     f"{A0['bto_price_discount']['value']:.0%} discount. The discount was calibrated on HDB's published prices for seven launches "
-     f"(Oct 2024 to Nov 2026). The price band shows the typical range ({lo:.0%} to {hi:.0%}). It is still an estimate: HDB's own "
-     "ranges for these projects are in the price annex linked above."),
-    ("How reliable is the discount?",
-     "Held out one launch at a time, the calibrated discount put the estimate inside HDB's published range for 47 of 54 4-room "
-     "projects (the old 30% assumption: 38 of 54). It is one number for all project classes: Plus and Prime projects were not "
-     "discounted more than Standard ones, the discount has drifted up about 1 point per launch, and it varies by town."),
-    ("Why does the resale-elsewhere option cost more than the BTO?",
-     "It is the town whose typical resale price (80+ years of lease left) is closest to the cheapest BTO estimate. No town's "
-     "typical resale flat of this size sells near a BTO price, so the gap is shown. Smaller flats or older leases cost less. "
-     "The tool does not search for resale flats within your budget; if you want to explore that, a property agent can "
-     "advise on specific listings."),
-    ("What is the CPF lease warning?",
-     f"When a flat's remaining lease does not cover the youngest buyer to age {COVER}, CPF use and the HDB loan are reduced. "
-     "The tool flags this but does not reduce them, so the cash needed on flagged rows is understated."),
-    ("What does the tool not model?",
-     "The flat's value at MOP (when it can first be resold), waiting for the next launch, commute, amenities, "
-     "whether you are really within 4 km of your parents (you declare it), bank loans, singles and second-timers. The benchmark does not control for flat model, and the "
-     "lease check uses each option's typical (median) lease, not each flat."),
-    ("Where do the grant and loan figures come from?",
-     "From official HDB and CPF pages, kept in one configuration file with the source and date of each figure. Some details are "
-     "still unverified. For your own figures, apply for an HFE letter on the HDB Flat Portal."),
-]
-for q, ans in FAQ:
-    with st.expander(q, icon=":material/help_outline:"):
-        st.markdown(ans)
-with st.expander("Where would the recommendation change? (sensitivity, default settings)", icon=":material/insights:"):
-    report = ROOT / "agent_generated" / "outputs" / "sensitivity_report.md"
-    st.markdown(report.read_text() if report.exists() else "Run `python -m src.sensitivity` to generate the report.")
+            lines.append(f"- 🏗️ **{r['hdb_project_name'] or label(r)}** ({r['town'].title()}, {r.get('classification') or 'class n/a'}), "
+                         f"est. completion {r['est_completion']}")
+        elif r.get("similar_to_price") is not None:
+            gap = r["price"] - r["similar_to_price"]
+            lines.append(f"- 🧭 **Resale in another town at the closest price:** {r['town'].title()}, {money(r['price'])} "
+                         f"({'+' if gap >= 0 else '−'}{money(abs(gap))} vs the cheapest BTO estimate). "
+                         "The tool does not search for flats within your budget; a property agent can help with that.")
+        else:
+            lines.append(f"- 🏠 **{label(r)}**")
+    st.markdown("**Options compared**\n" + "\n".join(lines))
+    st.subheader("FAQ")
+    FAQ = [
+        ("How is the BTO price estimated?",
+         f"From what similar resale flats with 80+ years of lease left sold for recently (the typical recent resale price), less a "
+         f"{A0['bto_price_discount']['value']:.0%} discount. The discount was calibrated on HDB's published prices for seven launches "
+         f"(Oct 2024 to Nov 2026). The price band shows the typical range ({lo:.0%} to {hi:.0%}). It is still an estimate: HDB's own "
+         "ranges for these projects are in the price annex linked above."),
+        ("How reliable is the discount?",
+         "Held out one launch at a time, the calibrated discount put the estimate inside HDB's published range for 47 of 54 4-room "
+         "projects (the old 30% assumption: 38 of 54). It is one number for all project classes: Plus and Prime projects were not "
+         "discounted more than Standard ones, the discount has drifted up about 1 point per launch, and it varies by town."),
+        ("Why does the resale-elsewhere option cost more than the BTO?",
+         "It is the town whose typical resale price (80+ years of lease left) is closest to the cheapest BTO estimate. No town's "
+         "typical resale flat of this size sells near a BTO price, so the gap is shown. Smaller flats or older leases cost less. "
+         "The tool does not search for resale flats within your budget; if you want to explore that, a property agent can "
+         "advise on specific listings."),
+        ("What is the CPF lease warning?",
+         f"When a flat's remaining lease does not cover the youngest buyer to age {COVER}, CPF use and the HDB loan are reduced. "
+         "The tool flags this but does not reduce them, so the cash needed on flagged rows is understated."),
+        ("What does the tool not model?",
+         "The flat's value at MOP (when it can first be resold), waiting for the next launch, commute, amenities, "
+         "whether you are really within 4 km of your parents (you declare it), bank loans, singles and second-timers. The benchmark does not control for flat model, and the "
+         "lease check uses each option's typical (median) lease, not each flat."),
+        ("Where do the grant and loan figures come from?",
+         "From official HDB and CPF pages, kept in one configuration file with the source and date of each figure. Some details are "
+         "still unverified. For your own figures, apply for an HFE letter on the HDB Flat Portal."),
+    ]
+    for q, ans in FAQ:
+        with st.expander(q, icon=":material/help_outline:"):
+            st.markdown(ans)
+    with st.expander("Where would the recommendation change? (sensitivity, default settings)", icon=":material/insights:"):
+        report = ROOT / "agent_generated" / "outputs" / "sensitivity_report.md"
+        st.markdown(report.read_text() if report.exists() else "Run `python -m src.sensitivity` to generate the report.")

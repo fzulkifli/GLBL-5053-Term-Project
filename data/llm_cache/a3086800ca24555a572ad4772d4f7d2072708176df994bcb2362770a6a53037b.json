@@ -1,0 +1,46 @@
+{
+ "id": "gen-1794701151-xVYfiQ4go0YRGhdZY4Ug",
+ "object": "chat.completion",
+ "created": 1794701151,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang resale now, older / all leases (4-room)** ranks first and meets your must-haves.\n\nIt scores highest (0.617) because it delivers what matters most to you: your preferred town (Sembawang), no waiting, and immediate affordability. You need $73,235 cash against savings of $80,000, with a monthly payment of $1,800. The property has 90 years remaining lease, well above your 60-year minimum.\n\n**Sembawang BTO (4-room)** also passes your must-haves but ranks second (0.551). It's cheaper upfront ($50,750 cash needed) and has a lower monthly payment ($1,371), but requires waiting 34 months. The resale option wins because you prioritize avoiding the wait.\n\nBoth options are affordable and meet your requirements. The resale choice gets you into Sembawang immediately.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 2171,
+  "completion_tokens": 210,
+  "total_tokens": 2381,
+  "cost": 0.003221,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.003221,
+   "upstream_inference_prompt_cost": 0.002171,
+   "upstream_inference_completions_cost": 0.00105
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

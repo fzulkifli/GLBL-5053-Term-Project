@@ -71,7 +71,7 @@ def first_named(answer: str, options: list[dict]) -> dict | None:
     low = answer.lower()
     hits = []
     for o in options:
-        m = option_pattern(o["name"]).search(low)
+        m = option_pattern(o["name"]).search(low) or (o.get("alias") and option_pattern(o["alias"]).search(low))
         if m:
             hits.append((m.start(), o))
     return min(hits, key=lambda t: t[0])[1] if hits else None

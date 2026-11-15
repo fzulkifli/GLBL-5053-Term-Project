@@ -119,6 +119,16 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     return row
 
 
+PLAIN_NAMES = [("lease > 80 yrs", "80+ years of lease left"), ("older / all leases", "including older flats")]
+
+
+def plain_name(display_name: str) -> str:
+    """Plain-English option name shown to users and the AI explainer (added 2026-11-14)."""
+    for old, new in PLAIN_NAMES:
+        display_name = display_name.replace(old, new)
+    return display_name
+
+
 def friendly_flat(flat_type: str) -> str:
     return flat_type.replace(" ROOM", "-room").title().replace("-Room", "-room")
 
