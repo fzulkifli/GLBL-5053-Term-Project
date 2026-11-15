@@ -278,8 +278,13 @@ with st.container(border=True):
         except Exception as e:                                   # network, HTTP or key errors: the ranking still stands
             st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
 
+st.header(":material/explore: Explore your results")
+st.html("""<style>            /* user request 2026-11-14: larger main tabs; scoped to this tab group's key */
+.st-key-main_tabs [role="tab"] { padding: 0.7rem 1.4rem; }
+.st-key-main_tabs [role="tab"] p { font-size: 1.25rem; font-weight: 700; }
+</style>""")
 tab_compare, tab_details, tab_how = st.tabs([":material/compare_arrows: Compare options", ":material/list_alt: Details",
-                                              ":material/help: How it works"])
+                                              ":material/help: How it works"], key="main_tabs")
 
 with tab_compare:
     st.subheader("Why each option scored as it did")
