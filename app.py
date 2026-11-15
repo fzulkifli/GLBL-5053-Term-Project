@@ -18,7 +18,7 @@ from src.household import ROOT, evaluate_persona, load_yaml, plain_name
 from src.llm import BudgetExceeded, LLMClient, key_available
 from src.scoring import normalised, score_options
 
-st.set_page_config(page_title="BTO decision support", page_icon="🏠", layout="wide")
+st.set_page_config(page_title="BTO decision support", page_icon="🏠", layout="wide", initial_sidebar_state="expanded")
 
 
 @st.cache_data
@@ -246,7 +246,7 @@ def compact_fail(rs):
 st.header(":material/help: How it works")
 with st.container(horizontal=True):
     for icon, title, text in (
-        (":material/edit_note:", "1. Tell us about your household", "Income, savings, flat size, town and your must-haves, in the sidebar."),
+        (":material/edit_note:", "1. Tell us about your household", "Income, savings, flat size, town and your must-haves, in the **sidebar on the left** (if it is closed, click **»** at the top left)."),
         (":material/price_check:", "2. We estimate prices",
          f"From recent resale prices of similar flats. BTO prices are {A0['bto_price_discount']['value']:.0%} below them, calibrated on seven past launches."),
         (":material/fact_check:", "3. We check your must-haves", "Eligibility, cash needed after grants and loan, move-in time, lease left."),
