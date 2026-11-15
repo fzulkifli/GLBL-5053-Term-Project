@@ -109,3 +109,19 @@ def test_closest_price_elsewhere_option():
     alt = alt[0]
     assert alt["town"] != p2["preferred_town"] and alt["bench_confidence"] in ("high", "medium")
     assert alt["similar_to_price"] == min(r["price"] for r in rows if r["kind"] == "bto")
+
+
+def test_proximity_housing_grant_resale_only():
+    """AI-generated 2026-11-14: PHG $30,000 living with parents, $20,000 within 4 km; resale only; self-declared."""
+    for prox, amt in ((None, 0), ("near", 20000), ("with", 30000)):
+        p = {**P1, "parents_proximity": prox}
+        res = h.evaluate_option(p, "r", "resale", 600000, A, 0)
+        bto = h.evaluate_option(p, "b", "bto", 400000, A, 42)
+        assert res["proximity_grant"] == amt and res["total_grants"] == 50000 + 80000 + amt
+        assert bto["proximity_grant"] == 0
+
+
+def test_proximity_grant_not_applied_to_other_town_option():
+    p2 = {**next(p for p in h.load_yaml("personas.yaml")["personas"] if p["id"] == "P2"), "parents_proximity": "with"}
+    rows = h.evaluate_persona(p2)
+    assert all(r["proximity_grant"] == (30000 if r["town"] == "BEDOK" else 0) for r in rows if r["kind"] == "resale")

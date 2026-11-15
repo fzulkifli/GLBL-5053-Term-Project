@@ -101,7 +101,7 @@ with st.sidebar:
 
     def reset_inputs():
         for k in list(st.session_state):
-            if k.startswith(("income_", "savings_", "town_", "lease_", "wait_", "w_", "flat_", "preset_", "age_")) or k in ("disc", "build"):
+            if k.startswith(("income_", "savings_", "town_", "lease_", "wait_", "w_", "flat_", "preset_", "age_", "prox_")) or k in ("disc", "build"):
                 del st.session_state[k]
     st.button("Reset to persona defaults", on_click=reset_inputs)
     st.caption(base["household"] + ". " + base["tests"])
@@ -136,6 +136,12 @@ with st.sidebar:
                                                    "Nearly new (95+ years)": 95},
                                                   base["min_remaining_lease_years"], f"lease_{pid}", "years", 99, 1)
     st.caption("The lease check uses the typical (median) remaining lease of each option's comparable sales, not each flat.")
+    prox = {"No": None, "Yes, live with them": "with", "Yes, within 4 km of them": "near"}
+    persona["parents_proximity"] = prox[st.selectbox("Will you live with or near your parents (within 4 km)?", list(prox),
+                                                     key=f"prox_{pid}",
+                                                     help="Proximity Housing Grant for resale flats: $30,000 living together, "
+                                                          "$20,000 within 4 km. Applied to resale in your chosen town only. You declare this; "
+                                                          "the tool does not check distances.")]
     persona["youngest_buyer_age"] = st.number_input("Age of the youngest buyer", 21, 70,
                                                     int(base.get("youngest_buyer_age") or 30), 1, key=f"age_{pid}",
                                                     help="Used only for the CPF lease warning. Default 30 is an assumption.")
@@ -313,7 +319,8 @@ for r in ranked:
                      f"{band_text(r)}. Estimated completion {r['est_completion']}.")
         st.write(f"Typical resale price from {r['bench_n']} sales ({BASIS.get(r['bench_basis'], r['bench_basis'])}), ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
         if r.get("loan") is not None:
-            st.write(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}); "
+            st.write(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}, "
+                     f"Proximity Housing Grant {money(r.get('proximity_grant', 0))}); "
                      f"loan {money(r['loan'])}; monthly payment {money(r['monthly_payment'])} "
                      f"({r['msr_share']:.0%} of income, cap {A['hdb_housing_loan']['msr_max_share_of_gross_income']['value']:.0%}).")
         if r.get("grant_capped"):
@@ -339,8 +346,8 @@ FAQ = [
      f"When a flat's remaining lease does not cover the youngest buyer to age {COVER}, CPF use and the HDB loan are reduced. "
      "The tool flags this but does not reduce them, so the cash needed on flagged rows is understated."),
     ("What does the tool not model?",
-     "The flat's value at MOP (when it can first be resold), waiting for the next launch, commute, amenities, parents' location "
-     "(Proximity Housing Grant), bank loans, singles and second-timers. The benchmark does not control for flat model, and the "
+     "The flat's value at MOP (when it can first be resold), waiting for the next launch, commute, amenities, "
+     "whether you are really within 4 km of your parents (you declare it), bank loans, singles and second-timers. The benchmark does not control for flat model, and the "
      "lease check uses each option's typical (median) lease, not each flat."),
     ("Where do the grant and loan figures come from?",
      "From official HDB and CPF pages, kept in one configuration file with the source and date of each figure. Some details are "

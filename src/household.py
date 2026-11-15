@@ -50,6 +50,13 @@ def cpf_housing_grant_resale(income: float, flat_type: str, a: dict) -> int:
     return g["up_to_2_to_4_room"] if flat_type in ("2 ROOM", "3 ROOM", "4 ROOM") else g["up_to_5_room_or_bigger"]
 
 
+def proximity_grant_resale(proximity: str | None, a: dict) -> int:
+    """Proximity Housing Grant for a family buying resale: "with" parents/child $30,000, "near" (within 4 km) $20,000.
+    Self-declared by the household (the tool has no geocoding). No income ceiling. Not available for BTO."""
+    g = a["proximity_housing_grant_resale"]
+    return {"with": g["family_live_with"], "near": g["family_live_near"]}.get(proximity, 0)
+
+
 def monthly_payment(principal: float, annual_rate: float, years: int) -> float:
     r, n = annual_rate / 12, years * 12
     return principal / n if r == 0 else principal * r / (1 - (1 + r) ** -n)
@@ -73,7 +80,8 @@ def evaluate_option(persona: dict, label: str, kind: str, price: float | None, a
     income, flat_type = persona["income_monthly"], persona["flat_type"]
     ehg = ehg_amount(income, a)
     cpf = cpf_housing_grant_resale(income, flat_type, a) if kind == "resale" else 0
-    row.update(ehg=ehg, cpf_housing_grant=cpf, total_grants=ehg + cpf)
+    phg = proximity_grant_resale(persona.get("parents_proximity"), a) if kind == "resale" else 0
+    row.update(ehg=ehg, cpf_housing_grant=cpf, proximity_grant=phg, total_grants=ehg + cpf + phg)
     ceilings = a["income_ceilings_monthly_household"]
     if kind == "bto" and income > ceilings["family_new_flat"]["value"]:
         row.update(eligible_ok=False, eligibility_note=f"not eligible for a new flat at this income "
@@ -186,7 +194,8 @@ def similar_price_elsewhere(persona, resales, a, cfg, area, rows, bench_fn=bench
     if best is None:
         return None
     town, b = best
-    row = evaluate_option(persona, f"Buy resale now, closest price elsewhere ({town.title()} {persona['flat_type']})",
+    # the "live with / near parents" answer refers to the preferred town, so no Proximity Housing Grant here
+    row = evaluate_option({**persona, "parents_proximity": None}, f"Buy resale now, closest price elsewhere ({town.title()} {persona['flat_type']})",
                           "resale", b.median, a, a["resale_wait_months"]["value"], town=town, bench_n=b.n,
                           bench_step=b.step, bench_confidence=b.confidence, bench_basis="lease-matched",
                           display_name=f"{town.title()} resale now, closest price to the BTO ({friendly_flat(persona['flat_type'])})",
