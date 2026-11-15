@@ -19,8 +19,9 @@ def test_default_persona_recommends_bto():
     at = run()
     assert not at.exception
     assert "Sembawang BTO (4-room)" in at.success[0].value
-    assert len(at.dataframe) == 2                       # meets / doesn't meet must-haves
-    assert "Why it fails" in at.dataframe[1].value.columns and "Why it fails" not in at.dataframe[0].value.columns
+    assert len(at.dataframe) == 3                       # meets / doesn't meet must-haves / all figures (in an expander)
+    assert list(at.dataframe[1].value.columns) == ["Option", "Why it fails"]
+    assert "Why it fails" not in at.dataframe[0].value.columns
 
 
 def test_p2_recommends_older_resale():
@@ -63,10 +64,10 @@ def test_discount_default_is_calibrated_value_and_band_shown():
     d = yaml.safe_load(open(Path(APP).parent / "config" / "assumptions.yaml"))["bto_price_discount"]
     at = run()
     assert at.slider(key="disc").value == d["value"]
-    table = at.dataframe[0].value
-    col = next(c for c in table.columns if c.startswith("Price band"))
-    assert "33%" in col and "$" in table.loc[0, col]
-    assert "last 12 months" in table.loc[0, "Price basis"]
+    assert "$" in at.dataframe[0].value.loc[0, "Estimated price"] and " to " in at.dataframe[0].value.loc[0, "Estimated price"]
+    full = at.dataframe[-1].value
+    col = next(c for c in full.columns if c.startswith("Price band"))
+    assert "33%" in col and "last 12 months" in full.loc[0, "Price basis"]
     assert "only option" in at.success[0].value          # P1: exactly one option passes
 
 

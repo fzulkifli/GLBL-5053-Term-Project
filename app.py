@@ -288,16 +288,35 @@ elif st.button("Explain this result"):
         st.error(f"The explainer is unavailable ({type(e).__name__}). The ranking above is unaffected.")
 
 
+def compact_pass(rs):
+    df = pd.DataFrame([{
+        "Option": label(r),
+        "Estimated price": money(r["price"]) + (f" ({band_text(r)})" if r["kind"] == "bto" and r.get("price_band") else ""),
+        "Cash needed": money(r.get("upfront_required")), "Monthly payment": money(r.get("monthly_payment")),
+        "Move in (months)": r["wait_months"],
+        "Lease left (yrs)": None if r.get("remaining_lease_years") is None else round(r["remaining_lease_years"]),
+        "Score": round(r["score"], 2), "CPF warning": cpf_warning_short(r, persona),
+    } for r in rs])
+    return df if df["CPF warning"].any() else df.drop(columns="CPF warning")
+
+
+def compact_fail(rs):
+    return pd.DataFrame([{"Option": label(r), "Why it fails": "; ".join(reasons(r, persona))} for r in rs])
+
+
 passing = [r for r in ranked if r["meets_musts"]]
 failing = [r for r in ranked if not r["meets_musts"]]
 st.subheader(":material/check_circle: Meets your must-haves")
 if passing:
-    st.dataframe(table_rows(passing), hide_index=True, width="stretch")
+    st.dataframe(compact_pass(passing), hide_index=True, width="stretch")
+    st.caption("BTO prices show the estimate and, in brackets, the typical range.")
 else:
-    st.write("None of the options meets all of this household's must-haves.")
+    st.write("None of the options meets all of this household's must-haves. The cash needed for each is in \"Why it fails\".")
 if failing:
     st.subheader(":material/cancel: Doesn't meet must-haves")
-    st.dataframe(table_rows(failing), hide_index=True, width="stretch")
+    st.dataframe(compact_fail(failing), hide_index=True, width="stretch")
+with st.expander("Show all figures (grants, price basis, criterion scores)", icon=":material/table_view:"):
+    st.dataframe(table_rows(ranked), hide_index=True, width="stretch")
 
 st.subheader(":material/list_alt: Option details")
 st.caption("Warnings, grants and loan breakdown for each option.")
