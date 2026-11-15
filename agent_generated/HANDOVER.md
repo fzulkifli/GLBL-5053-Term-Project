@@ -93,11 +93,13 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 9. CLAUDE.md still says "BTO project data is hand-entered (5 to 8 projects)"; there are 2 projects (6 rows). Asked whether to fix; unanswered.
 
 ## Next steps
-1. Run the Fable planning prompt; then carry out `fable_plan.md` one step at a time (backtest first).
-2. Presentation, with a limitations slide drawn from `failure_log.md` and `evaluation_findings.md`.
-3. Update `agent_generated/diagrams/tool_overview.svg` and `.png` to show stages 9 and 10.
-4. Update `progress_log.md` for the professor at each milestone.
-5. Keep adding to `failure_log.md` whenever something breaks or a limit is found.
+1. Presentation (follow-up step 7; on hold until the user says), with a limitations slide drawn from `failure_log.md`, `evaluation_findings.md`, `backtest_report.md` and `stress_test_2026-11.md`. Then step 8: wrap-up and `git push`.
+2. Update `agent_generated/diagrams/tool_overview.svg` and `.png` to show stages 9 and 10, the backtest and the new app layout.
+3. Update `progress_log.md` and `failure_log.md` only when the user asks.
+
+### Later, by the user (added 2026-11-15 at the user's request; not started)
+4. **Lease-length model.** Estimate how remaining lease generally affects resale price, so the benchmark could be lease-adjusted instead of only filtered (today: two medians, 80+ years vs all leases, no adjustment inside each set; the 80+ comparables have a median of about 85 to 93 years, not 99, so part of the measured BTO discount pays for extra lease). Options discussed 2026-11-15: lease bands (60-79, 80-89, 90+; about 1 h, thinner samples) or a regression of price on remaining lease per town and flat type (about half a day; compare with Bala's table). Use `data/processed/resales_full.csv`; keep it a separate, deterministic step; re-run the backtest if the benchmark changes.
+5. **Commute time to the CBD or a town centre: decide whether to model it.** Not modelled today (optional criterion in CLAUDE.md). The issue raised 2026-11-15: the resale option is a town-wide benchmark, not one flat, so a distance can only be measured fairly per town (for example town centroid to Raffles Place via OneMap routing) or with geocoded comparables. Geocoding breaks the town-level, no-geocoding decision of 2026-10-20, so decide that first. Related: amenities are not scored for the same reason (display-only list for the BTO projects offered, needs the Nov 2026 launch page), and geocoded comparables within 1 to 2 km of each site would also address F23.
 
 ## Stage 9 and 10 key results (details in the files named)
 - Guardrails (`src/guardrails.py`): number-fidelity check, sparse-data refusal, no-tool-call flag, tightened prompt. The live re-run on P2 had no invented figure.
