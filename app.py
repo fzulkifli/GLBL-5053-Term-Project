@@ -280,7 +280,11 @@ elif st.button("Explain this result"):
     try:
         with st.spinner("Asking the explainer..."):
             out = guarded_run(Session(persona, weights, A, SC, CFG, resales, disc), "Which option fits this household best, and why?", client)
-        st.warning(out["answer"]) if out["status"] == "refused" else st.write(out["answer"])
+        answer = out["answer"].replace("$", "\\$")          # stop Markdown reading $...$ as LaTeX maths
+        if out["status"] == "refused":
+            st.warning(answer)
+        else:
+            st.markdown(answer)
         st.caption(f"Tools called: {', '.join(n for n, _ in out['tool_calls']) or 'none'}. LLM spend so far: ${client.spent():.4f}.")
     except BudgetExceeded as e:
         st.error(f"Spend ceiling reached; no call made. {e}")
