@@ -171,9 +171,6 @@ with st.sidebar:
         build = st.number_input("BTO build time for projects without an HDB estimate (months)", 24, 72,
                                 int(A0["bto_waiting_time"]["months_launch_to_key_collection"]["value"]), key="build")
 
-    with st.expander("Useful HDB and CPF tools", icon=":material/link:"):
-        for icon, name, url, what in TOOLS:
-            st.markdown(f"{icon} [{name}]({url})  \n<small>{what}</small>", unsafe_allow_html=True)
 
 if sum(weights.values()) <= 0:
     st.error("Set at least one criterion weight above zero.")
@@ -308,6 +305,11 @@ with tab_compare:
     if failing:
         st.subheader(":material/cancel: Doesn't meet must-haves")
         st.dataframe(compact_fail(failing), hide_index=True, width="stretch")
+    st.subheader(":material/arrow_forward: What's next?")
+    st.caption("This tool is for comparison only. These official tools help you check your own eligibility, grants and loan.")
+    for icon, name, url, what in TOOLS:
+        st.markdown(f"{icon} **[{name}]({url})**: {what}")
+    st.caption("To look for resale flats within your budget, a property agent can advise on specific listings.")
 
 with tab_details:
     st.caption("Warnings, grants and loan breakdown for each option.")
