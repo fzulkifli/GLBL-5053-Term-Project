@@ -259,7 +259,6 @@ with st.container(border=True):
             st.metric("Move in", "now" if top["wait_months"] == 0 else f"{top['wait_months']} months", border=True)
         if top.get("cpf_lease_warning"):
             st.warning(cpf_warning_short(top, persona) + ". See Details.", icon=":material/warning:")
-    st.markdown("**:material/bolt: TLDR**")
     if not key_available():
         st.info("Add OPENROUTER_API_KEY to a gitignored `.env` file to enable the AI explanation. "
                 "The ranking above does not depend on it: every number comes from the deterministic tools.")
