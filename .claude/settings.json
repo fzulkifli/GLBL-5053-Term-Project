@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/python -m pytest *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Edit(./notes_human/**)",
+      "Write(./notes_human/**)",
+      "Edit(./raw_materials/**)",
+      "Write(./raw_materials/**)"
+    ]
+  }
+}
