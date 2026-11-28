@@ -272,7 +272,8 @@ def extract(cfg: dict, raw_dir: Path | None = None) -> dict:
     files = {k: raw / v for k, v in cfg["files"].items()}
     missing = [str(p) for p in files.values() if not p.exists()]
     if missing:
-        raise FileNotFoundError("Missing raw files (download steps in config/map3d.yaml): "
+        raise FileNotFoundError("Missing raw files (download steps: README section 5, config/map3d.yaml). "
+                                "The app does not need them; they only rebuild data/processed/map3d/: "
                                 + ", ".join(missing))
     check_hashes(files, cfg.get("sha256", {}))
 

@@ -82,6 +82,7 @@ Note 2026-10-21: both HDB BTO detail pages returned HTTP 503, so no raw copies e
 | `agent_generated/records/session_6_log.md` | AI, at the user's request | Session 6 conversation and its files | 2026-11-22 | Step-by-step log of the 3D map session and the user's contributions |
 | `agent_generated/planning/things_to_highlight_in_the_report.md` | AI, at the user's request | Sessions 6 and 7 conversation; `analysis/benchmark_location_observation.md`; `outputs/backtest_report.md` | 2026-11-28 | **Local only** (gitignored, not on GitHub). Rationales and explanations to highlight in the final report |
 | Code clean-up (`requirements.txt` pinned; unused imports and parameters removed; `src/ingest.py` and `map_preview.py` removed) | AI, approved by the user | whole codebase | 2026-11-28 | Verified before applying: a baseline copy and a cleaned copy (fresh venv from the pinned requirements) ran tests and every pipeline command; outputs identical apart from run timestamps, and generated data identical to the committed files. Live LLM calls (agent, evaluation) not re-run |
+| `README.md` | AI, at the user's request | CLAUDE.md commands, config files, app.py, PROVENANCE.md | 2026-11-28 | Step-by-step guide (quick start, app use, pipeline steps, optional AI parts, 3D map rebuild, data sources, layout, limitations). Verified by following it in a fresh clone with a fresh venv: 126 tests pass, app and 3D map tab run, commands work. Public-facing; carries the user's credit line |
 
 ## Raw materials register
 | File | Source URL | Retrieved | SHA-256 | Notes |
