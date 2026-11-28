@@ -1,0 +1,44 @@
+[
+ {
+  "name": "Bayshore MRT Station",
+  "station_na": "BAYSHORE MRT STATION",
+  "lon": 103.94158330608437,
+  "lat": 1.312814733378945,
+  "n_exits": 5
+ },
+ {
+  "name": "Bedok MRT Station",
+  "station_na": "BEDOK MRT STATION",
+  "lon": 103.92941150425963,
+  "lat": 1.3239705415943168,
+  "n_exits": 3
+ },
+ {
+  "name": "Canberra MRT Station",
+  "station_na": "CANBERRA MRT STATION",
+  "lon": 103.82971217750564,
+  "lat": 1.443227401411478,
+  "n_exits": 5
+ },
+ {
+  "name": "Sembawang MRT Station",
+  "station_na": "SEMBAWANG MRT STATION",
+  "lon": 103.82001511665648,
+  "lat": 1.4489224371143137,
+  "n_exits": 4
+ },
+ {
+  "name": "Siglap MRT Station",
+  "station_na": "SIGLAP MRT STATION",
+  "lon": 103.92997897887473,
+  "lat": 1.3098544576876827,
+  "n_exits": 4
+ },
+ {
+  "name": "Tanah Merah MRT Station",
+  "station_na": "TANAH MERAH MRT STATION",
+  "lon": 103.94575888475583,
+  "lat": 1.32695951210127,
+  "n_exits": 2
+ }
+]

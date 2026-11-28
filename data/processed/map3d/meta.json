@@ -1,0 +1,96 @@
+{
+ "radius_m": 1200,
+ "buildings": 323,
+ "matched": 321,
+ "unmatched": 2,
+ "stations": [
+  "Bayshore MRT Station",
+  "Bedok MRT Station",
+  "Canberra MRT Station",
+  "Sembawang MRT Station",
+  "Siglap MRT Station",
+  "Tanah Merah MRT Station"
+ ],
+ "sites": [
+  {
+   "project_id": "BDK01",
+   "label": "Bayshore Oasis (BDK01)",
+   "centre_station": "BAYSHORE MRT STATION",
+   "site_parcel": {
+    "objectid": null,
+    "gpr": "3.5"
+   },
+   "centre": [
+    103.94132400199587,
+    1.3132364341299931
+   ],
+   "benchmark": {
+    "project_id": "BDK01",
+    "hdb_project_name": "Bayshore Oasis",
+    "town": "BEDOK",
+    "flat_type": "4 ROOM",
+    "area_sqm": 93.0,
+    "streets": [
+     "BEDOK STH RD",
+     "UPPER EAST COAST RD"
+    ],
+    "lease_min_years": 80,
+    "n": 52,
+    "step": "street",
+    "confidence": "medium",
+    "towns_used": [
+     "BEDOK"
+    ],
+    "median": 985444.0,
+    "as_of": "2026-10",
+    "blocks": 7,
+    "blocks_on_map": 7,
+    "blocks_missing": 0,
+    "sales_missing": 0
+   },
+   "site_objectid": 342326,
+   "site_distance_m": 55,
+   "site_confirmed": false
+  },
+  {
+   "project_id": "SBW01",
+   "label": "Sembawang Anchor (SBW01)",
+   "centre_station": "SEMBAWANG MRT STATION",
+   "site_parcel": {
+    "objectid": 345966,
+    "gpr": "3.5"
+   },
+   "centre": [
+    103.81599487975089,
+    1.457944461134855
+   ],
+   "benchmark": {
+    "project_id": "SBW01",
+    "hdb_project_name": "Sembawang Anchor",
+    "town": "SEMBAWANG",
+    "flat_type": "4 ROOM",
+    "area_sqm": 93.0,
+    "streets": [
+     "ADMIRALTY DR",
+     "ADMIRALTY LINK"
+    ],
+    "lease_min_years": 80,
+    "n": 236,
+    "step": "tight",
+    "confidence": "high",
+    "towns_used": [
+     "SEMBAWANG"
+    ],
+    "median": 650000.0,
+    "as_of": "2026-10",
+    "blocks": 69,
+    "blocks_on_map": 67,
+    "blocks_missing": 2,
+    "sales_missing": 5
+   },
+   "site_objectid": 345966,
+   "site_distance_m": 1093,
+   "site_confirmed": true
+  }
+ ]
+}

@@ -1,24 +1,30 @@
 # Handover: current state
 
-> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-15 (end of session 5). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; older snapshots are in `archive/`. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
+> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-22 (end of session 6). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; older snapshots are in `archive/`. Read this, then [../CLAUDE.md](../CLAUDE.md) and [../PROVENANCE.md](../PROVENANCE.md).
 
-## START HERE: status at the end of session 5 (2026-11-14 to 15)
-**Plan being executed:** `agent_generated/planning/fable_followup.md` (Claude Fable 5.1). Steps 0 to 6 are done. **Step 7 (presentation) is on hold until the user says**; step 8 (wrap-up, `git push`) follows it. Everything is committed locally; 113 tests pass; GitHub `origin` is many commits behind (not pushed).
+## START HERE: status at the end of session 6 (2026-11-22)
+**Session 6 built a standalone 3D site map on branch `feature/bayshore-3d-map`, kept out of `app.py` until the user decides how to integrate it (next session).** Nothing from this session is committed: the user stopped the first commit to see the render, and the session ended without one. The user's own uncommitted edits to `app.py` and `CLAUDE.md` (from before session 6) are in the working tree too; do not stage them with the map files. 124 tests pass.
 
-**What changed in session 5 (details in `records/progress_log.md`, `records/failure_log.md` F21 to F31):**
-- **Backtest** (`src/backtest.py`, `outputs/backtest_report.md`): seven HDB launches, leave-one-launch-out. Standard 4-room discount median 37.6% (IQR 32.9% to 41.0%, n 26); 47 of 54 inside HDB's range (old 30%: 38 of 54). Plus/Prime were not discounted more than Standard (F23). The backtest uses the town ladder only: no `nearby_streets` exist for the six earlier launches.
-- **Discount in the tool:** 0.38 with band 0.33 to 0.41 (`assumptions.yaml`, user decision: one number plus band; class, trend and town effects stated as limitations).
-- **Model additions:** income-ceiling must-have ($16,000); HDB's 5% rule when EHG > 95% of price (BTO); CPF lease warning (flag only, rule user-confirmed); Proximity Housing Grant (self-declared, preferred-town resale only); fifth option "resale elsewhere, closest price to the BTO" (no town is near the BTO price: gap shown; the app suggests a property agent for budget searches).
-- **Live projects:** BDK01 = Bayshore Oasis (Plus), SBW01 = Sembawang Anchor (Standard), user-confirmed; HDB annex waiting times 38 and 34 months. Sembawang BTO estimate $403,000 (inside HDB's range). Recommendations unchanged: P1 Sembawang BTO (0.551), P2 older Bedok resale.
-- **App redesigned** after two user reviews: header with annex and Flat Portal links; "How it works" (four steps + More: launch, FAQ, sensitivity); recommendation card (four metrics + AI explain button); two large tabs (Compare options with "What's next?" links; Details); sidebar groups; theme in `.streamlit/config.toml`; presets confirmed "for now".
-- **Stress test** (`scripts/stress_test.py`, `analysis/stress_test_2026-11.md`): 13 pass, 2 partial, 2 fixed.
+**The map** (renders and README in `agent_generated/outputs/map3d/`):
+- pydeck, one render with both BTO projects: HDB footprints (data.gov.sg) extruded by max floor level x 3 m (assumed); **orange blocks = the resales that set each 4-room BTO price**, reproducing the `src/household.py` lease-matched call (tests check median and n); grey-blue = other blocks within 1.2 km; MRT stations as points; site outlines from URA Master Plan 2019 parcels.
+- BDK01 Bayshore Oasis: 52 sales, 7 blocks, street step, median $985,444. Site = parcel 342326, **unconfirmed** (nearest GPR 3.5 parcel to Bayshore MRT; alternatives drawn faintly).
+- SBW01 Sembawang Anchor: 236 sales, 69 blocks (67 on the map), town step `tight`, median $650,000. Site = parcel 345966, matched to HDB's site graphic (user-supplied Straits Times screenshot).
+- Code: `src/map3d.py` (extract + deck), `config/map3d.yaml`, `map_preview.py` (Streamlit page with a view switch), `tests/test_map3d.py`, extracts in `data/processed/map3d/`. Commands: `.venv/bin/python -m src.map3d [--raw-dir DIR] [--html PATH] [--focus BDK01|SBW01]`; `.venv/bin/streamlit run map_preview.py`. Not yet added to CLAUDE.md (that file has the user's uncommitted edits; add the commands when the branch is merged).
+- Footprints have street codes, the property table street names; no published key, so `street_code_map` learns it from block-number overlap (92% of footprints nationwide).
+
+**Model observation from the map** (`analysis/benchmark_location_observation.md`; user: an observation, not a failure-log item): the BTO price benchmark selects by lease, not location. Near both sites the blocks are too old for the > 80-year filter, so Sembawang's price comes mostly from 2015-2020 blocks around Canberra, about 2 km away. Ties into next steps 5 to 7.
 
 **Waiting on the user:**
-1. Save the Nov 2026 launch page (recovery rates for Bayshore Sails, Bayshore Oasis, Merpati Meadow, Toa Payoh Hillside; also amenity details for an optional display-only list).
-2. Say when to start the presentation (step 7).
-3. The two open decisions in Next steps (items 4 and 5); items 6 and 7 are the user's own later work.
+1. **Copy the raw files into `raw_materials/`** (Claude is denied writes there). They are only in the session scratchpad, which can be wiped; registered in PROVENANCE.md with SHA-256 as "pending copy". If the scratchpad is gone, re-download the four data.gov.sg datasets (ids in `config/map3d.yaml`) and check the hashes; the Sembawang graphic would need the user again.
+   `mkdir -p raw_materials/data_gov_sg_2026-11-22 && cp /private/tmp/claude-501/-Users-fazzy-Desktop-GLBL-5053-Term-Project/fc8a4ab5-f64a-4b3f-9919-e06f250a1591/scratchpad/downloads/* raw_materials/data_gov_sg_2026-11-22/ && cp /private/tmp/claude-501/-Users-fazzy-Desktop-GLBL-5053-Term-Project/fc8a4ab5-f64a-4b3f-9919-e06f250a1591/images/3.png raw_materials/sembawang_anchor_site_graphic_2026-11-22.png`
+2. **Decide how (and whether) to integrate the map into the tool**, then commit the branch and merge.
+3. Confirm the Bayshore Oasis parcel (a site graphic like the Sembawang one would settle it).
+4. Carried over from session 5: save the Nov 2026 launch page (recovery rates, amenities); say when to start the presentation (step 7); the open decisions in Next steps 4 and 5.
 
 **Session practice:** credits are limited; update this section after every step. Update `progress_log.md` and `failure_log.md` only when the user asks.
+
+### Session 5 summary (2026-11-14 to 15)
+Plan executed: `agent_generated/planning/fable_followup.md`, steps 0 to 6 done; step 7 (presentation) on hold until the user says; step 8 (wrap-up, `git push`) follows. GitHub `origin` is many commits behind. Changes (details in `records/progress_log.md`, `records/failure_log.md` F21 to F31): discount backtest over seven launches (4-room Standard median 37.6%, IQR 32.9% to 41.0%; tool uses 0.38, band 0.33 to 0.41); income-ceiling must-have; 5% rule; CPF lease warning; Proximity Housing Grant; fifth option "resale elsewhere"; live projects BDK01 Bayshore Oasis (Plus) and SBW01 Sembawang Anchor (Standard); app redesign; stress test (13 pass, 2 partial, 2 fixed).
 
 ## What the tool claims (framing, agreed with the user 2026-10-22)
 **Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.** Use this wording in the app, diagram and write-ups.
@@ -42,7 +48,7 @@
 | 9 Guardrails | **Built 2026-11-09; confirmed by user 2026-11-09.** `src/guardrails.py`: number-fidelity check (flags figures no tool returned; catches the live "$30,821"), refusal when no option has a price, flag when no tool was called, tightened prompt. 87 tests pass. Live re-run P2 2026-11-09: status ok, no invented figure, claims hand-checked correct, total spend $0.0109 |
 | 10 Evaluation | **Built and run 2026-11-09; confirmed by user 2026-11-09.** `src/evaluate.py`, `config/evaluation.yaml`, report `evaluation_report.md`, interpretation `evaluation_findings.md` (read its caveats). 3 models x 2 personas x 3 conditions x 5 runs; spend so far $0.54. Not done: free-text box, adversarial questions, human grading of reasons |
 
-87 tests pass (`.venv/bin/python -m pytest tests -q`). Everything is committed locally; see `git log`. Total LLM spend to date $0.54 of the $2 ceiling.
+124 tests pass on the map branch (`.venv/bin/python -m pytest tests -q`). Everything is committed locally; see `git log`. Total LLM spend to date $0.54 of the $2 ceiling.
 
 ## How the prototype was built (five sessions)
 Session 5 (2026-11-14 to 15): Fable planning and critique, discount backtest over seven launches, calibrated discount in the tool, new model rules and inputs, stress test, two rounds of UI review and a redesign.
@@ -75,6 +81,7 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 9. CLAUDE.md still says "BTO project data is hand-entered (5 to 8 projects)"; there are 2 projects (6 rows). Asked whether to fix; unanswered.
 
 ## Next steps
+0. **3D map (session 6):** user to decide integration (for example a tab or expander in the app, or presentation visuals only), then commit and merge `feature/bayshore-3d-map`. Copy the raw files first (START HERE). The map's coordinates could also support item 7.
 1. Presentation (follow-up step 7; on hold until the user says), with a limitations slide drawn from `failure_log.md`, `evaluation_findings.md`, `backtest_report.md` and `stress_test_2026-11.md`. Then step 8: wrap-up and `git push`.
 2. Update `agent_generated/diagrams/tool_overview.svg` and `.png` to show stages 9 and 10, the backtest and the new app layout.
 3. Update `progress_log.md` and `failure_log.md` only when the user asks.
@@ -107,6 +114,7 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 Two more personas; more BTO projects (add rows to the CSV); coordinate-based matching (OneMap); control for flat model in the benchmark; value at MOP; "wait for the next launch"; a per-flat lease filter; critic agent (stretch).
 
 ## Where things are
+- 3D map (branch `feature/bayshore-3d-map`, uncommitted): `src/map3d.py`, `config/map3d.yaml`, `map_preview.py`, `tests/test_map3d.py`, `data/processed/map3d/`, renders in `agent_generated/outputs/map3d/`.
 - Code: `src/` (`clean.py`, `comparables.py`, `benchmark.py`, `household.py`, `scoring.py`, `sensitivity.py`, `llm.py`, `agent.py`, `guardrails.py`, `evaluate.py`; `ingest.py` unused), `app.py`, tests in `tests/`.
 - Config: `config/` (`comparables.yaml`, `assumptions.yaml`, `scoring.yaml`, `personas.yaml`, `llm.yaml`, `evaluation.yaml`).
 - Data: `raw_materials/` (frozen, read-only, hashes in PROVENANCE.md), `data/processed/resales.csv` (78,158 rows), `logs/provenance.jsonl`. `data/llm_cache/` and `logs/llm_usage.jsonl` hold all live LLM responses and spend. `raw_materials/hdb_nov2026_bto_annex_a.pdf` is HDB's Nov 2026 price annex.

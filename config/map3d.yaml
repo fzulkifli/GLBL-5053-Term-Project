@@ -1,0 +1,67 @@
+# 3D site map (feature branch feature/bayshore-3d-map; not wired into app.py)
+# AI-generated (Claude Code), 2026-11-22. Display only: nothing here feeds the
+# benchmark, economics or scoring. Each value has a status.
+
+# Where the four data.gov.sg downloads live (copied in by the user 2026-11-28).
+# The URA Master Plan file (174 MB) is NOT in git (.gitignore); to rebuild the map:
+#   1. Open https://data.gov.sg/datasets/<id>/view for each id below and download
+#      the GeoJSON/CSV (or use the API: GET
+#      https://api-open.data.gov.sg/v1/public/api/datasets/<id>/poll-download, then
+#      fetch the "url" it returns).
+#   2. Save it under raw_dir with the exact file name below. Do not edit it.
+#   3. Run `python -m src.map3d`; it checks each file's SHA-256 against `sha256`.
+# data.gov.sg serves only the latest version, so a later download may differ; the
+# check then stops with an error. The committed extracts in processed_dir already
+# reproduce the map exactly, so the app does not need the raw files at all.
+raw_dir: raw_materials/data_gov_sg_2026-11-22
+files:
+  buildings: hdb_existing_building.geojson      # d_16b157c52ed637edd6ba1232e026258d
+  property_info: hdb_property_information.csv   # d_17f5382f26140b1fdae0ba2ef6239d2f
+  mrt_exits: lta_mrt_station_exit.geojson       # d_b39d3a0871985372d7e1637193335da5
+  land_use: ura_mp2019_land_use.geojson         # d_90d86daa5bfaa371668b84fa5f01424f (not in git)
+sha256:   # as downloaded 2026-11-22 (also in PROVENANCE.md)
+  buildings: b5b588623f3a18cbb4f97777a3cfe057fe5c6558d998a062e8d4c347142f5a71
+  property_info: d528ea2d6fc3f57ab4c8199ed15ea5eaac0109fe659e09ef91910dfe417af2eb
+  mrt_exits: 7a57cb14cf7c621203938e944f99b41891284e5e67876c43d9f8f3ee3aa88ee6
+  land_use: 916d45da449b8299162116f21d8f149d0da1f92d0188ff2946492ffc7ef42677
+
+# Small extracts written by `python -m src.map3d` and read by the preview page.
+processed_dir: data/processed/map3d
+
+# Buildings drawn: all HDB footprints within radius_m of each site's station,
+# plus every block whose resales set that site's BTO price, wherever it is.
+radius_m: 1200            # AI-proposed
+
+# One entry per BTO project. The station's exits locate the site; once a site
+# outline is found, the view and the radius centre on the outline instead.
+# Alternative parcels are drawn only while objectid is null (site unconfirmed).
+# site_parcel: a URA Master Plan 2019 residential parcel as the site outline,
+#   objectid null = the parcel with that GPR nearest the station. null = no outline.
+sites:
+  - project_id: BDK01
+    label: Bayshore Oasis (BDK01)
+    centre_station: BAYSHORE MRT STATION
+    # Status: UNCONFIRMED. Nearest GPR 3.5 parcel to Bayshore MRT, matching "Beside
+    # Bayshore MRT, along Bayshore Drive" (bto_projects.csv). Other GPR 3.5 parcels
+    # nearby are the other Bayshore BTO sites; check against HDB's site plan. MP2019
+    # predates the launch, so the parcel may not match the final boundary.
+    site_parcel: {objectid: null, gpr: "3.5"}
+  - project_id: SBW01
+    label: Sembawang Anchor (SBW01)
+    # bto_projects.csv gives no MRT; Sembawang MRT is the nearest station to the
+    # Admiralty Dr / Admiralty Link blocks (547 m), so it centres the view.
+    centre_station: SEMBAWANG MRT STATION
+    # Status: MATCHED 2026-11-22 to the HDB site graphic (Straits Times graphics,
+    # "Source: HDB", screenshot supplied by the user from sg.news.yahoo.com; not saved
+    # in raw_materials). Checked by shape and landmarks: south of Admiralty Lane, east
+    # of Sembawang Drive, ring of Admiralty Link blocks to the south; 3.4 ha, no HDB
+    # block inside. Still the MP2019 boundary, so approximate.
+    site_parcel: {objectid: 345966, gpr: "3.5"}
+
+# Extrusion. Status: AI assumption, about 3 m per storey; not an HDB figure.
+storey_height_m: 3.0
+
+# Benchmark overlay: colour the blocks whose resales set each site's BTO price.
+# Reproduces src/household.py exactly (same streets, area, config, lease-matched
+# filter); no new method.
+benchmark_flat_type: 4 ROOM     # both personas are 4 ROOM
