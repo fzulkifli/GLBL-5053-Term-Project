@@ -88,7 +88,8 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 - **Answered 2026-11-28:** amenities FAQ wording approved and added to the app; HDB's published Nov 2026 ranges stay out of the app, and the presentation quotes the leave-one-launch-out result instead (6 of 6 inside, mean abs error 7.4%), noting Nov 2026 is in the calibration set; the user's pre-session-6 edits committed (`bdec464`).
 - **Last feature done and confirmed by the user (stage 7 checked, 2026-11-28):** "3D map" tab in `app.py` (`8695457`). Features are frozen.
 - **Code clean-up done (2026-11-28, user-approved after a side-by-side test):** removed `src/ingest.py` and `map_preview.py`, unused imports and one unused parameter; pinned `requirements.txt` (Python 3.12.1; added `altair`, `pydeck`). Baseline and cleaned copies gave identical outputs; the cleaned copy ran from a fresh venv. 
-- **README written (2026-11-28)** and verified in a fresh clone. Next: Remotion demo (needs Node.js; ask before installing via Homebrew), HTML presentation, final report.
+- **README written (2026-11-28)** and verified in a fresh clone. 
+- **Node.js v26.13.1 / npm 11.20.0 installed by the user (2026-11-28, official macOS installer, /usr/local/bin).** Remotion plugin `remotion@remotion` installed (user scope); start a new session so it loads. Next: Remotion demo video from real app screenshots (no mocked numbers; credit line), then HTML presentation, final report.
 
 ## Next steps
 0. **3D map (session 6):** user to decide integration (for example a tab or expander in the app, or presentation visuals only), then commit and merge `feature/bayshore-3d-map`. Copy the raw files first (START HERE). The map's coordinates could also support item 7.
