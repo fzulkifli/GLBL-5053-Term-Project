@@ -8,3 +8,6 @@ __pycache__/
 # 3D map: URA Master Plan 2019 land use (174 MB, over GitHub's 100 MB limit).
 # Download instructions: config/map3d.yaml (and README). Hash-checked by src/map3d.py.
 raw_materials/data_gov_sg_2026-11-22/ura_mp2019_land_use.geojson
+
+# Local notes for the final report (user request 2026-11-28; not for GitHub)
+agent_generated/planning/things_to_highlight_in_the_report.md
