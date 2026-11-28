@@ -1,5 +1,9 @@
-pandas
-requests
-pytest
-pyyaml
-streamlit
+# Pinned to the versions the project was built and tested with (Python 3.12.1).
+pandas==3.0.6
+numpy==2.5.4
+pyyaml==6.0.3
+requests==2.34.2
+streamlit==1.66.1
+altair==6.3.0
+pydeck==0.9.3
+pytest==9.1.1

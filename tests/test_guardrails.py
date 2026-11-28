@@ -1,5 +1,4 @@
 """Stage 9 tests: number-fidelity check, sparse-data refusal, flagged answers. No network, no spend."""
-import json
 
 from src import agent, guardrails as g
 from tests.test_agent import Script, client, final, tool_call

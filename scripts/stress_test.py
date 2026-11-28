@@ -40,7 +40,7 @@ def _m(x):
     return "n/a" if x is None else f"${x:,.0f}"
 
 
-def app(persona_id=None, **sets):
+def app(persona_id=None):
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120).run()
     if persona_id:
         at.sidebar.selectbox(key="persona").set_value(persona_id).run()

@@ -86,7 +86,8 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 - **Bayshore Oasis plot:** stays unconfirmed (the user found no public site plan); state it as a limitation.
 - **Lease-length adjustment and commute time:** explored, not adopted, because of complexity. Wording agreed with care: commute is partly reflected in town-level resale prices; lease is handled by the > 80-year filter rather than captured implicitly (see `analysis/benchmark_location_observation.md`).
 - **Answered 2026-11-28:** amenities FAQ wording approved and added to the app; HDB's published Nov 2026 ranges stay out of the app, and the presentation quotes the leave-one-launch-out result instead (6 of 6 inside, mean abs error 7.4%), noting Nov 2026 is in the calibration set; the user's pre-session-6 edits committed (`bdec464`).
-- **Last feature built, awaiting the user's stage 7 check:** "3D map" tab in `app.py` (third tab, builds only when open, view switch for both sites or one; legend shared with `map_preview.py` via `legend_markdown`). 126 tests pass. Not committed until the user confirms.
+- **Last feature done and confirmed by the user (stage 7 checked, 2026-11-28):** "3D map" tab in `app.py` (`8695457`). Features are frozen.
+- **Code clean-up done (2026-11-28, user-approved after a side-by-side test):** removed `src/ingest.py` and `map_preview.py`, unused imports and one unused parameter; pinned `requirements.txt` (Python 3.12.1; added `altair`, `pydeck`). Baseline and cleaned copies gave identical outputs; the cleaned copy ran from a fresh venv. Next: step-by-step README, then the Remotion demo (needs Node.js), HTML presentation, final report.
 
 ## Next steps
 0. **3D map (session 6):** user to decide integration (for example a tab or expander in the app, or presentation visuals only), then commit and merge `feature/bayshore-3d-map`. Copy the raw files first (START HERE). The map's coordinates could also support item 7.
@@ -113,7 +114,7 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 4. The lease must-have uses the row's median remaining lease, not each flat's. A per-flat filter would be a model change.
 5. The two benchmarks can sit on different ladder steps or towns; always show each one's step and confidence.
 6. Validation limits in `clean.py` (area 20 to 400 sqm, lease <= 99 years) are my choices; they excluded nothing. 79 exact-duplicate rows are flagged and kept.
-7. `src/ingest.py` (API bulk download) never completed a valid run; the data came from a manual download. Do not refetch.
+7. The resale data came from a manual download (the API ingest script never worked and was removed 2026-11-28). Do not refetch.
 8. Sensitivity changes one assumption at a time (weights rescale the other two proportionally); joint changes are not explored.
 
 ## Future work (not implemented)
@@ -122,8 +123,8 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 Two more personas; more BTO projects (add rows to the CSV); coordinate-based matching (OneMap); control for flat model in the benchmark; value at MOP; "wait for the next launch"; a per-flat lease filter; critic agent (stretch).
 
 ## Where things are
-- 3D map (branch `feature/bayshore-3d-map`, uncommitted): `src/map3d.py`, `config/map3d.yaml`, `map_preview.py`, `tests/test_map3d.py`, `data/processed/map3d/`, renders in `agent_generated/outputs/map3d/`.
-- Code: `src/` (`clean.py`, `comparables.py`, `benchmark.py`, `household.py`, `scoring.py`, `sensitivity.py`, `llm.py`, `agent.py`, `guardrails.py`, `evaluate.py`; `ingest.py` unused), `app.py`, tests in `tests/`.
+- 3D map (branch `feature/bayshore-3d-map`, uncommitted): `src/map3d.py`, `config/map3d.yaml`, `tests/test_map3d.py`, `data/processed/map3d/`, renders in `agent_generated/outputs/map3d/`.
+- Code: `src/` (`clean.py`, `comparables.py`, `benchmark.py`, `household.py`, `scoring.py`, `sensitivity.py`, `llm.py`, `agent.py`, `guardrails.py`, `evaluate.py`, `map3d.py`), `app.py`, tests in `tests/`.
 - Config: `config/` (`comparables.yaml`, `assumptions.yaml`, `scoring.yaml`, `personas.yaml`, `llm.yaml`, `evaluation.yaml`).
 - Data: `raw_materials/` (frozen, read-only, hashes in PROVENANCE.md), `data/processed/resales.csv` (78,158 rows), `logs/provenance.jsonl`. `data/llm_cache/` and `logs/llm_usage.jsonl` hold all live LLM responses and spend. `raw_materials/hdb_nov2026_bto_annex_a.pdf` is HDB's Nov 2026 price annex.
 - Notes and outputs: `agent_generated/`, split into subfolders on 2026-11-14: `planning/` (proposal, workflow, research notes, `fable_prompt.md`, `fable_plan.md`), `curated_data/` (`bto_projects.csv` and review notes, Nov 2026 price transcription; backtest CSVs go here), `analysis/` (discount validation, grant verification, evaluation findings), `records/` (failure log, progress log), `outputs/` (script-written reports: cleaning, sensitivity, evaluation), `diagrams/`, `archive/` (old dated handovers). This file stays at the top.

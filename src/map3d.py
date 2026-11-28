@@ -4,8 +4,8 @@ AI-generated (Claude Code), 2026-11-22, on branch feature/bayshore-3d-map.
 Display only; nothing here feeds the benchmark, economics or scoring.
 Derives from four data.gov.sg datasets (see config/map3d.yaml, PROVENANCE.md).
 
-Run `python -m src.map3d` to write small extracts to data/processed/map3d/,
-then `streamlit run map_preview.py` to view (separate from app.py).
+Run `python -m src.map3d` to write small extracts to data/processed/map3d/;
+the app's "3D map" tab reads them.
 """
 from __future__ import annotations
 
@@ -405,7 +405,7 @@ def build_deck(processed_dir: Path, focus: str | None = None):
 
 
 def legend_markdown(meta: dict) -> str:
-    """Legend and per-site benchmark summary for the app tab and the preview page.
+    """Legend and per-site benchmark summary for the app's 3D map tab.
 
     Dollar signs are escaped so Streamlit Markdown does not read them as LaTeX.
     """

@@ -1,5 +1,4 @@
 """Stage 10 tests: metrics, aggregation and the run loop with a scripted fake transport. No network, no spend."""
-import json
 
 import pytest
 

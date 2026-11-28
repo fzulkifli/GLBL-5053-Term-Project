@@ -25,7 +25,7 @@ sha256:   # as downloaded 2026-11-22 (also in PROVENANCE.md)
   mrt_exits: 7a57cb14cf7c621203938e944f99b41891284e5e67876c43d9f8f3ee3aa88ee6
   land_use: 916d45da449b8299162116f21d8f149d0da1f92d0188ff2946492ffc7ef42677
 
-# Small extracts written by `python -m src.map3d` and read by the preview page.
+# Small extracts written by `python -m src.map3d` and read by the app's 3D map tab.
 processed_dir: data/processed/map3d
 
 # Buildings drawn: all HDB footprints within radius_m of each site's station,
