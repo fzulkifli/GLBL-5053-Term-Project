@@ -80,6 +80,14 @@ At discount 0.38 (2026-11-14): P1 recommends the Sembawang BTO (0.511), robust t
 8. **Remaining grant/loan uncertainties** (details in `grant_verification.md`): ceiling revision dates user-provided; extended-family $24,000 ceiling unverified; lower ceiling for short-lease/2-room Flexi; singles figures conflict; 2.6% loan rate moves quarterly. `proposal.md`, `workflow.md` not reviewed in full.
 9. CLAUDE.md still says "BTO project data is hand-entered (5 to 8 projects)"; there are 2 projects (6 rows). Asked whether to fix; unanswered.
 
+## Decisions closed 2026-11-28 (user)
+- **Feature freeze** after one last feature: the 3D map as a tab in the app. Then: (1) Remotion demo video, (2) code clean-up and a step-by-step README, (3) HTML class presentation, (4) final showcase report and debrief.
+- **Map branch committed and merged** into `main` (`51adf82`). The 174 MB Master Plan file is gitignored; download steps and SHA-256 in `config/map3d.yaml`.
+- **Bayshore Oasis plot:** stays unconfirmed (the user found no public site plan); state it as a limitation.
+- **Lease-length adjustment and commute time:** explored, not adopted, because of complexity. Wording agreed with care: commute is partly reflected in town-level resale prices; lease is handled by the > 80-year filter rather than captured implicitly (see `analysis/benchmark_location_observation.md`).
+- **Answered 2026-11-28:** amenities FAQ wording approved and added to the app; HDB's published Nov 2026 ranges stay out of the app, and the presentation quotes the leave-one-launch-out result instead (6 of 6 inside, mean abs error 7.4%), noting Nov 2026 is in the calibration set; the user's pre-session-6 edits committed (`bdec464`).
+- **Last feature built, awaiting the user's stage 7 check:** "3D map" tab in `app.py` (third tab, builds only when open, view switch for both sites or one; legend shared with `map_preview.py` via `legend_markdown`). 126 tests pass. Not committed until the user confirms.
+
 ## Next steps
 0. **3D map (session 6):** user to decide integration (for example a tab or expander in the app, or presentation visuals only), then commit and merge `feature/bayshore-3d-map`. Copy the raw files first (START HERE). The map's coordinates could also support item 7.
 1. Presentation (follow-up step 7; on hold until the user says), with a limitations slide drawn from `failure_log.md`, `evaluation_findings.md`, `backtest_report.md` and `stress_test_2026-11.md`. Then step 8: wrap-up and `git push`.

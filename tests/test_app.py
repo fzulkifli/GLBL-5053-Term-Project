@@ -90,4 +90,14 @@ def test_recommendation_card_and_tabs():
     labels = [m.label for m in at.metric]
     assert labels[:4] == ["Estimated price", "Cash needed", "Monthly payment", "Move in"]
     assert at.metric[0].value == "$403,000" and at.metric[3].value == "34 months"
-    assert len(at.tabs) == 2
+    assert len(at.tabs) == 3
+
+
+def test_map_tab_renders_only_when_open():
+    at = run()
+    assert len(at.get("deck_gl_json_chart")) == 0          # hidden tab: map not built
+    at.session_state["main_tabs"] = ":material/view_in_ar: 3D map"
+    at.run()
+    assert not at.exception
+    assert len(at.get("deck_gl_json_chart")) == 1
+    assert any("52 resales in 7 orange blocks" in m.value for m in at.markdown)

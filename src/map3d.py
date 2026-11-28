@@ -404,6 +404,33 @@ def build_deck(processed_dir: Path, focus: str | None = None):
                     map_style="light", tooltip={"html": "{tip}"})
 
 
+def legend_markdown(meta: dict) -> str:
+    """Legend and per-site benchmark summary for the app tab and the preview page.
+
+    Dollar signs are escaped so Streamlit Markdown does not read them as LaTeX.
+    """
+    lines = []
+    for s in meta["sites"]:
+        bm = s["benchmark"]
+        where = (f"street step ({', '.join(bm['streets'])})" if bm["step"] == "street"
+                 else f"whole-town step `{bm['step']}` ({', '.join(t.title() for t in bm['towns_used'])})")
+        site = ("site not located yet, no outline" if not s.get("site_objectid") else
+                f"Master Plan 2019 parcel {s['site_objectid']}, "
+                + ("matched to HDB's site graphic (boundary approximate)" if s.get("site_confirmed")
+                   else "unconfirmed nearest parcel; faint outlines are alternatives"))
+        lines.append(
+            f"- **{s['label']}:** {bm['n']} resales in {bm['blocks']} orange blocks set the "
+            f"{bm['flat_type'].lower().replace(' ', '-')} BTO price (more than {bm['lease_min_years']} years of lease left, "
+            f"{where}, median \\${bm['median']:,.0f}, sales to {bm['as_of']}). Site: {site}.")
+    return "\n".join(lines + [
+        f"- **Grey-blue blocks:** other HDB buildings within {meta['radius_m']:,} m of each site, for context. "
+        "Height = top floor x 3 m (assumed). Hover any block for details.",
+        "- **Red points:** MRT stations.",
+        "- Sources: data.gov.sg (HDB Existing Building, HDB Property Information, LTA MRT Station Exit, "
+        "URA Master Plan 2019 Land Use) and the resale data the tool uses. Basemap: CARTO / OpenStreetMap.",
+    ])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--raw-dir", type=Path, help="override raw_dir from config/map3d.yaml")

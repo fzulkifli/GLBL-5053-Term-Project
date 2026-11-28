@@ -4,6 +4,7 @@ Layout (2026-11-14, user request): recommendation card first, then tabs (compare
 
 Run: .venv/bin/streamlit run app.py
 """
+import json
 from copy import deepcopy
 
 import altair as alt
@@ -16,6 +17,8 @@ from src.agent import Session
 from src.guardrails import guarded_run
 from src.household import ROOT, evaluate_persona, load_yaml, plain_name
 from src.llm import BudgetExceeded, LLMClient, key_available
+from src.map3d import build_deck, legend_markdown
+from src.map3d import load_config as load_map_config
 from src.scoring import normalised, score_options
 
 st.set_page_config(page_title="BTO decision support", page_icon="🏠", layout="wide", initial_sidebar_state="expanded")
@@ -304,6 +307,13 @@ with st.expander("More: about this launch, FAQ, and where the recommendation wou
          "The flat's value at MOP (when it can first be resold), waiting for the next launch, commute, amenities, "
          "whether you are really within 4 km of your parents (you declare it), bank loans, singles and second-timers. The benchmark does not control for flat model, and the "
          "lease check uses each option's typical (median) lease, not each flat."),
+        ("Why aren't amenities scored?",
+         "Amenities are already in the price. The tool compares each option against what nearby resale flats actually sold for, "
+         "and those prices already reflect the MRT, schools, malls and parks around them; scoring amenities on top would count "
+         "them twice. A fair comparison is also not possible: the resale option is a town-wide benchmark rather than one flat, so "
+         "there is no single address to measure distances from. A new BTO's amenities are often still planned and may arrive "
+         "years after key collection. And what counts as a key amenity differs from household to household, so the tool leaves "
+         "them for you to weigh instead of imposing one score."),
         ("Where do the grant and loan figures come from?",
          "From official HDB and CPF pages, kept in one configuration file with the source and date of each figure. Some details are "
          "still unverified. For your own figures, apply for an HFE letter on the HDB Flat Portal."),
@@ -356,7 +366,9 @@ st.html("""<style>            /* user request 2026-11-14: larger main tabs; scop
 .st-key-main_tabs [role="tab"] { padding: 0.7rem 1.4rem; }
 .st-key-main_tabs [role="tab"] p { font-size: 1.25rem; font-weight: 700; }
 </style>""")
-tab_compare, tab_details = st.tabs([":material/compare_arrows: Compare options", ":material/list_alt: Details"], key="main_tabs")
+tab_compare, tab_details, tab_map = st.tabs(
+    [":material/compare_arrows: Compare options", ":material/list_alt: Details", ":material/view_in_ar: 3D map"],
+    key="main_tabs", on_change="rerun")   # rerun so the map only builds when its tab is open
 
 with tab_compare:
     st.subheader("Why each option scored as it did")
@@ -417,3 +429,32 @@ with tab_details:
     with st.expander("All figures (grants, price basis, criterion scores)", icon=":material/table_view:"):
         st.dataframe(table_rows(ranked), hide_index=True, width="stretch")
 
+
+@st.cache_data(max_entries=1)
+def map_meta() -> dict:
+    """Map extracts written by `python -m src.map3d` (committed; no raw files needed)."""
+    path = ROOT / load_map_config()["processed_dir"] / "meta.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+@st.cache_resource(max_entries=4)
+def map_deck(focus: str | None):
+    return build_deck(ROOT / load_map_config()["processed_dir"], focus)
+
+
+if tab_map.open:
+    with tab_map:
+        meta = map_meta()
+        if not meta:
+            st.error("Map data not found. Run `python -m src.map3d` to build it (see the README).", title="No map data")
+        else:
+            st.caption("Where each BTO site is, and which resale flats set its estimated price. Orange blocks are the "
+                       "resales behind the 4-room BTO price estimate. Drag to pan, right-drag to tilt, scroll to zoom.")
+            views = {"Both sites": None} | {m["label"]: m["project_id"] for m in meta["sites"]}
+            view = st.segmented_control("View", list(views), default="Both sites", key="map_view")
+            st.pydeck_chart(map_deck(views.get(view)), height=620,
+                            alt="3D map of HDB blocks around the Bayshore and Sembawang BTO sites, with the blocks "
+                                "behind each BTO price estimate in orange")
+            st.markdown(legend_markdown(meta))
+            st.caption("Display only: the map does not change any score. The comparables are chosen by street, town "
+                       "and lease, not by distance, so the orange blocks can sit far from the site.")
