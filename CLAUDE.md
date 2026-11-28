@@ -61,7 +61,8 @@ Do NOT start the next stage until the current stage has been tested and the user
 - Evaluation (stage 10): `.venv/bin/python -m src.evaluate [--estimate | --rescore | --only baseline]` (calls live models, cached, $2 ceiling; writes `agent_generated/outputs/evaluation_report.md`)
 - Guardrails (stage 9): `src/guardrails.py`, `guarded_run` wraps the agent (used by the CLI and app); checks every number in the answer against tool output
 - Agent (stage 8): `.venv/bin/python -m src.agent --persona P1 --question "..."` (needs `OPENROUTER_API_KEY` in `.env`; cached; $2 ceiling)
-- UI (stage 7): `.venv/bin/streamlit run app.py`
+- UI (stage 7): `.venv/bin/streamlit run app.py` (tabs: Compare options, Details, 3D map)
+- 3D map data: `.venv/bin/python -m src.map3d [--html PATH] [--focus BDK01|SBW01]` (rebuilds `data/processed/map3d/` from `raw_materials/data_gov_sg_2026-11-22/`; the 174 MB Master Plan file is not in git, download steps and SHA-256 check in `config/map3d.yaml`)
 - Sensitivity (stage 6): `.venv/bin/python -m src.sensitivity` (writes `agent_generated/outputs/sensitivity_report.md`)
 - Scoring (stage 5): `.venv/bin/python -m src.scoring [--affordability W] [--waiting W] [--region W]` (default weights in `config/scoring.yaml`; unset ones keep the default, all are normalised)
 - Household economics (stage 4): `.venv/bin/python -m src.household` (personas in `config/personas.yaml`)
