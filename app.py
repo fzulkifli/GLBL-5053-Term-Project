@@ -55,6 +55,11 @@ def money(x) -> str:
     return "n/a" if x is None or pd.isna(x) else f"${x:,.0f}"
 
 
+def md(text: str) -> str:
+    """Escape $ so Streamlit Markdown does not read $...$ as LaTeX maths (use for st.write/st.markdown, not tables)."""
+    return text.replace("$", "\\$")
+
+
 def reasons(r: dict, persona: dict) -> list[str]:
     out = []
     if r.get("price") is None:
@@ -275,7 +280,7 @@ with st.expander("More: about this launch, FAQ, and where the recommendation wou
                          "The tool does not search for flats within your budget; a property agent can help with that.")
         else:
             lines.append(f"- 🏠 **{label(r)}**")
-    st.markdown("**Options compared**\n" + "\n".join(lines))
+    st.markdown(md("**Options compared**\n" + "\n".join(lines)))
     st.markdown("**FAQ**")
     FAQ = [
         ("How is the BTO price estimated?",
@@ -391,21 +396,21 @@ with tab_details:
                 st.warning(f"**CPF lease warning.** The typical remaining lease (about {r['remaining_lease_years']:.0f} years) does not cover "
                            f"the youngest buyer (age {persona['youngest_buyer_age']}) to age {COVER}. CPF use and the HDB loan would be "
                            "pro-rated down, so the cash needed is likely **higher** than shown. The tool does not model this reduction.")
-            st.write("**Fails must-haves:** " + "; ".join(bad) if bad else "**Meets all must-haves.**")
+            st.write(md("**Fails must-haves:** " + "; ".join(bad)) if bad else "**Meets all must-haves.**")
             if r["kind"] == "bto" and r.get("classification") in ("Plus", "Prime"):
                 st.info(f"**{r['classification']} project.** On resale after the 10-year minimum occupation period, a share of the resale "
                         "or valuation price (whichever is higher) is paid back to HDB (rate for this launch not yet recorded; "
                         "past Plus projects 6% to 8%, Prime 9% to 14%). The whole flat cannot be rented out. Source: HDB launch pages.")
             if r["kind"] == "bto":
-                st.write(f"Estimated price = typical recent resale price of similar flats with 80+ years of lease left, {money(r['benchmark_price'])} ({window(r)}), less a {disc:.0%} BTO discount "
+                st.write(md(f"Estimated price = typical recent resale price of similar flats with 80+ years of lease left, {money(r['benchmark_price'])} ({window(r)}), less a {disc:.0%} BTO discount "
                          f"(HDB has not published prices for this project). Price band at the calibrated {lo:.0%} to {hi:.0%} discount range: "
-                         f"{band_text(r)}. Estimated completion {r['est_completion']}.")
+                         f"{band_text(r)}. Estimated completion {r['est_completion']}."))
             st.write(f"Typical resale price from {r['bench_n']} sales ({BASIS.get(r['bench_basis'], r['bench_basis'])}), ladder step `{r['bench_step']}`, confidence **{r['bench_confidence']}**.")
             if r.get("loan") is not None:
-                st.write(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}, "
+                st.write(md(f"Grants {money(r['total_grants'])} (EHG {money(r['ehg'])}, CPF Housing Grant {money(r['cpf_housing_grant'])}, "
                          f"Proximity Housing Grant {money(r.get('proximity_grant', 0))}); "
                          f"loan {money(r['loan'])}; monthly payment {money(r['monthly_payment'])} "
-                         f"({r['msr_share']:.0%} of income, cap {A['hdb_housing_loan']['msr_max_share_of_gross_income']['value']:.0%}).")
+                         f"({r['msr_share']:.0%} of income, cap {A['hdb_housing_loan']['msr_max_share_of_gross_income']['value']:.0%})."))
             if r.get("grant_capped"):
                 st.write("The grant exceeds 95% of the price, so HDB requires 5% of the price from CPF or cash; no loan is needed.")
 
