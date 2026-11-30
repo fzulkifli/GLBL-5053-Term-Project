@@ -1,0 +1,251 @@
+<!doctype html>
+<!--
+  AI-generated (Claude Code, Claude Opus 5.5), 2026-11-29, at the user's request: a short HTML slide intro
+  (BTO policy, motivation, why a generic chatbot falls short, intended users). The demo video is played separately
+  (user, 2026-11-29: no video slide).
+  Derives from: config/assumptions.yaml (income ceiling, EHG: verified against HDB pages), HDB launch pages
+  (MOP by class), config/assumptions.yaml bto_waiting_time (wait), outputs/backtest_report.md (38% discount),
+  notes_human/existing_tools.md (existing HDB tools), agent_generated/outputs/generic_chatbot_response.md
+  (verbatim Sonnet answer), app screenshots (P1 figures), config/personas.yaml (demo households).
+  Controls: right/left arrow, space or click to move; F for full screen.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTO Decision Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #123c3a; --teal2: #0d2f2d; --line: #2d6460;
+    --paper: #fffaf3; --paper2: #f6ecdf; --border: #e3d5c3;
+    --ink: #2f2a26; --muted: #6b625a; --light: #f5efe6; --soft: #a9c2bd;
+    --accent: #fb923c; --terra: #c2410c; --green: #0f766e;
+    --head: 'Fraunces', Georgia, serif; --body: 'Nunito Sans', 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0a2321; overflow: hidden; }
+  body { font-family: var(--body); color: var(--ink); }
+  #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .slide { position: absolute; inset: 0; padding: 96px 120px; opacity: 0; pointer-events: none; transition: opacity .45s ease; background: var(--paper); }
+  .slide.active { opacity: 1; pointer-events: auto; }
+  .dark { background: radial-gradient(ellipse at 30% 20%, var(--teal) 0%, var(--teal2) 100%); color: var(--light); }
+  .kicker { font-weight: 700; font-size: 26px; letter-spacing: 4px; text-transform: uppercase; color: var(--terra); }
+  .dark .kicker { color: var(--accent); }
+  h1 { font-family: var(--head); font-weight: 700; font-size: 124px; line-height: 1.04; }
+  h2 { font-family: var(--head); font-weight: 700; font-size: 66px; line-height: 1.1; margin: 14px 0 44px; }
+  p, li { font-size: 32px; line-height: 1.42; }
+  .muted { color: var(--muted); }
+  .dark .muted { color: var(--soft); }
+  .src { position: absolute; left: 120px; right: 120px; bottom: 44px; font-size: 19px; color: var(--muted); line-height: 1.4; }
+  .dark .src { color: var(--soft); }
+  .num { position: absolute; right: 56px; bottom: 40px; font-size: 20px; color: var(--muted); }
+  .dark .num { color: var(--soft); }
+  .grid { display: grid; gap: 30px; }
+  .card { background: #fff; border: 2px solid var(--border); border-radius: 18px; padding: 30px 34px; }
+  .card h3 { font-family: var(--head); font-size: 36px; font-weight: 700; margin-bottom: 10px; }
+  .card p { font-size: 27px; color: var(--muted); line-height: 1.4; }
+  .big { font-family: var(--head); font-weight: 700; font-size: 58px; color: var(--terra); line-height: 1; margin-bottom: 8px; }
+  .pill { display: inline-block; padding: 12px 26px; border: 2px solid var(--line); border-radius: 999px; font-size: 28px; color: var(--soft); }
+  .tag { display: inline-block; padding: 4px 16px; border-radius: 999px; background: var(--paper2); font-size: 22px; font-weight: 700; color: var(--terra); margin-bottom: 14px; }
+  ul.plain { list-style: none; }
+  ul.plain li { position: relative; padding-left: 40px; margin-bottom: 18px; }
+  ul.plain li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 14px; height: 14px; border-radius: 7px; background: var(--accent); }
+  /* chatbot slide */
+  .chat { background: #fff; border: 2px solid var(--border); border-radius: 18px; padding: 28px 34px; height: 100%; }
+  .bubble-user { background: var(--teal); color: var(--light); border-radius: 18px 18px 4px 18px; padding: 16px 24px; font-size: 26px; margin: 0 0 22px auto; max-width: 92%; width: fit-content; }
+  .bubble-bot { background: var(--paper2); border-radius: 18px 18px 18px 4px; padding: 20px 26px; font-size: 23px; line-height: 1.45; }
+  .bubble-bot p { font-size: 23px; line-height: 1.45; margin-bottom: 10px; }
+  .bubble-bot ol { columns: 2; column-gap: 36px; margin: 4px 0 10px 30px; }
+  .bubble-bot li { font-size: 22px; line-height: 1.5; }
+  .gap { color: var(--muted); font-style: italic; }
+  .who { font-size: 21px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .metric { background: var(--paper); border: 2px solid var(--border); border-radius: 14px; padding: 16px 20px; }
+  .metric .l { font-size: 20px; color: var(--muted); }
+  .metric .v { font-size: 40px; font-weight: 600; }
+  .verdict { background: #e8f1e8; color: #14532d; border-radius: 12px; padding: 14px 20px; font-size: 24px; font-weight: 700; margin-bottom: 18px; }
+  .take { margin-top: 18px; font-size: 24px; line-height: 1.4; }
+  .take b { color: var(--terra); }
+  .s3 h2 { font-size: 76px; margin-bottom: 52px; }
+  .s3 ul.plain li { font-size: 40px; line-height: 1.36; margin-bottom: 30px; padding-left: 48px; }
+  .s3 ul.plain li::before { top: 21px; width: 18px; height: 18px; border-radius: 9px; }
+  .s3 .card { padding: 44px 48px; }
+  .s3 .card h3 { font-size: 48px; line-height: 1.15; margin-bottom: 22px; }
+  .s3 .card p { font-size: 36px; line-height: 1.42; }
+  .q { background: #fde3cc; color: var(--terra); font-weight: 700; border-radius: 6px; padding: 0 6px; }
+  .loop { display: flex; gap: 18px; align-items: flex-start; margin-top: 22px; }
+  .loop div { font-size: 52px; line-height: 1; color: var(--terra); }
+  .loop p { font-size: 24px; line-height: 1.42; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; }
+  .f { display: flex; flex-direction: column; gap: 2px; border: 2px solid var(--border); border-radius: 10px; padding: 7px 12px; background: var(--paper); }
+  .f span { font-size: 20px; font-weight: 600; }
+  .f em { font-style: normal; font-size: 16px; color: var(--muted); white-space: nowrap; }
+  .f.hit { border-color: #f6b27d; background: #fff4ea; }
+  .f.hit em { color: var(--terra); font-weight: 700; }
+  .f.hit em::before { content: "✓ "; }
+  .calc { border: 2px solid var(--border); border-radius: 14px; background: var(--paper); padding: 14px 20px; }
+  .calc-h { font-size: 19px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+  .calc .row { display: grid; grid-template-columns: 185px 1fr; gap: 14px; align-items: baseline; padding: 6px 0; }
+  .calc .row + .row { border-top: 1px dashed var(--border); }
+  .calc .row > b { font-size: 30px; font-weight: 700; }
+  .calc .row span { font-size: 19px; line-height: 1.35; color: var(--muted); }
+  .calc .row.total > b { color: var(--terra); }
+  .calc .inl { color: var(--ink); }
+  .arrow { font-size: 22px; font-weight: 700; color: var(--green); margin: 14px 0 12px; background: #e8f1e8; border-radius: 10px; padding: 10px 16px; }
+  .hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); font: 13px var(--body); color: #7fa39e; opacity: .7; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. Title -->
+  <section class="slide dark active">
+    <div style="position:absolute; left:120px; right:120px; top:270px;">
+      <div class="kicker">GLBL 5053 term project</div>
+      <h1 style="margin-top:22px;">🏠 BTO decision support</h1>
+      <p style="font-size:44px; margin-top:30px; max-width:1350px; color:var(--light);">Does an upcoming BTO project fit your household, or is buying resale now the better choice?</p>
+      <div class="pill" style="margin-top:48px;">Market benchmark plus household fit, with BTO prices assumed until HDB publishes them</div>
+    </div>
+    <div class="src">Farezuan Bin Zulkifli · Drafted by Claude Code (Anthropic), based on the direction of Farezuan Bin Zulkifli</div>
+  </section>
+
+  <!-- 2. BTO policy -->
+  <section class="slide">
+    <div class="kicker">Background</div>
+    <h2>BTO in one minute</h2>
+    <p class="muted" style="max-width:1500px; margin:-18px 0 40px;">Build-To-Order (BTO) flats are new public flats that HDB sells in launches a few times a year, on 99-year leases, at subsidised prices.</p>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="card"><div class="big">~38%</div><h3>below resale</h3><p>In seven past launches, HDB's prices sat about 38% below similar resale flats (this project's backtest).</p></div>
+      <div class="card"><div class="big">3–4 yrs</div><h3>to get the keys</h3><p>The flat is built after you buy it, so you wait years before moving in.</p></div>
+      <div class="card"><div class="big">$16,000</div><h3>income ceiling</h3><p>Monthly household income limit for families buying a new flat (raised from $14,000 in Aug 2026).</p></div>
+      <div class="card"><div class="big">$120,000</div><h3>top first-timer grant</h3><p>The Enhanced CPF Housing Grant for families, tiered by income (up to $9,000 a month).</p></div>
+    </div>
+    <div class="card" style="margin-top:30px; display:flex; gap:60px; align-items:center;">
+      <h3 style="margin:0; white-space:nowrap;">Three project classes</h3>
+      <p><b style="color:var(--ink)">Standard:</b> 5-year minimum occupation period (MOP) before resale. &nbsp; <b style="color:var(--ink)">Plus and Prime:</b> 10-year MOP, and part of the price is paid back to HDB when the flat is sold.</p>
+    </div>
+    <div class="src">Sources: HDB Annex A, revised income ceilings (Aug 2026); HDB Enhanced CPF Housing Grant tables; HDB BTO launch pages; MND written answers on waiting times; discount from this project's leave-one-launch-out backtest (Oct 2024 to Nov 2026).</div>
+    <div class="num">2</div>
+  </section>
+
+  <!-- 3. Motivation -->
+  <section class="slide s3">
+    <div class="kicker">Motivation</div>
+    <h2>A big decision, made with missing numbers</h2>
+    <div class="grid" style="grid-template-columns: 1.3fr 1fr; gap:56px;">
+      <ul class="plain">
+        <li><b>Which project?</b> A launch offers several projects across different towns. The November 2026 launch had seven.</li>
+        <li><b>BTO or resale now?</b> A BTO is cheaper but takes years. Resale is available now but has a shorter lease.</li>
+        <li><b>Prices come late.</b> You weigh up a project before you know what it will cost.</li>
+        <li><b>The rules are scattered.</b> Grants, income ceilings and loan limits sit on different HDB and CPF pages.</li>
+      </ul>
+      <div class="card" style="align-self:start;">
+        <h3>Existing HDB tools each answer one piece</h3>
+        <p style="margin-bottom:16px;">The HFE letter (eligibility, grants, loan), flat search, payment plans, sale proceeds, and the CPF Home Purchase Planner.</p>
+        <p style="color:var(--ink); font-weight:700;">None of them compares projects for one household, or shows what would change the answer.</p>
+      </div>
+    </div>
+    <div class="src">Existing tools: HDB Flat Portal and CPF services, as compared for this project (notes_human/existing_tools.md).</div>
+    <div class="num">3</div>
+  </section>
+
+  <!-- 4. Why not just a chatbot -->
+  <section class="slide">
+    <div class="kicker">Why not just use a chatbot?</div>
+    <h2 style="margin-bottom:32px;">A chatbot asks first. The tool asks once.</h2>
+    <div class="grid" style="grid-template-columns: 1.05fr 1.25fr; gap:40px; height:690px;">
+      <div class="chat">
+        <div class="who">Generic chatbot · Claude Sonnet 5.5, no context</div>
+        <div class="bubble-user">I want to buy a BTO flat in Singapore. Which upcoming project should I apply for?</div>
+        <div class="bubble-bot">
+          <p>"I can't tell you which specific project to pick without knowing your situation, and I don't have live data on current launches. […]</p>
+          <p>If you tell me your <span class="q">household type</span>, <span class="q">rough income</span>, <span class="q">preferred areas</span>, <span class="q">flat size</span>, and <span class="q">how soon you need the flat</span>, I can help you work out what to prioritise. Which of those can you share?"</p>
+        </div>
+        <div class="loop">
+          <div>↻</div>
+          <p>First reply: <b>no answer yet, five questions back.</b> You type out your situation, and the back and forth continues. Even then it has no current launch data, so you check every number yourself.</p>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="who">This tool · one sidebar, filled in up front</div>
+        <div class="fields">
+          <div class="f hit"><span>Household (persona)</span><em>household type</em></div>
+          <div class="f hit"><span>Monthly income</span><em>rough income</em></div>
+          <div class="f hit"><span>Town</span><em>preferred areas</em></div>
+          <div class="f hit"><span>Flat size</span><em>flat size</em></div>
+          <div class="f hit"><span>Move-in deadline</span><em>how soon</em></div>
+          <div class="f"><span>Savings (cash + CPF)</span><em>extra</em></div>
+          <div class="f"><span>Minimum lease left</span><em>extra</em></div>
+          <div class="f"><span>Near parents?</span><em>extra</em></div>
+          <div class="f"><span>Priorities</span><em>extra</em></div>
+        </div>
+        <div class="arrow">↓ one step, no back and forth: options ranked for your household</div>
+        <div class="calc">
+          <div class="calc-h">A calculation from real data, not a guess</div>
+          <div class="row"><b>Benchmark</b><span>what similar resale flats recently sold for in nearby estates (same street or town, or neighbouring towns if sales are too few; 80+ years of lease left)</span></div>
+          <div class="row"><b>− 38%</b><span>BTO discount, calibrated on HDB's prices in 7 past launches (tested one launch at a time: 47 of 54 4-room estimates inside HDB's range)</span></div>
+          <div class="row total"><b>= Price</b><span>estimated BTO price, then grants and loan rules give the cash needed, monthly payment and move-in time</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="src">Left: one live call, 29 Nov 2026 (temperature 0.7, no system prompt, no tools), verbatim with omissions marked […]. ✓ = a detail the chatbot asked for; "extra" = a detail it did not ask. Right: the app's sidebar fields. Benchmark: HDB resale transactions (data.gov.sg); discount: leave-one-launch-out backtest, Oct 2024 to Nov 2026.</div>
+    <div class="num">4</div>
+  </section>
+
+  <!-- 5. Intended users -->
+  <section class="slide">
+    <div class="kicker">Who it is for</div>
+    <h2>Intended users</h2>
+    <div class="grid" style="grid-template-columns: 1.2fr 1fr; gap:60px;">
+      <div>
+        <p style="font-size:38px; line-height:1.35; margin-bottom:34px;"><b>First-time buyers:</b> Singapore-citizen couples and families deciding whether to apply in an upcoming BTO launch or buy resale now.</p>
+        <ul class="plain">
+          <li>They want to know which project fits their budget, timeline and preferred town <b>before</b> they apply.</li>
+          <li>They want plain numbers: price, cash needed after grants, monthly payment, wait.</li>
+          <li>Then they confirm their own figures with HDB (the HFE letter).</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:26px;">
+          <span class="tag">Demo households</span>
+          <p><b style="color:var(--ink)">P1, long-term BTO buyer:</b> Sembawang, wants a nearly new lease.<br><b style="color:var(--ink)">P2, budget-focused resale buyer:</b> Bedok, no minimum lease.<br>Both: $6,000 a month, $80,000 savings, 4-room. Illustrative, not representative.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Not covered</span>
+          <p>Singles, second-timers, bank loans, commute and amenities, and the flat's value at the end of the MOP.</p>
+        </div>
+      </div>
+    </div>
+    <div class="num">5</div>
+  </section>
+
+</div>
+<div class="hint">← → to move · F full screen</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s}) translate(-50%, -50%)`;
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+  }
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(i + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i - 1);
+    else if (e.key === ' ') {
+      e.preventDefault(); show(i + 1);
+    } else if (e.key.toLowerCase() === 'f') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    }
+  });
+  addEventListener('click', e => show(i + (e.clientX < innerWidth / 3 ? -1 : 1)));
+</script>
+</body>
+</html>

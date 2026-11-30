@@ -1,0 +1,46 @@
+{
+ "id": "gen-1795997160-f2r4OXzIZF65kcmpvdBp",
+ "object": "chat.completion",
+ "created": 1795997160,
+ "model": "anthropic/claude-haiku-4.5",
+ "provider": "Amazon Bedrock",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "**Sembawang BTO (5-room) fits this household best and is the only option that meets the must-haves.**\n\n**Why:** With monthly income of $6,000 and savings of $80,000, this household can afford the Sembawang BTO. It requires $74,232 cash needed (after a $50,000 grant), with a monthly payment of $1,691. The estimated price is $496,930 (high confidence), based on a resale benchmark less a BTO discount.\n\nThe household prefers Bedok, but all Bedok resale options require more cash than available\u2014$222,123 to $563,235. Jurong West resale also exceeds the budget.\n\nSembawang BTO involves a 34-month wait, but since the household set no wait limit, this is acceptable. The flat will have 99 years of remaining lease, well above any concern.\n\nCheck your HFE letter for official eligibility and grant confirmation.",
+    "refusal": null,
+    "reasoning": null
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 2075,
+  "completion_tokens": 225,
+  "total_tokens": 2300,
+  "cost": 0.0032,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.0032,
+   "upstream_inference_prompt_cost": 0.002075,
+   "upstream_inference_completions_cost": 0.001125
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

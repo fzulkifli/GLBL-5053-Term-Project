@@ -1,0 +1,55 @@
+{
+ "id": "gen-1795997740-2tXr5fPHzGBS7nkBIQEv",
+ "object": "chat.completion",
+ "created": 1795997740,
+ "model": "anthropic/claude-sonnet-5.5",
+ "provider": "Claude Platform on AWS",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "end_turn",
+   "message": {
+    "role": "assistant",
+    "content": "I can't tell you which specific project to pick without knowing your situation, and I don't have live data on current launches. Check the HDB website or the HDB Flat Portal for the latest. I can help you narrow it down, though.\n\n**Where to see what's upcoming**\n- The HDB Flat Portal lists upcoming and current launches, with indicative prices and unit counts.\n- Launches are typically held a few times a year (historically Feb, May/June, and Oct/Nov, with some adjustments in recent years).\n- Since late 2024, projects are classified as **Standard**, **Plus**, or **Prime**. Plus and Prime come with extra subsidy clawback and stricter resale conditions, and Prime has a 10-year MOP.\n\n**What to compare**\n1. **Eligibility:** Check your income ceiling, citizenship, and household type (family, single, or joint singles). Ceilings have been raised recently, so verify the current numbers.\n2. **Priority schemes:** Parenthood Priority, Married Child Priority, Senior Priority, and others can boost your odds a lot.\n3. **Location and commute:** Look at distance to MRT, your workplace, and your parents' home.\n4. **Estimated wait time:** Many BTOs take about 3\u20134 years. Compare this with Sales of Balance Flats (SBF) or resale if you need housing sooner.\n5. **Price and affordability:** Work out your grant eligibility, CPF usage, and loan limit (HDB loan or bank loan) before you pick.\n6. **Application odds:** Mature estates and central locations tend to be heavily oversubscribed. Non-mature estates, or less popular blocks and floors, have better odds.\n7. **Surroundings:** Check the lease start date and the nearby amenities, such as schools, malls, and hawker centres.\n8. **Flat type and floor:** Think about unit size, facing, and whether you'd take a lower floor to improve your chances.\n\n**A few tips**\n- Applying for a project doesn't commit you. You only commit when you book a flat.\n- Applying for a less popular project can improve your chances if you mainly want to get a flat soon.\n- Use HDB's Portal estimator to check your grants and loan eligibility before applying.\n\nIf you tell me your household type, rough income, preferred areas, flat size, and how soon you need the flat, I can help you work out what to prioritise. Which of those can you share?",
+    "refusal": null,
+    "reasoning": "I'm working out how to answer which upcoming BTO project to apply for. I can't see live listings, so I'll offer a framework and the general launch pattern I know, then ask about the user's situation.\n\nI'm recalling the recent BTO changes, including the 2025 launch schedule and a possible rise in the income ceiling, but I'm not certain of those figures, so I'll hedge on them. Then I'll list what to check: eligibility, location classification, waiting time, and priority schemes. I'll keep it brief and ask about the user's situation.\n\n",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I'm working out how to answer which upcoming BTO project to apply for. I can't see live listings, so I'll offer a framework and the general launch pattern I know, then ask about the user's situation.\n\nI'm recalling the recent BTO changes, including the 2025 launch schedule and a possible rise in the income ceiling, but I'm not certain of those figures, so I'll hedge on them. Then I'll list what to check: eligibility, location classification, waiting time, and priority schemes. I'll keep it brief and ask about the user's situation.\n\n",
+      "format": "anthropic-claude-v1",
+      "index": 0,
+      "signature": "CAQSsxAKEAgUGAI4AUIIdGhpbmtpbmcSDF7+jsFwljhAl0lLCxoM76ADe3bPWQZKimkgIjCAp3w0ShVDMFNj3siTAEE38f5xcoPI3VayplXZeckr+4LxEOaQlaO7kKlcqe7/CcUq0A+vAZLg2W1vxqPfjnVIOvJijL2I7rVPt4x7LK+DYyxItj4XFnWI7TY++u2FIfGbgtuirrP2H/EOa/hQVS2jqprfqb8wCWiJaZhl67EfiyKDESET+QALtLu64yTXZv4l8S/ZwhQLBChLpFkg74zoB8cwQuwHWWKfrzonBDuneAV74rVN+tipTMLp2toXkBoQLBZGIhL7zG7StFgXxk+Gl0xM9USxSIpH3UmFQPyw3pdyxHH6QlbFEFafWRZWK+4/MKTGj1NKQYSPPuFrVTvcgAHEZXzoB3+dY5v8g9Kqw856vEcxEpVIioY5F5WE2RIR3uZuv1O0biZD57K5kgd/XgRBn2YNs8gmuzgRXN934LoJzmFzuuWv/3w96mHBApKnXOk1Wo5b1DFHXB5RlD3K1rpp5dbZ1oDnpuFXKIQYggLdUANvLwAll7UbGvf2dxl1zSlSBBD3/EY8eWhnz5OjPaEehdFlJmUWnF9s01qt+bOf7MT1YtRR3feRW3i7rv4QxlGfJ6hfoHiAUin2HodhZQJFX99Z5hJiNgBUHN9pJ8V2RZl+0ZYptP0B1epCTDwAlbAn9tWxJ3CegVSO1JMuh3CV8eEINjX8I3RXSlpLxNAiF8o9IjNkiiOeU2GO+jeKCi/dfjGtUH8lJ2MdRM4MA+vPyrOdqW1n2J/D2TaYAKdq/8KuQwgAC97RQ2S0T8no/r7QgYs2N7jQr6H1EiCsPSZhkMdHHOibDK1ErBQx0Zn9JzvuI6CpEJUTRlA/U9EgVGsfX5vv12nThB5wxnUICntD2vw3CA2+89PTR6CTrnRY9rf4+23hfyH7L1//bWkHnp3TUGGajh5PqM8nWasLVknsudxtGqR7oxg1QpAqjjZjK3RmG8Id5CwuLF/P0vfSnHGjvY1trDGXWvg7udrGUGod4lg329cYoKtME7A2YjHq7uoASXq7JsrMORPgALG64YtNQbl2lsQas0b2A6lRww2xwESsoDMZqqX3ooiXmwsYji2oeWsRG0e+0aVJPmgjdi/uxt49184H4Sa46WMBVzll8yaNiPZiA1abFJTN4C/t+nCPrfqAAmFbOYl9FxZqBn4ZBMDdETEorcNEWMdKSqbGtDzkdtWgGbK2jZEhoJur1EqmzklEr/S4JDoUEOn4sgoopL+t9v3lw67yka3gL9CEisK1XIn8/kv10ojb5Jhrn4k2CGhZTdhmdy4wbYQ4juNrZWt0IOYR9j7roNAf2k1lCQY3CBeeAbtxeB4xvRkNiZ4qdWRN9lhLfxRGPOq+GC1SrQi/lRFxBHshbSlXZNlWGIeWrz7nhf+8vIUixNoYC4rerwx7jb9Kvw3sjsMPDR7fQGNbv9XxJnD6vCbE5OQJ+LS9VtLK4icbf3o6MdvpvxQh42ZF2Zad6HXPD+9Bw22wUECEOcSc1vDxn8Xxk5pl8nqsHpnI5GhALS2xlXmBjFSD4E2avSRQKoFZP4wOqq3cgcYBKi5VZ1MmswkW2t7xeJYEulgpuzmI4Nb0qtevJ8oABxs/9r0EVUSc4iTjrWgdeceTV5kcHA5xfq7C8zHNnZLZ59S40RyNe8ztRiJOPNiPs17Pn1OsyADtaPRC/Cot0Db/gQRR86/eIUKqc/Xt+US3re+e8duDjv3IErgnxvZ8duOVY/bqUq6tRkRlIY+7F2j4l5kcSKc7eMLAaMg9Db1NwgMKNPNbZ8AdU2FXzuu9kMdGUdDd/Bh9G8Fp32SSPoMgdxcaqruP2UQ7UtcGBQfD/jt556VL6/hbOHjqdz1FUExFj66IKJpodTRPrI0sTgwsV4CVTlG14xJ35iw8En5oZ2G7B+YGOAtYa6quhFBIwX8V+CHi4ozXFwFU0z34qlY+bj4zQnYcZwZSztb/QY3/7Uma0lpAp4+0GSn2NCbpx6jPuuveiOdoUxch+ce1SFuH8TLTJq71XrNwZo3V29VuMHgyZKF4cyZd3epQNKNbaYjZNR2wBZ1ELMmQ3eMcXr8sgc1BY/d6DxHmP4cQe16xdBomnR9CUdMPbaAVT5QEuSox1qzllqQWfZYCE1vFNoh4BuhlOlxSB6BlcvAWhxMZ2JQ4JyplTmwNvmMG36MjUNm3oDIQbaS0Hg1bK/rTuqm1eW/EIqBjSXW+ZwO2VmKtIchK60lK9QfoIP7cpc25xZ0dxQopATpVFatPX6SctNylAnz7vQOgQEd+UFsHdgLKaBiCot9r6R/ArjJzc+cVdkpDRA198COQ+FJ5UY0c58gdFtCWpX8PD+iWuXaqlg0rlUCKASEpTfqOcyHZjulIK3nDEy+k0Xy1A2Ur0O+f41Pbb12VEtOk/J2gI/5frFqKeVfEe95e+xqWPoz3yi2F/KxrJBmZLeTSX+c52Oo4GpXnp0V6hnGH5I59AHMR+FIZWdT6/ZPZxPfDlLZy40BZsXKxe4bXiGB5iXtJVTnK2ANp9Lw9e7LlWIewCIA/drL3LYyoKYM8ISnDihEv38OCH9Vg2kOmD0JDkKSTzCrQNfFoq3nZa+qcFLY1QplJihp4C5QltN3Hx8xsyptSwz9tuaSq7dPTjn5JHI4dTs+pwIYUV1hxGzR0D7oRNofEWRHsKd7ODd6pWxiODooqbQnOf/RV7lkmeOvTxHE5TvGx8C+Mw1guXk7jxT4dDBZz67vZBYbGHulReK7DFrPlJhgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1zb25uZXQtNS41LTIwMjYwOTI4fGNsYXVkZS1vbi1hd3MifQ"
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 38,
+  "completion_tokens": 1379,
+  "total_tokens": 1417,
+  "cost": 0.013866,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.013866,
+   "upstream_inference_prompt_cost": 7.6e-05,
+   "upstream_inference_completions_cost": 0.01379
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 590,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "captions": [
+  {
+   "t": 0.002,
+   "title": "One page: your household on the left, the answer on the right",
+   "body": "Runs locally with Streamlit. Built on HDB's resale records and the November 2026 BTO launch."
+  },
+  {
+   "t": 5.325,
+   "title": "Start from a persona",
+   "body": "Two illustrative households: P1, a long-term BTO buyer, and P2, a budget-focused resale buyer."
+  },
+  {
+   "t": 11.088,
+   "title": "Change any input and set your must-haves",
+   "body": "Income, savings, flat size, town, when you need to move in, and how much lease must be left."
+  },
+  {
+   "t": 20.296,
+   "title": "One clear recommendation",
+   "body": "For P1: Sembawang BTO, the only option meeting every must-have. About $403,000; $50,750 cash needed."
+  },
+  {
+   "t": 28.998,
+   "title": "Ask the AI to explain the result",
+   "body": "Claude Haiku 4.5 (via OpenRouter) calls the same tools and only explains; a guardrail checks every number."
+  },
+  {
+   "t": 39.559,
+   "title": "Compare options: why each one scored as it did",
+   "body": "Bars add up to each option's score. Grey options fail a must-have, so they rank below the rest."
+  },
+  {
+   "t": 48.369,
+   "title": "Every failed must-have comes with a reason",
+   "body": "Followed by links to the official HDB and CPF tools for checking your own eligibility and loan."
+  },
+  {
+   "t": 55.419,
+   "title": "Details: the full working for each option",
+   "body": "Price basis, number of comparable sales, confidence, grants, loan and monthly payment."
+  },
+  {
+   "t": 69.123,
+   "title": "3D map: where each price estimate comes from",
+   "body": "Both BTO sites in context. The map is for display only; it does not change any score."
+  },
+  {
+   "t": 82.455,
+   "title": "Orange blocks are the resales behind the BTO price",
+   "body": "Sembawang Anchor: 236 resales in 69 blocks set the 4-room estimate."
+  },
+  {
+   "t": 93.084,
+   "title": "Orange blocks are the resales behind the BTO price",
+   "body": "Bayshore Oasis: 52 resales in 7 blocks on nearby streets set the 4-room estimate."
+  },
+  {
+   "t": 99.622,
+   "title": "What if P1 accepts an older flat?",
+   "body": "Relax the lease must-have from 95 years to 80 years."
+  },
+  {
+   "t": 112.7,
+   "title": "The ranking updates at once",
+   "body": "Three options now pass, and buying resale in Sembawang now ranks first."
+  },
+  {
+   "t": 118.487,
+   "title": "Now try a different household",
+   "body": "Switch the persona to P2, the budget-focused resale buyer."
+  },
+  {
+   "t": 125.0,
+   "title": "A different household, a different answer",
+   "body": "P2 gets Bedok resale now, with a warning that the short lease limits CPF use."
+  },
+  {
+   "t": 131.751,
+   "title": "More: launch notes, an FAQ, and sensitivity",
+   "body": "Held out one launch at a time, the price estimate fell inside HDB's range for 47 of 54 4-room projects."
+  },
+  {
+   "t": 149.479,
+   "title": "",
+   "body": ""
+  }
+ ],
+ "camera": [
+  {
+   "t": 0.002,
+   "cx": 0.5,
+   "cy": 0.5,
+   "s": 1.0
+  },
+  {
+   "t": 5.325,
+   "cx": 0.2,
+   "cy": 0.3,
+   "s": 1.6
+  },
+  {
+   "t": 11.088,
+   "cx": 0.2,
+   "cy": 0.45,
+   "s": 1.45
+  },
+  {
+   "t": 23.866,
+   "cx": 0.59,
+   "cy": 0.26,
+   "s": 1.25
+  },
+  {
+   "t": 31.916,
+   "cx": 0.59,
+   "cy": 0.5,
+   "s": 1.22
+  },
+  {
+   "t": 43.08,
+   "cx": 0.59,
+   "cy": 0.5,
+   "s": 1.2
+  },
+  {
+   "t": 51.223,
+   "cx": 0.59,
+   "cy": 0.4,
+   "s": 1.2
+  },
+  {
+   "t": 59.55,
+   "cx": 0.59,
+   "cy": 0.4,
+   "s": 1.2
+  },
+  {
+   "t": 69.123,
+   "cx": 0.59,
+   "cy": 0.4,
+   "s": 1.12
+  },
+  {
+   "t": 80.252,
+   "cx": 0.59,
+   "cy": 0.55,
+   "s": 1.15
+  },
+  {
+   "t": 106.16,
+   "cx": 0.42,
+   "cy": 0.45,
+   "s": 1.05
+  },
+  {
+   "t": 131.751,
+   "cx": 0.59,
+   "cy": 0.45,
+   "s": 1.15
+  }
+ ],
+ "end": 150.39909195899963
+}

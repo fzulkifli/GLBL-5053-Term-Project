@@ -5,9 +5,9 @@
 ## START HERE: status at the end of session 7 (2026-11-28)
 **Features are frozen (user decision 2026-11-28).** All ten stages are built and confirmed. The remaining work is four deliverables, in this order:
 
-1. **Remotion demo video of the app** ← next (session 8). See "Deliverable 1" below.
+1. ~~Remotion demo video of the app~~ **rendered in session 8, awaiting user review** (not committed). See "Deliverable 1" below.
 2. ~~Code clean-up and step-by-step README~~ **done** (`dbf0369`, `9485bdf`).
-3. **HTML presentation for class.**
+3. **HTML presentation for class.** ← next
 4. **Detailed final showcase report and debrief.**
 
 Then wrap-up: update the tool diagram, and `git push` (only when the user asks).
@@ -16,7 +16,17 @@ Everything is committed on `main`; the working tree is clean. 126 tests pass (`.
 
 **Session practice:** credits are limited; update this section after every step. Update `progress_log.md` and `failure_log.md` only when the user asks. Every public-facing deliverable (video, presentation, report, README) carries the user's credit line from the user-level CLAUDE.md.
 
-### Deliverable 1: Remotion demo video (next)
+### Deliverable 1: Remotion demo video (rendered 2026-11-28, awaiting user review)
+- **Output (main, user asked for a one-take with a mouse):** `agent_generated/outputs/bto_demo_video_onetake.mp4` (164 s, 23.3 MB): one real recording of the app with a visible cursor (`capture/record_take.py`). The first (stills) version was moved to the Trash on 2026-11-30 at the user's request; its `BtoDemoStills` composition and screenshots remain in `demo_video/`. Project in `demo_video/` (how-to in its README; command in CLAUDE.md). 12 steps plus title and closing cards; all screenshots are real captures of the app at `f4fedb7`; the AI explanation came from the LLM cache ($0 spent).
+- **Open:** user review of the video; what to commit (the sources only, or also the MP4s and the 33 MB `public/take.mp4`); the user floated recording manually instead (the Remotion wrapper accepts any `take.mp4`); no voice-over or music (add only if asked).
+
+- **Pending video changes (user, 2026-11-29: collect all directions first, re-render or re-record ONCE at the end):**
+  1. Name the AI model: edits are in the source (`src/take.json`, `src/Composition.tsx`, `src/Cards.tsx`, `capture/record_take.py`): "Claude Haiku 4.5 (via OpenRouter)". **Not rendered yet.**
+  2. (Proposed, awaiting the user) The deck already introduces the tool, so the video's own title card could be dropped when it plays after the slides.
+- **Chatbot-style feature: not built (user decision 2026-11-29).**
+- **Presentation (user, 2026-11-29): HTML slides, then the video.** Built: `agent_generated/outputs/presentation/intro_and_demo.html` (5 slides; no video slide, the video is played separately). Slide 4 framing (user): a chatbot must ask back and forth (Sonnet's real reply asks for 5 details); the tool takes the details in its sidebar once and answers in one step, shown as the method in general terms (resale benchmark from nearby estates less the discount calibrated on 7 past launches; no P1 figures yet, per the user; worded "calibrated", not "trained"). The generic-chatbot answer is real (`scripts/generic_chatbot.py`, Sonnet 5.5, $0.017). Open: does the fuller content planned under Deliverable 3 (pipeline, results, validation, evaluation, limitations) go after the video, or into the report?
+
+Original notes:
 - **Ready:** Node.js v26.13.1 and npm 11.20.0 (installed by the user, `/usr/local/bin`); Remotion plugin `remotion@remotion` installed at user scope (loads in a new session).
 - **The user asked for:** a demo of how to use the app that looks professional and legitimate.
 - **Plan agreed:** build the video from **real screenshots or recordings of the running app**, never mocked numbers. Walk through: pick a persona, change inputs, the recommendation card, Compare options, Details, the 3D map tab, the FAQ under "More". Add captions explaining each step. Credit line at the end.
@@ -27,6 +37,7 @@ Everything is committed on `main`; the working tree is clean. 126 tests pass (`.
 
 ### Deliverable 3: HTML presentation
 Replaces the old on-hold "step 7 presentation". Include:
+- **side-by-side slide (user request 2026-11-29):** the same prompt answered by a generic chatbot vs the tool. Use real cached evaluation answers (plain Claude Haiku 4.5 baseline vs the tool agent; no new LLM calls). Pick typical runs, not the best or worst, and quote the rates (baseline named a must-have-failing option in 100% of Haiku 4.5 runs; agent 60/60 matched the tool, figures grounded)
 - the framing
 - how the tool works (pipeline)
 - the 3D map
