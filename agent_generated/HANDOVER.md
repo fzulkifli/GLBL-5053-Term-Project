@@ -12,7 +12,7 @@
 
 Wrap-up: **tool diagram redrawn 2026-12-01** (`agent_generated/diagrams/tool_overview.svg`/`.png`; the old version is in the macOS Trash). The small open items (Bayshore street-vs-town pricing, two projects instead of five to eight, the `existing_tools.md` claims, the unconfirmed Bayshore outline) are **listed as limitations** in the Q&A notes, not to be fixed (user decision 2026-12-01).
 
-**Live app (deployed by the user 2026-12-01):** https://bto-decision-support.streamlit.app, Streamlit Community Cloud from `main` (every push redeploys); the repo was made public for this. Total LLM spend $0.58 of the $2 ceiling. 126 tests pass. Pushed to GitHub up to `38e0c7b`; later changes are committed only when the user asks.
+**Live app (deployed by the user 2026-12-01):** https://bto-decision-support.streamlit.app, Streamlit Community Cloud from `main` (every push redeploys); the repo stays private (Streamlit was given access), and the app opens without login (user checked in a private browser). Total LLM spend $0.58 of the $2 ceiling. 126 tests pass. Pushed to GitHub up to `38e0c7b`; later changes are committed only when the user asks.
 
 **Session practice:** every public-facing deliverable carries the user's credit line from the user-level CLAUDE.md. Update `progress_log.md` and `failure_log.md` only when the user asks.
 
