@@ -1,24 +1,24 @@
 # Handover: current state
 
-> **Provenance:** AI-generated (Claude Code). Last updated 2026-11-28 (end of session 7). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; older snapshots are in `archive/`. Read this, then [../CLAUDE.md](../CLAUDE.md), [../README.md](../README.md) and [../PROVENANCE.md](../PROVENANCE.md).
+> **Provenance:** AI-generated (Claude Code). Last updated 2026-12-01 (session 8). Overwritten at the end of every session, so it always reflects now. Derives from the work in this repo; older snapshots are in `archive/`. Read this, then [../CLAUDE.md](../CLAUDE.md), [../README.md](../README.md) and [../PROVENANCE.md](../PROVENANCE.md).
 
-## START HERE: status at the end of session 7 (2026-11-28)
-**Features are frozen (user decision 2026-11-28).** All ten stages are built and confirmed. The remaining work is four deliverables, in this order:
+## START HERE: status 2026-12-01 (session 8)
+**Features are frozen (user decision 2026-11-28).** All ten stages are built and confirmed. Deliverables:
 
-1. ~~Remotion demo video of the app~~ **rendered in session 8, awaiting user review** (not committed). See "Deliverable 1" below.
-2. ~~Code clean-up and step-by-step README~~ **done** (`dbf0369`, `9485bdf`).
-3. **HTML presentation for class.** ← next
-4. **Detailed final showcase report and debrief.**
+1. **Remotion demo video: done.** `agent_generated/outputs/bto_demo_video_onetake.mp4` (164.4 s), final render 2026-12-01 with the model name; own title card kept. Pushed (`38e0c7b`).
+2. **Code clean-up and README: done** (`dbf0369`, `9485bdf`).
+3. **Presentation: done.** `agent_generated/outputs/presentation/intro_and_demo.html` (5 slides) is presented first; the video is played **separately**, not embedded (user preference: keep them apart). The extra content once planned as slides (pipeline, 3D map, results, validation, evaluation, limitations) is now **Q&A notes**: `agent_generated/outputs/presentation/qna_notes.md` (user decision 2026-12-01).
+4. **Final report and debrief: the user is writing it progressively from 2026-12-01.** Help only when asked; the Q&A notes and the sources under "Deliverable 4" below are the material.
 
-Then wrap-up: update the tool diagram, and `git push` (only when the user asks).
+Wrap-up: **tool diagram redrawn 2026-12-01** (`agent_generated/diagrams/tool_overview.svg`/`.png`; the old version is in the macOS Trash). The small open items (Bayshore street-vs-town pricing, two projects instead of five to eight, the `existing_tools.md` claims, the unconfirmed Bayshore outline) are **listed as limitations** in the Q&A notes, not to be fixed (user decision 2026-12-01).
 
-Everything is committed on `main`; the working tree is clean. 126 tests pass (`.venv/bin/python -m pytest tests -q`). Total LLM spend $0.56 of the $2 ceiling.
+Total LLM spend $0.58 of the $2 ceiling. 126 tests pass. Pushed to GitHub up to `38e0c7b`; later changes are committed only when the user asks.
 
-**Session practice:** credits are limited; update this section after every step. Update `progress_log.md` and `failure_log.md` only when the user asks. Every public-facing deliverable (video, presentation, report, README) carries the user's credit line from the user-level CLAUDE.md.
+**Session practice:** every public-facing deliverable carries the user's credit line from the user-level CLAUDE.md. Update `progress_log.md` and `failure_log.md` only when the user asks.
 
-### Deliverable 1: Remotion demo video (rendered 2026-11-28, awaiting user review)
+### Deliverable 1: Remotion demo video (done 2026-12-01)
 - **Output (main, user asked for a one-take with a mouse):** `agent_generated/outputs/bto_demo_video_onetake.mp4` (164 s, 23.3 MB): one real recording of the app with a visible cursor (`capture/record_take.py`). The first (stills) version was moved to the Trash on 2026-11-30 at the user's request; its `BtoDemoStills` composition and screenshots remain in `demo_video/`. Project in `demo_video/` (how-to in its README; command in CLAUDE.md). 12 steps plus title and closing cards; all screenshots are real captures of the app at `f4fedb7`; the AI explanation came from the LLM cache ($0 spent).
-- **Open:** user review of the video; what to commit (the sources only, or also the MP4s and the 33 MB `public/take.mp4`); the user floated recording manually instead (the Remotion wrapper accepts any `take.mp4`); no voice-over or music (add only if asked).
+- **Committed and pushed** (`aa93ec0`, `38e0c7b`): the `demo_video/` sources, `public/take.mp4` and the rendered MP4. No voice-over or music (add only if asked).
 
 - **Final video rendered 2026-12-01:** the model name ("Claude Haiku 4.5 (via OpenRouter)") is in the Explain caption and the closing card; the video keeps its own title card (user decision 2026-12-01). 164.4 s, 23.3 MB. No re-recording was needed.
 - **Chatbot-style feature: not built (user decision 2026-11-29).**
@@ -33,7 +33,7 @@ Original notes:
   - Headless Chrome screenshots often miss the 3D map's street basemap (CARTO tiles), so capture the map in a real browser or wait longer.
   - Decide with the user where the Remotion project lives (suggestion: a top-level `demo_video/` folder with `node_modules/` gitignored, and the rendered MP4 in `agent_generated/outputs/`). Register new files in PROVENANCE.md.
 
-### Deliverable 3: HTML presentation
+### Deliverable 3: HTML presentation (done; the list below became `qna_notes.md`)
 Replaces the old on-hold "step 7 presentation". Include:
 - **side-by-side slide (user request 2026-11-29):** the same prompt answered by a generic chatbot vs the tool. Use real cached evaluation answers (plain Claude Haiku 4.5 baseline vs the tool agent; no new LLM calls). Pick typical runs, not the best or worst, and quote the rates (baseline named a must-have-failing option in 100% of Haiku 4.5 runs; agent 60/60 matched the tool, figures grounded)
 - the framing
@@ -121,8 +121,8 @@ All ten stages are built and confirmed by the user.
    - the extended-family $24,000 ceiling is unverified
    - singles figures conflict
    - the 2.6% loan rate moves quarterly
-5. **Push to GitHub** when the user asks. `main` is about 60 commits ahead of `origin`. The 57 MB footprint file triggers a GitHub size warning (allowed); the 174 MB file is gitignored. Never commit `.env`.
-6. **Tool diagram** (`agent_generated/diagrams/tool_overview.svg`/`.png`) is missing stages 9 and 10, the backtest and the 3D map.
+5. **Push to GitHub** only when the user asks (last push `38e0c7b`, 2026-12-01). The 174 MB Master Plan file is gitignored. Never commit `.env`.
+6. ~~Tool diagram~~ redrawn 2026-12-01.
 
 ## How the prototype was built (seven sessions)
 - **Session 7 (2026-11-28):** map merge, 3D map tab, feature freeze, design rationale, code clean-up, README, Node.js.

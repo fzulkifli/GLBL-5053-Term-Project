@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- AI-generated (Claude Code), 2026-10-22. Schematic of the BTO Decision Support tool. Derives from the stages in CLAUDE.md and the code in src/. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1040" width="1700" height="1040" font-family="Helvetica, Arial, sans-serif">
+<!-- AI-generated (Claude Code, Claude Opus 5.5), 2026-12-01; replaces the 2026-10-22 version (moved to the Trash at the user's request). Schematic of the BTO Decision Support tool as built: all ten stages, the discount backtest and the 3D map. Derives from src/, config/ (assumptions, comparables, scoring, llm), agent_generated/outputs/backtest_report.md and evaluation_report.md. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1110" width="1700" height="1110" font-family="Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker>
   </defs>
-  <rect width="1700" height="1040" fill="#ffffff"/>
+  <rect width="1700" height="1110" fill="#ffffff"/>
 
   <text x="40" y="52" font-size="34" font-weight="700" fill="#1a202c">BTO Decision Support: how the tool works</text>
   <text x="40" y="84" font-size="22" font-weight="700" fill="#2c5282">Market benchmark plus household fit, with BTO prices assumed until HDB publishes them.</text>
@@ -17,119 +17,140 @@
 
   <!-- INPUTS -->
   <g font-size="19" fill="#1a202c">
-    <rect x="40" y="170" width="360" height="150" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+    <rect x="40" y="170" width="360" height="130" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
     <text x="58" y="202" font-weight="700">HDB resale prices</text>
     <text x="58" y="230">243,176 sales since 2017</text>
-    <text x="58" y="256">Frozen copy, read-only</text>
-    <text x="58" y="282">Last 36 months kept: 78,158</text>
+    <text x="58" y="256">Frozen copy (20 Oct 2026)</text>
+    <text x="58" y="282">Last 36 months used: 78,158</text>
 
-    <rect x="40" y="345" width="360" height="130" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
-    <text x="58" y="377" font-weight="700">November 2026 BTO projects</text>
-    <text x="58" y="405">Bedok and Sembawang</text>
-    <text x="58" y="431">Hand-entered, with source links</text>
-    <text x="58" y="457">No prices published yet</text>
+    <rect x="40" y="318" width="360" height="130" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="58" y="350" font-weight="700">Past BTO launch prices</text>
+    <text x="58" y="378">HDB's published price ranges</text>
+    <text x="58" y="404">7 launches, Oct 2024 to Nov 2026</text>
+    <text x="58" y="430">Used only to calibrate step C</text>
 
-    <rect x="40" y="500" width="360" height="130" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
-    <text x="58" y="532" font-weight="700">Grant and loan rules</text>
-    <text x="58" y="560">EHG, CPF grant, income ceilings</text>
-    <text x="58" y="586">HDB loan: 2.6%, 75% loan-to-value</text>
-    <text x="58" y="612">Each figure has a source and date</text>
+    <rect x="40" y="466" width="360" height="130" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="58" y="498" font-weight="700">November 2026 BTO projects</text>
+    <text x="58" y="526">Bayshore Oasis (Bedok),</text>
+    <text x="58" y="552">Sembawang Anchor</text>
+    <text x="58" y="578">Hand-entered, with source links</text>
 
-    <rect x="40" y="655" width="360" height="160" rx="12" fill="#fffaf0" stroke="#c05621" stroke-width="2"/>
-    <text x="58" y="687" font-weight="700">The household (user sets)</text>
-    <text x="58" y="715">Income and savings</text>
-    <text x="58" y="741">Preferred town, minimum lease</text>
-    <text x="58" y="767">Time limit to move</text>
-    <text x="58" y="793">Weights: money / wait / region</text>
+    <rect x="40" y="614" width="360" height="130" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="58" y="646" font-weight="700">Grant and loan rules</text>
+    <text x="58" y="674">EHG, CPF and proximity grants</text>
+    <text x="58" y="700">Income ceiling, HDB loan rules</text>
+    <text x="58" y="726">One config file, source and date</text>
+
+    <rect x="40" y="762" width="360" height="186" rx="12" fill="#fffaf0" stroke="#c05621" stroke-width="2"/>
+    <text x="58" y="794" font-weight="700">The household (user sets)</text>
+    <text x="58" y="822">Income and savings, flat size</text>
+    <text x="58" y="848">Preferred town, near parents?</text>
+    <text x="58" y="874">Must-haves: minimum lease left,</text>
+    <text x="58" y="900">time limit to move</text>
+    <text x="58" y="926">Weights: money / wait / region</text>
   </g>
 
   <!-- arrow inputs -> calculations -->
-  <line x1="405" y1="490" x2="452" y2="490" stroke="#4a5568" stroke-width="4" marker-end="url(#arr)"/>
+  <line x1="405" y1="560" x2="452" y2="560" stroke="#4a5568" stroke-width="4" marker-end="url(#arr)"/>
 
   <!-- FIXED CALCULATIONS -->
-  <rect x="455" y="165" width="700" height="800" rx="16" fill="#f7fafc" stroke="#38a169" stroke-width="2.5" stroke-dasharray="10 6"/>
-  <text x="475" y="198" font-size="18" fill="#276749" font-style="italic">Every number in the tool comes from this box</text>
+  <rect x="455" y="165" width="700" height="810" rx="16" fill="#f7fafc" stroke="#38a169" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="475" y="196" font-size="18" fill="#276749" font-style="italic">Every number in the tool comes from this box (126 automated tests)</text>
   <g font-size="19" fill="#1a202c">
-    <rect x="480" y="215" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
-    <text x="500" y="247" font-weight="700">A. Find comparable resale flats</text>
-    <text x="500" y="275">Same street first, then widen: more months, nearby towns</text>
-    <text x="500" y="301">Needs 30+ sales; flags confidence high / medium / low</text>
+    <rect x="480" y="210" width="650" height="100" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+    <text x="500" y="240" font-weight="700">A. Find comparable resale flats</text>
+    <text x="500" y="267">The project's own streets first, then the town, then</text>
+    <text x="500" y="293">two neighbouring towns. Needs 30+ sales; confidence flag</text>
 
-    <rect x="480" y="352" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
-    <text x="500" y="384" font-weight="700">B. Market benchmark (resale-equivalent price)</text>
-    <text x="500" y="412">Median and middle range, shown two ways:</text>
-    <text x="500" y="438">all leases, and only flats with 80+ years of lease left</text>
+    <rect x="480" y="334" width="650" height="100" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+    <text x="500" y="364" font-weight="700">B. Market benchmark (resale-equivalent price)</text>
+    <text x="500" y="391">Median and middle range, two ways: all leases, and</text>
+    <text x="500" y="417">lease-matched (80+ years left, like a new 99-year flat)</text>
 
-    <rect x="480" y="489" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
-    <text x="500" y="521" font-weight="700">C. Household fit: what it would cost</text>
-    <text x="500" y="549">BTO price ASSUMED = benchmark less 30%. Then grants, loan,</text>
-    <text x="500" y="575">cash needed, and the 30%-of-income repayment limit</text>
+    <rect x="480" y="458" width="650" height="100" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+    <text x="500" y="488" font-weight="700">C. Assumed BTO price = lease-matched benchmark less 38%</text>
+    <text x="500" y="515">Discount calibrated on 7 past launches. Held out one at a</text>
+    <text x="500" y="541">time: 47 of 54 4-room estimates inside HDB's price range</text>
 
-    <rect x="480" y="626" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
-    <text x="500" y="658" font-weight="700">D. Score and rank each option</text>
-    <text x="500" y="686">Must-haves first: affordable, in time, enough lease</text>
-    <text x="500" y="712">Then a weighted score: money, waiting time, region</text>
+    <rect x="480" y="582" width="650" height="100" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+    <text x="500" y="612" font-weight="700">D. Household economics: what it would cost</text>
+    <text x="500" y="639">Grants, HDB loan, cash needed, monthly payment, move-in</text>
+    <text x="500" y="665">time; income ceiling and CPF lease warning</text>
 
-    <rect x="480" y="763" width="650" height="105" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
-    <text x="500" y="795" font-weight="700">E. What would change the answer</text>
-    <text x="500" y="823">Re-runs with one assumption changed at a time</text>
-    <text x="500" y="849">Reports the point where the top option flips</text>
+    <rect x="480" y="706" width="650" height="100" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+    <text x="500" y="736" font-weight="700">E. Score and rank each option</text>
+    <text x="500" y="763">Must-haves first: affordable, in time, enough lease.</text>
+    <text x="500" y="789">Then a weighted score: money, waiting time, region</text>
+
+    <rect x="480" y="830" width="650" height="100" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+    <text x="500" y="860" font-weight="700">F. What would change the answer</text>
+    <text x="500" y="887">Re-runs with one assumption changed at a time and</text>
+    <text x="500" y="913">reports the point where the top option flips</text>
   </g>
   <g stroke="#4a5568" stroke-width="3.5" marker-end="url(#arr)">
-    <line x1="805" y1="321" x2="805" y2="350"/><line x1="805" y1="458" x2="805" y2="487"/>
-    <line x1="805" y1="595" x2="805" y2="624"/><line x1="805" y1="732" x2="805" y2="761"/>
+    <line x1="805" y1="311" x2="805" y2="332"/><line x1="805" y1="435" x2="805" y2="456"/>
+    <line x1="805" y1="559" x2="805" y2="580"/><line x1="805" y1="683" x2="805" y2="704"/>
+    <line x1="805" y1="807" x2="805" y2="828"/>
   </g>
-  <text x="475" y="925" font-size="17" fill="#4a5568">Options compared: each BTO project, plus two</text>
-  <text x="475" y="948" font-size="17" fill="#4a5568">"Buy resale now" rows (lease above 80 years; older flats)</text>
+  <!-- calibration feed: past launch prices -> C -->
+  <path d="M400,383 C440,383 440,508 476,508" fill="none" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+  <text x="475" y="950" font-size="16" fill="#4a5568">Options compared: each BTO project, plus three "Buy resale now" rows</text>
+  <text x="475" y="968" font-size="16" fill="#4a5568">(80+ years left; including older flats; closest price in another town)</text>
 
   <!-- arrows to outputs -->
   <line x1="1160" y1="330" x2="1222" y2="330" stroke="#4a5568" stroke-width="4" marker-end="url(#arr)"/>
-  <line x1="1160" y1="690" x2="1222" y2="690" stroke="#4a5568" stroke-width="4" marker-end="url(#arr)"/>
+  <line x1="1160" y1="650" x2="1222" y2="650" stroke="#4a5568" stroke-width="4" marker-end="url(#arr)"/>
   <text x="1166" y="312" font-size="16" fill="#4a5568">results</text>
-  <text x="1166" y="672" font-size="16" fill="#4a5568">results</text>
+  <text x="1166" y="632" font-size="16" fill="#4a5568">results</text>
 
   <!-- OUTPUTS -->
   <g font-size="19" fill="#1a202c">
-    <rect x="1230" y="170" width="430" height="330" rx="12" fill="#e6fffa" stroke="#2c7a7b" stroke-width="2"/>
-    <text x="1250" y="202" font-weight="700">Web app (Streamlit)</text>
-    <text x="1250" y="232">Pick or edit a household</text>
-    <text x="1250" y="258">Move the weight sliders</text>
-    <text x="1250" y="292" font-weight="700">Result: ranked list in two groups</text>
-    <text x="1250" y="320">Meets your must-haves</text>
-    <text x="1250" y="346">Doesn't meet must-haves, with the reason</text>
-    <text x="1250" y="380">Bar chart: why each option scored</text>
-    <text x="1250" y="406">Price, confidence, grants, cash needed</text>
-    <text x="1250" y="432">Where the recommendation would flip</text>
-    <text x="1250" y="472" font-size="17" fill="#4a5568">Points users to their HFE letter for official figures</text>
+    <rect x="1230" y="170" width="430" height="350" rx="12" fill="#e6fffa" stroke="#2c7a7b" stroke-width="2"/>
+    <text x="1250" y="202" font-weight="700">Web app (Streamlit), three tabs</text>
+    <text x="1250" y="232">Sidebar: pick or edit a household</text>
+    <text x="1250" y="258">Top: one recommendation; FAQ, flip points</text>
+    <text x="1250" y="292" font-weight="700">Compare options</text>
+    <text x="1250" y="320">Ranked list, why each option scored</text>
+    <text x="1250" y="354" font-weight="700">Details</text>
+    <text x="1250" y="382">Each option's comparables, grants, loan</text>
+    <text x="1250" y="416" font-weight="700">3D map</text>
+    <text x="1250" y="444">Each BTO site and the resale blocks</text>
+    <text x="1250" y="470">that set its price</text>
+    <text x="1250" y="502" font-size="17" fill="#4a5568">Points users to their HFE letter for official figures</text>
 
-    <rect x="1230" y="560" width="430" height="240" rx="12" fill="#fff5f7" stroke="#b83280" stroke-width="2"/>
-    <text x="1250" y="592" font-weight="700">AI explainer (via OpenRouter)</text>
-    <text x="1250" y="622">Reads the results, writes a short</text>
-    <text x="1250" y="648">plain-English explanation</text>
-    <text x="1250" y="682">Can only call 3 registered tools</text>
-    <text x="1250" y="708">Quotes numbers, never invents them</text>
-    <text x="1250" y="734">Answers cached; spend capped at $2</text>
-    <text x="1250" y="774" font-size="17" fill="#4a5568">Built; not yet run live (no API key)</text>
+    <rect x="1230" y="540" width="430" height="220" rx="12" fill="#fff5f7" stroke="#b83280" stroke-width="2"/>
+    <text x="1250" y="572" font-weight="700">AI explainer: Claude Haiku 4.5</text>
+    <text x="1250" y="600">via OpenRouter, temperature 0</text>
+    <text x="1250" y="634">Calls 3 registered tools only (rank,</text>
+    <text x="1250" y="660">explain one option, sensitivity) and</text>
+    <text x="1250" y="686">writes a plain-English explanation</text>
+    <text x="1250" y="720">Answers cached; spend capped at $2</text>
+    <text x="1250" y="746" font-size="17" fill="#4a5568">Total spend so far about $0.58</text>
 
-    <rect x="1230" y="815" width="430" height="46" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="1250" y="845" fill="#718096">Next: check every number in the explanation</text>
-    <rect x="1230" y="871" width="430" height="46" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="1250" y="900" fill="#718096">Next: compare against a plain chatbot</text>
-      <rect x="1230" y="927" width="430" height="46" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="1250" y="955" font-size="17" fill="#718096">Future work: value at MOP; wait for next launch</text>
+    <rect x="1230" y="776" width="430" height="74" rx="12" fill="#fff5f7" stroke="#b83280" stroke-width="2"/>
+    <text x="1250" y="806" font-weight="700">Guardrail</text>
+    <text x="1250" y="834">Checks every number against tool output</text>
+
+    <rect x="1230" y="866" width="430" height="74" rx="12" fill="#faf5ff" stroke="#6b46c1" stroke-width="2"/>
+    <text x="1250" y="896" font-weight="700">Evaluation vs a plain chatbot</text>
+    <text x="1250" y="924" font-size="18">Tool agent matched the tool in 60 of 60 runs</text>
   </g>
+  <rect x="1230" y="952" width="430" height="44" rx="12" fill="#edf2f7" stroke="#a0aec0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="1250" y="980" font-size="17" fill="#718096">Future work: value at MOP; next launch; distance</text>
 
   <!-- assumptions strip -->
-  <rect x="40" y="985" width="1620" height="40" rx="8" fill="#fffff0" stroke="#d69e2e" stroke-width="1.5"/>
-  <text x="58" y="1012" font-size="18" fill="#744210"><tspan font-weight="700">Assumptions that drive results: </tspan>BTO priced 30% below resale-equivalent  |  42-month build time  |  25-year loan  |  80-year lease threshold for "lease-matched"</text>
+  <rect x="40" y="1010" width="1620" height="40" rx="8" fill="#fffff0" stroke="#d69e2e" stroke-width="1.5"/>
+  <text x="58" y="1037" font-size="18" fill="#744210"><tspan font-weight="700">Assumptions that drive results: </tspan>BTO price 38% below the lease-matched benchmark (band 33% to 41%)  |  HDB's completion estimate (else 42 months)  |  25-year HDB loan at 2.6%</text>
 
-  <!-- legend -->
+  <!-- legend and credit -->
   <g font-size="16" fill="#4a5568">
-    <rect x="40" y="835" width="18" height="18" fill="#ebf4ff" stroke="#2b6cb0"/><text x="66" y="850">Data in</text>
-    <rect x="40" y="866" width="18" height="18" fill="#fffaf0" stroke="#c05621"/><text x="66" y="881">User's choice</text>
-    <rect x="40" y="897" width="18" height="18" fill="#f0fff4" stroke="#2f855a"/><text x="66" y="912">Calculation (built, tested)</text>
-    <rect x="40" y="928" width="18" height="18" fill="#e6fffa" stroke="#2c7a7b"/><text x="66" y="943">Screen the user sees</text>
-    <rect x="215" y="835" width="18" height="18" fill="#fff5f7" stroke="#b83280"/><text x="241" y="850">AI step</text>
-    <rect x="215" y="866" width="18" height="18" fill="#edf2f7" stroke="#a0aec0" stroke-dasharray="3 2"/><text x="241" y="881">Not built yet</text>
+    <rect x="40" y="1068" width="18" height="18" fill="#ebf4ff" stroke="#2b6cb0"/><text x="66" y="1083">Data in</text>
+    <rect x="150" y="1068" width="18" height="18" fill="#fffaf0" stroke="#c05621"/><text x="176" y="1083">User's choice</text>
+    <rect x="300" y="1068" width="18" height="18" fill="#f0fff4" stroke="#2f855a"/><text x="326" y="1083">Calculation</text>
+    <rect x="430" y="1068" width="18" height="18" fill="#e6fffa" stroke="#2c7a7b"/><text x="456" y="1083">Screen</text>
+    <rect x="530" y="1068" width="18" height="18" fill="#fff5f7" stroke="#b83280"/><text x="556" y="1083">AI step</text>
+    <rect x="635" y="1068" width="18" height="18" fill="#faf5ff" stroke="#6b46c1"/><text x="661" y="1083">Test</text>
+    <rect x="720" y="1068" width="18" height="18" fill="#edf2f7" stroke="#a0aec0" stroke-dasharray="3 2"/><text x="746" y="1083">Not built</text>
+    <text x="1660" y="1083" text-anchor="end" font-size="15" fill="#718096">Drafted by Claude Code (Anthropic), based on the direction of Farezuan Bin Zulkifli</text>
   </g>
 </svg>
