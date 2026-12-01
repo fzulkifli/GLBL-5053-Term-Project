@@ -8,13 +8,15 @@ A Singapore-focused tool that helps a household judge whether an upcoming HDB Bu
 - **Assumed BTO price:** the lease-matched resale benchmark less a 38% discount, calibrated on seven past HDB launches.
 - **Deterministic first:** every number comes from plain Python calculations. An optional AI model only explains the result, and a guardrail checks that every number it writes matches the tools' output.
 
+**Live app:** https://bto-decision-support.streamlit.app (Streamlit Community Cloud, deployed from `main`; it may take up to a minute to wake if nobody has opened it recently).
+
 Tested on macOS with Python 3.12.1. The commands below use macOS/Linux paths; on Windows use `.venv\Scripts\python` instead of `.venv/bin/python`.
 
 ---
 
 ## 1. Quick start: run the app
 
-You need Python 3.12 and git. The repository is private, so you need access to it on GitHub.
+To run it locally instead, you need Python 3.12 and git.
 
 ```bash
 # 1. Get the code
